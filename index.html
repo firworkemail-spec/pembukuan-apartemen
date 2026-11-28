@@ -1272,6 +1272,7 @@
 
       const lines = [
         `*DETAIL RESERVASI — ${unitName.toUpperCase()}*`,
+        ``,
         `Halo Kak *${txData.guest_name || 'Tamu'}*, berikut detail penyewaan apartemen Anda:`,
         ``,
         `• *Paket Sewa:* ${cleanPackage}`,
@@ -1282,10 +1283,15 @@
       ];
 
       if (txData.notes && String(txData.notes).trim() !== '') {
-        lines.push(`• *Catatan Tambahan:* ${String(txData.notes).trim()}`);
+        lines.push(`• *Catatan:* ${String(txData.notes).trim()}`);
       }
 
       lines.push(
+        ``,
+        `*HAL PENTING YANG HARUS DI PERHATIKAN SEBELUM CHECK OUT :*`,
+        `1. Sebelum check out pastikan air sudah mati`,
+        `2. Kunci pintu lalu MCB listrik di matikan`,
+        `3. Kunci pintu simpan di dalam panel listrik`,
         ``,
         `Terima kasih telah mempercayakan menginap di *${unitName}*. Silakan hubungi kami jika ada pertanyaan atau perpanjangan waktu.`
       );
