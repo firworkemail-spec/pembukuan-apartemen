@@ -123,15 +123,25 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="max-w-6xl mx-auto px-4 pt-4 space-y-5">
 
-      <!-- FILTER PERIODE GLOBAL -->
+      <!-- FILTER PERIODE & TANGGAL GLOBAL -->
       <div class="card-surface rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center gap-2">
-          <i data-lucide="calendar-days" class="w-4 h-4 text-amber-600"></i>
-          <span class="text-xs font-bold text-slate-600 text-muted">Periode Aktif:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-amber-600"></i>
+            <span class="text-xs font-bold text-slate-600 text-muted">Periode:</span>
+          </div>
+          <select id="filter-month" onchange="onMonthYearChange()" class="input-surface text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-cream"></select>
+          <select id="filter-year" onchange="onMonthYearChange()" class="input-surface text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-cream"></select>
         </div>
-        <div class="flex items-center gap-2">
-          <select id="filter-month" onchange="refreshUI()" class="input-surface text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-cream"></select>
-          <select id="filter-year" onchange="refreshUI()" class="input-surface text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-cream"></select>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-500 text-muted">Tanggal:</span>
+          <input type="date" id="filter-start-date" onchange="refreshUI()" title="Dari Tanggal" class="input-surface text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-300 bg-cream" />
+          <span class="text-slate-400 font-bold">s/d</span>
+          <input type="date" id="filter-end-date" onchange="refreshUI()" title="Sampai Tanggal" class="input-surface text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-300 bg-cream" />
+          <button type="button" onclick="resetDateFilter()" class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px]">
+            Reset Tanggal
+          </button>
         </div>
       </div>
 
@@ -158,7 +168,7 @@
               <span class="p-1.5 rounded-lg bg-emerald-100 text-emerald-700"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
             </div>
             <p id="dash-omzet" class="text-2xl font-extrabold mt-2 text-emerald-600">Rp0</p>
-            <p class="text-[11px] text-slate-500 text-muted mt-1">Total nilai sewa tamu bulan berjalan</p>
+            <p class="text-[11px] text-slate-500 text-muted mt-1">Total nilai sewa aktif periode/tanggal terpilih</p>
           </div>
 
           <div class="card-surface rounded-2xl p-4 shadow-sm border-l-4 border-l-amber-500">
@@ -203,9 +213,28 @@
           </div>
         </div>
 
+        <!-- LIST TAMU BERENCANA CHECK-IN DI DASHBOARD -->
+        <div class="card-surface rounded-2xl p-4 space-y-3 border-l-4 border-l-blue-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold flex items-center gap-2">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600"></i>
+                Tamu Berencana Check-In (<span id="dash-planned-count">0</span>)
+              </h2>
+              <p class="text-[11px] text-slate-500 text-muted">Proses check-in dengan status Lunas/DP/Belum bayar atau batalkan jika cancel</p>
+            </div>
+            <button onclick="openTxModal(null, 'planned')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+              + Rencana Check-In
+            </button>
+          </div>
+          <div id="dash-planned-guests" class="space-y-2 text-xs">
+            <p class="text-slate-400 py-3 text-center">Belum ada tamu berencana check-in.</p>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="card-surface rounded-2xl p-4 space-y-3">
-            <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="arrow-left-right" class="w-4 h-4 text-amber-500"></i> Ringkasan Arus Kas Bulan Ini</h2>
+            <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="arrow-left-right" class="w-4 h-4 text-amber-500"></i> Ringkasan Arus Kas</h2>
             <div class="space-y-2 text-xs">
               <div class="flex justify-between py-1.5 border-b border-slate-100">
                 <span class="text-slate-500 text-muted">Saldo Awal Kas</span>
@@ -233,7 +262,7 @@
           <div class="card-surface rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-amber-500"></i> Jadwal Tamu Terdekat</h2>
-              <button onclick="openTxModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold">+ Tamu Baru</button>
+              <button onclick="openTxModal(null, 'checked_in')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold">+ Tamu Baru</button>
             </div>
             <div id="dash-upcoming-guests" class="space-y-2 text-xs">
               <p class="text-slate-400 py-4 text-center">Belum ada jadwal tamu terdekat.</p>
@@ -246,19 +275,38 @@
       <section id="view-transactions" class="view-section hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">Transaksi Penyewaan Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Transaksi terbaru tampil di paling atas • Perhitungan otomatis modal prorata & profit</p>
+            <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
+            <p class="text-xs text-slate-500 text-muted">Kelola rencana check-in, status bayar (Lunas/DP/Belum bayar), pembatalan (Cancel), dan transaksi aktif</p>
           </div>
-          <button onclick="openTxModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold text-xs flex items-center gap-1.5 shadow">
-            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Transaksi
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i> Rencana Check-In
+            </button>
+            <button onclick="openTxModal(null, 'checked_in')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold text-xs flex items-center gap-1.5 shadow">
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Transaksi
+            </button>
+          </div>
         </div>
 
+        <!-- PANEL KHUSUS TAMU BERENCANA CHECK-IN -->
+        <div class="card-surface rounded-2xl p-4 space-y-3 border-2 border-blue-200 bg-blue-50/30">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-blue-900 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+              Daftar Tamu Berencana Check-In (<span id="tx-planned-count">0</span>)
+            </h3>
+            <span class="text-[11px] font-bold text-blue-700">Klik Check-In atau Cancel</span>
+          </div>
+          <div id="tx-planned-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- FILTER STATUS PEMBAYARAN & RESERVASI -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar">
           <button onclick="setTxFilter('ALL')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold" data-status="ALL">Semua</button>
           <button onclick="setTxFilter('Lunas')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="Lunas">Lunas</button>
           <button onclick="setTxFilter('DP')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="DP">DP</button>
           <button onclick="setTxFilter('Belum bayar')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="Belum bayar">Belum Bayar</button>
+          <button onclick="setTxFilter('CANCELLED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="CANCELLED">Dibatalkan (Cancel)</button>
         </div>
 
         <div id="tx-list" class="space-y-3"></div>
@@ -269,7 +317,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Pengeluaran Operasional</h2>
-            <p class="text-xs text-slate-500 text-muted">Tercatat terpisah dari pemasukan tamu (Listrik, Air, Laundry, Kebersihan, dll)</p>
+            <p class="text-xs text-slate-500 text-muted">Tercatat terpisah dari pemasukan tamu • Otomatis mengikuti filter tanggal</p>
           </div>
           <button onclick="openExpModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
             <i data-lucide="plus" class="w-4 h-4"></i> Catat Pengeluaran
@@ -285,7 +333,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 class="text-base font-extrabold">Kalender Okupansi Unit</h2>
-              <p class="text-xs text-slate-500 text-muted">Pantau tanggal terisi dan kosong secara visual</p>
+              <p class="text-xs text-slate-500 text-muted">Pantau tanggal terisi dan kosong secara visual (tamu cancel tidak memblokir)</p>
             </div>
             <div class="flex items-center gap-3 text-xs font-bold">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-500 inline-block"></span> Terisi</span>
@@ -453,7 +501,6 @@
             <button onclick="openAptModal(false)" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold">+ Tambah Unit Apartemen</button>
           </div>
 
-          <!-- DAFTAR UNIT APARTEMEN -->
           <div id="settings-apt-list" class="space-y-2 pb-2"></div>
 
           <form onsubmit="saveApartmentAndSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-100">
@@ -554,7 +601,7 @@
     </div>
   </div>
 
-  <!-- MODAL TRANSAKSI TAMU -->
+  <!-- MODAL TRANSAKSI / RENCANA CHECK-IN TAMU -->
   <div id="tx-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-lg bg-white text-slate-900 rounded-3xl p-5 space-y-4 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
@@ -569,19 +616,27 @@
             <input type="date" id="tx-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
           </div>
           <div>
-            <label class="block font-bold mb-1">Pilih Paket / Price List</label>
-            <select id="tx-package" onchange="onPackageSelect()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300"></select>
+            <label class="block font-bold mb-1">Tahap Tamu</label>
+            <select id="tx-stage" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold">
+              <option value="planned">Rencana Check-In</option>
+              <option value="checked_in">Sudah Check-In</option>
+              <option value="cancelled">Dibatalkan (Cancel)</option>
+            </select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
+            <label class="block font-bold mb-1">Pilih Paket / Price List</label>
+            <select id="tx-package" onchange="onPackageSelect()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300"></select>
+          </div>
+          <div>
             <label class="block font-bold mb-1">Nama Tamu</label>
             <input type="text" id="tx-guest" required placeholder="Nama lengkap tamu" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
           </div>
-          <div>
-            <label class="block font-bold mb-1">No. WhatsApp Tamu</label>
-            <input type="tel" id="tx-wa" placeholder="0812xxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
-          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">No. WhatsApp Tamu</label>
+          <input type="tel" id="tx-wa" placeholder="0812xxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -612,8 +667,8 @@
             </select>
           </div>
           <div>
-            <label class="block font-bold mb-1">Status</label>
-            <select id="tx-status" onchange="syncPaidAmount()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+            <label class="block font-bold mb-1">Status Bayar</label>
+            <select id="tx-status" onchange="syncPaidAmount()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold">
               <option value="Lunas">Lunas</option>
               <option value="DP">DP</option>
               <option value="Belum bayar">Belum bayar</option>
@@ -634,6 +689,50 @@
           <button type="button" onclick="saveAndShareTx(event)" class="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold flex items-center justify-center gap-1.5">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Simpan & Share WA
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI CHECK-IN (PILIH DP / BELUM BAYAR / LUNAS) -->
+  <div id="checkin-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-extrabold text-base">Proses Check-In Tamu</h3>
+        <button onclick="closeModal('checkin-confirm-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="confirmCheckInSubmit(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="ci-tx-id" />
+        <div class="p-3 rounded-xl bg-cream border border-slate-200">
+          <p id="ci-guest-info" class="font-extrabold text-sm text-slate-900"></p>
+          <p id="ci-pkg-info" class="text-[11px] text-amber-700 font-bold mt-0.5"></p>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Harga Sewa Total (Rp)</label>
+          <input type="number" id="ci-amount" oninput="onCiStatusChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Status Pembayaran Saat Check-In</label>
+          <select id="ci-payment-status" onchange="onCiStatusChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold">
+            <option value="Lunas">Lunas</option>
+            <option value="DP">DP</option>
+            <option value="Belum bayar">Belum bayar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Nominal Uang Diterima (Rp)</label>
+          <input type="number" id="ci-paid-amount" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Metode Pembayaran</label>
+          <select id="ci-payment-method" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+            <option value="Transfer">Transfer</option>
+            <option value="Tunai">Tunai</option>
+          </select>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('checkin-confirm-modal')" class="flex-1 py-3 rounded-xl bg-slate-100 font-bold">Batal</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Konfirmasi Check-In</button>
         </div>
       </form>
     </div>
@@ -695,7 +794,7 @@
     </div>
   </div>
 
-  <!-- MODAL PEMBAYARAN SEWA BULANAN (TAMBAH & EDIT) -->
+  <!-- MODAL PEMBAYARAN SEWA BULANAN -->
   <div id="rent-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white text-slate-900 rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-3">
@@ -832,6 +931,7 @@
       { name: 'Price List: 2 Jam', price: 60000, duration_hours: 2 },
       { name: 'Price List: 3 Jam', price: 70000, duration_hours: 3 },
       { name: 'Price List: 4 Jam', price: 85000, duration_hours: 4 },
+      { name: 'Price List: 5 Jam', price: 110000, duration_hours: 5 },
       { name: 'Price List: 7 Jam', price: 150000, duration_hours: 7 },
       { name: 'Price List: 12 Jam', price: 200000, duration_hours: 12 },
       { name: 'Price List: Fullday', price: 250000, duration_hours: 24 },
@@ -898,6 +998,33 @@
     const closeModal = (id) => document.getElementById(id).classList.add('hidden');
     const openMoreMenu = () => document.getElementById('more-menu-modal').classList.remove('hidden');
 
+    // Helper status reservasi: 'planned' | 'checked_in' | 'cancelled'
+    // Kompatibel jika notes mengandung marker [STAGE:planned] atau [STAGE:cancelled]
+    function getGuestStage(tx) {
+      if (tx.booking_stage && ['planned', 'checked_in', 'cancelled'].includes(tx.booking_stage)) {
+        return tx.booking_stage;
+      }
+      const notes = String(tx.notes || '');
+      if (notes.includes('[STAGE:cancelled]') || notes.includes('[CANCEL]')) return 'cancelled';
+      if (notes.includes('[STAGE:planned]') || notes.includes('[RENCANA CHECK-IN]')) return 'planned';
+      return 'checked_in';
+    }
+
+    function stripStageMarkers(notesStr) {
+      return String(notesStr || '')
+        .replace(/\[STAGE:(planned|checked_in|cancelled)\]/gi, '')
+        .replace(/\[(CANCEL|RENCANA CHECK-IN)\]/gi, '')
+        .trim();
+    }
+
+    function composeNotesWithStage(cleanNotes, stage) {
+      const base = stripStageMarkers(cleanNotes);
+      if (stage === 'planned' || stage === 'cancelled') {
+        return base ? `${base} [STAGE:${stage}]` : `[STAGE:${stage}]`;
+      }
+      return base;
+    }
+
     function getDueDateInfo(apt) {
       let dueStr = apt?.due_date;
       if (!dueStr) {
@@ -960,6 +1087,19 @@
         years += `<option value="${y}" ${y === now.getFullYear() ? 'selected' : ''}>${y}</option>`;
       }
       ySel.innerHTML = years;
+    }
+
+    function onMonthYearChange() {
+      document.getElementById('filter-start-date').value = '';
+      document.getElementById('filter-end-date').value = '';
+      refreshUI();
+    }
+
+    function resetDateFilter() {
+      document.getElementById('filter-start-date').value = '';
+      document.getElementById('filter-end-date').value = '';
+      refreshUI();
+      showToast('Filter tanggal direset ke mode bulanan.');
     }
 
     // ================= AUTHENTIKASI =================
@@ -1106,7 +1246,7 @@
       lucide.createIcons();
     }
 
-    // ================= PERHITUNGAN & RENDER UI =================
+    // ================= FILTER TANGGAL & PERHITUNGAN =================
     function getAptTransactions() {
       return transactions.filter(t => !activeAptId || t.apartment_id === activeAptId);
     }
@@ -1115,24 +1255,42 @@
       return rentPayments.filter(r => !activeAptId || r.apartment_id === activeAptId);
     }
 
-    function getMonthMetrics(month, year) {
+    function matchesActiveDateOrMonth(dateStr, month, year, startDate, endDate) {
+      const cleanDate = (dateStr || '').slice(0, 10);
+      if (!cleanDate) return false;
+      if (startDate || endDate) {
+        if (startDate && cleanDate < startDate) return false;
+        if (endDate && cleanDate > endDate) return false;
+        return true;
+      }
+      const [y, m] = cleanDate.split('-').map(Number);
+      return m === Number(month) && y === Number(year);
+    }
+
+    function getMonthMetrics(month, year, customStart = null, customEnd = null) {
+      const startDate = customStart !== null ? customStart : document.getElementById('filter-start-date')?.value || '';
+      const endDate = customEnd !== null ? customEnd : document.getElementById('filter-end-date')?.value || '';
+
       const aptTx = getAptTransactions();
       const aptRent = getAptRentPayments();
 
-      const mIncomes = aptTx.filter(t => {
+      const allFilteredIncomes = aptTx.filter(t => {
         if (t.type !== 'income') return false;
-        const d = new Date(t.transaction_date);
-        return (d.getMonth() + 1) === month && d.getFullYear() === year;
+        return matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate);
       });
+
+      // Pemasukan aktif (tidak dibatalkan) dihitung ke omzet/kas
+      const activeIncomes = allFilteredIncomes.filter(t => getGuestStage(t) !== 'cancelled');
+
       const mExpenses = aptTx.filter(t => {
         if (t.type !== 'expense') return false;
-        const d = new Date(t.transaction_date);
-        return (d.getMonth() + 1) === month && d.getFullYear() === year;
+        return matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate);
       });
+
       const rentRecord = aptRent.find(r => r.period_month === month && r.period_year === year);
 
-      const omzet = mIncomes.reduce((sum, t) => sum + Number(t.amount || 0), 0);
-      const actualCashIn = mIncomes.reduce((sum, t) => {
+      const omzet = activeIncomes.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+      const actualCashIn = activeIncomes.reduce((sum, t) => {
         if (t.payment_status === 'Belum bayar') return sum;
         return sum + Number(t.paid_amount || 0);
       }, 0);
@@ -1145,21 +1303,34 @@
 
       const netProfit = omzet - monthlyCapital - opsExpense;
 
-      const totalDaysBooked = mIncomes.reduce((sum, t) => sum + Number(t.duration_days || 0), 0);
+      const bookedForOccupancy = activeIncomes.filter(t => getGuestStage(t) === 'checked_in');
+      const totalDaysBooked = bookedForOccupancy.reduce((sum, t) => sum + Number(t.duration_days || 0), 0);
       const occupancyPct = Math.min(100, Math.round((totalDaysBooked / 30) * 100));
-      const avgPrice = mIncomes.length ? omzet / mIncomes.length : 0;
+      const avgPrice = activeIncomes.length ? omzet / activeIncomes.length : 0;
 
       return {
-        mIncomes, mExpenses, rentRecord, isRentPaid,
-        omzet, actualCashIn, receivable, opsExpense,
-        monthlyCapital, actualRentOut, netProfit,
-        occupancyPct, avgPrice, txCount: mIncomes.length
+        mIncomes: allFilteredIncomes,
+        activeIncomes,
+        mExpenses,
+        rentRecord,
+        isRentPaid,
+        omzet,
+        actualCashIn,
+        receivable,
+        opsExpense,
+        monthlyCapital,
+        actualRentOut,
+        netProfit,
+        occupancyPct,
+        avgPrice,
+        txCount: activeIncomes.length
       };
     }
 
     function getCumulativeCashBalance(targetMonth, targetYear) {
       let cash = Number(settings?.initial_cash_balance || 0);
       getAptTransactions().forEach(t => {
+        if (getGuestStage(t) === 'cancelled') return;
         const d = new Date(t.transaction_date);
         const y = d.getFullYear();
         const m = d.getMonth() + 1;
@@ -1230,6 +1401,7 @@
       document.getElementById('cf-out').textContent = '- ' + formatRp(m.opsExpense + m.actualRentOut);
       document.getElementById('cf-final').textContent = formatRp(cashBalance);
 
+      renderPlannedGuests();
       renderUpcomingGuests();
       renderTransactionsList(m.mIncomes);
       renderExpensesList(m.mExpenses);
@@ -1240,10 +1412,150 @@
       lucide.createIcons();
     }
 
+    // ================= TAMU BERENCANA CHECK-IN & AKSI CHECK-IN / CANCEL =================
+    function getAllPlannedGuests() {
+      return getAptTransactions()
+        .filter(t => t.type === 'income' && getGuestStage(t) === 'planned')
+        .sort((a, b) => new Date(a.check_in || a.transaction_date) - new Date(b.check_in || b.transaction_date));
+    }
+
+    function renderPlannedGuests() {
+      const planned = getAllPlannedGuests();
+      document.getElementById('dash-planned-count').textContent = planned.length;
+      document.getElementById('tx-planned-count').textContent = planned.length;
+
+      const dashContainer = document.getElementById('dash-planned-guests');
+      const txContainer = document.getElementById('tx-planned-list');
+
+      if (!planned.length) {
+        const emptyHtml = '<p class="text-slate-400 py-3 text-center text-xs">Belum ada tamu berencana check-in.</p>';
+        dashContainer.innerHTML = emptyHtml;
+        txContainer.innerHTML = emptyHtml;
+        return;
+      }
+
+      const renderCard = (t) => {
+        const badgeColor = t.payment_status === 'Lunas'
+          ? 'bg-emerald-100 text-emerald-700'
+          : t.payment_status === 'DP'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-slate-200 text-slate-700';
+
+        return `
+          <div class="p-3 rounded-xl bg-white border border-blue-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold text-sm text-slate-900">${t.guest_name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Rencana Check-In</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${t.payment_status}</span>
+              </div>
+              <p class="text-[11px] text-amber-700 font-bold mt-0.5">${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${formatRp(t.amount)} (Bayar: ${formatRp(t.paid_amount)})</p>
+              <p class="text-[11px] text-slate-500">Rencana Check-In: <strong>${t.check_in ? new Date(t.check_in).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : t.transaction_date}</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]">
+                Check-In
+              </button>
+              <button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-[11px]">
+                Cancel
+              </button>
+              <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
+                WA
+              </button>
+              <button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
+                Edit
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      dashContainer.innerHTML = planned.slice(0, 4).map(renderCard).join('');
+      txContainer.innerHTML = planned.map(renderCard).join('');
+    }
+
+    function openCheckInConfirmModal(txId) {
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+      document.getElementById('ci-tx-id').value = t.id;
+      document.getElementById('ci-guest-info').textContent = t.guest_name;
+      document.getElementById('ci-pkg-info').textContent = `${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${formatWADatetime(t.check_in)}`;
+      document.getElementById('ci-amount').value = Number(t.amount || 0);
+      document.getElementById('ci-payment-status').value = t.payment_status || 'Lunas';
+      document.getElementById('ci-payment-method').value = t.payment_method || 'Transfer';
+
+      if (t.payment_status === 'Lunas') {
+        document.getElementById('ci-paid-amount').value = Number(t.amount || 0);
+      } else if (t.payment_status === 'Belum bayar') {
+        document.getElementById('ci-paid-amount').value = 0;
+      } else {
+        document.getElementById('ci-paid-amount').value = Number(t.paid_amount || 0);
+      }
+
+      document.getElementById('checkin-confirm-modal').classList.remove('hidden');
+    }
+
+    function onCiStatusChange() {
+      const status = document.getElementById('ci-payment-status').value;
+      const total = Number(document.getElementById('ci-amount').value || 0);
+      const paidInput = document.getElementById('ci-paid-amount');
+      if (status === 'Lunas') {
+        paidInput.value = total;
+      } else if (status === 'Belum bayar') {
+        paidInput.value = 0;
+      }
+    }
+
+    async function confirmCheckInSubmit(e) {
+      e.preventDefault();
+      const txId = document.getElementById('ci-tx-id').value;
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+
+      const payStatus = document.getElementById('ci-payment-status').value;
+      const amount = Number(document.getElementById('ci-amount').value || 0);
+      let paidAmount = Number(document.getElementById('ci-paid-amount').value || 0);
+      if (payStatus === 'Lunas') paidAmount = amount;
+      if (payStatus === 'Belum bayar') paidAmount = 0;
+
+      const updatedPayload = {
+        amount,
+        payment_status: payStatus,
+        paid_amount: paidAmount,
+        payment_method: document.getElementById('ci-payment-method').value,
+        notes: composeNotesWithStage(t.notes || '', 'checked_in')
+      };
+
+      const { error } = await sb.from('transactions').update(updatedPayload).eq('id', txId);
+      if (error) return alert('Gagal memproses check-in: ' + error.message);
+
+      closeModal('checkin-confirm-modal');
+      showToast(`Tamu ${t.guest_name} berhasil Check-In (${payStatus})!`);
+      await syncAllData(false);
+    }
+
+    async function cancelGuestBooking(txId) {
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+      if (!confirm(`Batalkan (Cancel) reservasi tamu "${t.guest_name}"?`)) return;
+
+      const payload = {
+        payment_status: 'Belum bayar',
+        paid_amount: 0,
+        notes: composeNotesWithStage(t.notes || '', 'cancelled')
+      };
+
+      const { error } = await sb.from('transactions').update(payload).eq('id', txId);
+      if (error) return alert('Gagal membatalkan reservasi: ' + error.message);
+
+      showToast(`Reservasi ${t.guest_name} dibatalkan (Cancel).`);
+      await syncAllData(false);
+    }
+
     function renderUpcomingGuests() {
       const now = new Date();
       const upcoming = getAptTransactions()
-        .filter(t => t.type === 'income' && t.check_out && new Date(t.check_out) >= now)
+        .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && t.check_out && new Date(t.check_out) >= now)
         .sort((a, b) => new Date(a.check_in) - new Date(b.check_in))
         .slice(0, 4);
 
@@ -1252,15 +1564,18 @@
         container.innerHTML = '<p class="text-slate-400 py-4 text-center">Tidak ada tamu aktif atau terjadwal berikutnya.</p>';
         return;
       }
-      container.innerHTML = upcoming.map(t => `
-        <div class="p-2.5 rounded-xl bg-cream border border-slate-200 flex items-center justify-between">
-          <div>
-            <p class="font-extrabold text-slate-900">${t.guest_name} <span class="text-amber-600">(${t.package_name || 'Custom'})</span></p>
-            <p class="text-[11px] text-slate-500">Check-in: ${new Date(t.check_in).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</p>
+      container.innerHTML = upcoming.map(t => {
+        const stage = getGuestStage(t);
+        return `
+          <div class="p-2.5 rounded-xl bg-cream border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">${t.guest_name} <span class="text-amber-600">(${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</span></p>
+              <p class="text-[11px] text-slate-500">Check-in: ${new Date(t.check_in).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })} • ${stage === 'planned' ? 'Rencana' : 'Check-In'}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-1 rounded-lg ${t.payment_status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : t.payment_status === 'DP' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}">${t.payment_status}</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-1 rounded-lg ${t.payment_status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${t.payment_status}</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // ================= SHARE DETAIL RESERVASI KE WHATSAPP CUSTOMER =================
@@ -1282,8 +1597,9 @@
         `• *Metode Payment:* ${txData.payment_method || '-'}`
       ];
 
-      if (txData.notes && String(txData.notes).trim() !== '') {
-        lines.push(`• *Catatan:* ${String(txData.notes).trim()}`);
+      const cleanNotes = stripStageMarkers(txData.notes || '');
+      if (cleanNotes) {
+        lines.push(`• *Catatan:* ${cleanNotes}`);
       }
 
       lines.push(
@@ -1326,7 +1642,6 @@
     }
 
     function renderTransactionsList(list) {
-      // Transaksi terbaru selalu muncul di paling atas (berdasarkan check_in, lalu created_at / transaction_date)
       const sortedList = [...list].sort((a, b) => {
         const timeA = new Date(a.check_in || a.created_at || a.transaction_date || 0).getTime();
         const timeB = new Date(b.check_in || b.created_at || b.transaction_date || 0).getTime();
@@ -1334,30 +1649,54 @@
         return new Date(b.created_at || b.transaction_date || 0).getTime() - new Date(a.created_at || a.transaction_date || 0).getTime();
       });
 
-      const filtered = txStatusFilter === 'ALL' ? sortedList : sortedList.filter(t => t.payment_status === txStatusFilter);
+      const filtered = sortedList.filter(t => {
+        const stage = getGuestStage(t);
+        if (txStatusFilter === 'ALL') return true;
+        if (txStatusFilter === 'CANCELLED') return stage === 'cancelled';
+        return stage !== 'cancelled' && t.payment_status === txStatusFilter;
+      });
+
       const container = document.getElementById('tx-list');
       if (!filtered.length) {
-        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada transaksi tamu pada periode ini.</div>';
+        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada transaksi tamu pada filter/periode ini.</div>';
         return;
       }
       const dailyCap = Number(apartment?.monthly_rent || 1600000) / 30;
       container.innerHTML = filtered.map(t => {
+        const stage = getGuestStage(t);
+        const isCancelled = stage === 'cancelled';
+        const isPlanned = stage === 'planned';
         const prorata = Math.round(dailyCap * Number(t.duration_days || 1));
-        const estProfit = Number(t.amount) - prorata;
-        const badgeClass = t.payment_status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : t.payment_status === 'DP' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700';
+        const estProfit = isCancelled ? 0 : Number(t.amount) - prorata;
+        const badgeClass = isCancelled
+          ? 'bg-rose-100 text-rose-700'
+          : t.payment_status === 'Lunas'
+            ? 'bg-emerald-100 text-emerald-700'
+            : t.payment_status === 'DP'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-slate-200 text-slate-700';
+
+        const stageBadge = isCancelled
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">Cancel</span>'
+          : isPlanned
+            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Rencana Check-In</span>'
+            : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Check-In</span>';
+
+        const cleanNotes = stripStageMarkers(t.notes || '');
 
         return `
-          <div class="card-surface rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="card-surface rounded-2xl p-4 shadow-sm space-y-2.5 ${isCancelled ? 'opacity-75' : ''}">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="font-extrabold text-sm">${t.guest_name}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${t.payment_status}</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-extrabold text-sm ${isCancelled ? 'line-through text-slate-400' : ''}">${t.guest_name}</span>
+                  ${stageBadge}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${isCancelled ? 'Dibatalkan' : t.payment_status}</span>
                 </div>
-                <p class="text-xs text-amber-600 font-bold mt-0.5">${t.package_name || 'Paket Custom'} • ${t.payment_method}</p>
+                <p class="text-xs text-amber-600 font-bold mt-0.5">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${t.payment_method}</p>
               </div>
               <div class="text-right">
-                <p class="text-sm font-extrabold text-emerald-600">${formatRp(t.amount)}</p>
+                <p class="text-sm font-extrabold ${isCancelled ? 'text-slate-400 line-through' : 'text-emerald-600'}">${formatRp(t.amount)}</p>
                 <p class="text-[10px] text-slate-500">Est. Profit: <strong class="${estProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatRp(estProfit)}</strong></p>
               </div>
             </div>
@@ -1367,20 +1706,22 @@
               <div>Diterima: <strong>${formatRp(t.paid_amount)}</strong></div>
               <div>Modal Prorata (${t.duration_days} hr): <strong>${formatRp(prorata)}</strong></div>
             </div>
-            ${t.notes ? `<p class="text-[11px] italic text-slate-500">Catatan: ${t.notes}</p>` : ''}
+            ${cleanNotes ? `<p class="text-[11px] italic text-slate-500">Catatan: ${cleanNotes}</p>` : ''}
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-slate-100">
-              <button onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
+              ${isPlanned ? `<button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Check-In</button>` : ''}
+              ${!isCancelled ? `<button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold">Cancel</button>` : ''}
+              <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
                 <i data-lucide="share-2" class="w-3 h-3"></i> Share Detail WA
               </button>
-              <button onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">Edit</button>
-              <button onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">Hapus</button>
+              <button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">Edit</button>
+              <button type="button" onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">Hapus</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function openTxModal(id = null) {
+    function openTxModal(id = null, defaultStage = 'checked_in') {
       const pkgSel = document.getElementById('tx-package');
       const regularPkgs = packages.filter(p => !p.name.startsWith('Paket Hemat:'));
       const hematPkgs = packages.filter(p => p.name.startsWith('Paket Hemat:'));
@@ -1400,6 +1741,7 @@
         document.getElementById('tx-modal-title').textContent = 'Edit Transaksi Tamu';
         document.getElementById('tx-id').value = t.id;
         document.getElementById('tx-date').value = t.transaction_date;
+        document.getElementById('tx-stage').value = getGuestStage(t);
         document.getElementById('tx-package').value = t.package_name || 'Custom';
         document.getElementById('tx-guest').value = t.guest_name;
         document.getElementById('tx-wa').value = t.guest_whatsapp || '';
@@ -1410,13 +1752,14 @@
         document.getElementById('tx-method').value = t.payment_method;
         document.getElementById('tx-status').value = t.payment_status;
         document.getElementById('tx-paid').value = t.paid_amount;
-        document.getElementById('tx-notes').value = t.notes || '';
+        document.getElementById('tx-notes').value = stripStageMarkers(t.notes || '');
       } else {
-        document.getElementById('tx-modal-title').textContent = 'Tambah Transaksi Tamu';
+        document.getElementById('tx-modal-title').textContent = defaultStage === 'planned' ? 'Tambah Rencana Check-In' : 'Tambah Transaksi Tamu';
         document.getElementById('tx-id').value = '';
         const now = new Date();
         const pad = (n) => String(n).padStart(2, '0');
         document.getElementById('tx-date').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        document.getElementById('tx-stage').value = defaultStage;
         document.getElementById('tx-guest').value = '';
         document.getElementById('tx-wa').value = '';
         document.getElementById('tx-checkin').value = toLocalDatetimeInput(now);
@@ -1493,6 +1836,8 @@
     }
 
     function collectTxFormPayload() {
+      const stage = document.getElementById('tx-stage').value;
+      const rawNotes = document.getElementById('tx-notes').value.trim();
       return {
         user_id: currentUser.id,
         apartment_id: apartment.id,
@@ -1508,7 +1853,7 @@
         payment_method: document.getElementById('tx-method').value,
         payment_status: document.getElementById('tx-status').value,
         paid_amount: Number(document.getElementById('tx-paid').value),
-        notes: document.getElementById('tx-notes').value.trim()
+        notes: composeNotesWithStage(rawNotes, stage)
       };
     }
 
@@ -1529,7 +1874,7 @@
 
       if (error) return alert('Gagal menyimpan: ' + error.message);
       closeModal('tx-modal');
-      showToast('Transaksi tamu tersimpan!');
+      showToast('Data tamu tersimpan!');
       if (shareAfterSave) {
         openGuestWhatsAppShare(payload);
       }
@@ -1552,7 +1897,7 @@
     function renderExpensesList(list) {
       const container = document.getElementById('exp-list');
       if (!list.length) {
-        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada pengeluaran operasional pada periode ini.</div>';
+        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada pengeluaran operasional pada periode/tanggal ini.</div>';
         return;
       }
       container.innerHTML = list.map(e => `
@@ -1626,7 +1971,13 @@
     }
 
     // ================= KALENDER OKUPANSI (TERISI = BIRU, KOSONG = MERAH) =================
-    function renderCalendar(month, year, mIncomes) {
+    function renderCalendar(month, year) {
+      const monthIncomes = getAptTransactions().filter(t => {
+        if (t.type !== 'income' || getGuestStage(t) === 'cancelled') return false;
+        const d = new Date(t.transaction_date);
+        return (d.getMonth() + 1) === month && d.getFullYear() === year;
+      });
+
       const firstDay = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
       const grid = document.getElementById('calendar-grid');
@@ -1637,7 +1988,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const dayStart = new Date(year, month - 1, d, 0, 0, 0);
         const dayEnd = new Date(year, month - 1, d, 23, 59, 59);
-        const bookings = mIncomes.filter(t => {
+        const bookings = monthIncomes.filter(t => {
           const ci = new Date(t.check_in);
           const co = new Date(t.check_out);
           return ci <= dayEnd && co >= dayStart;
@@ -1656,7 +2007,7 @@
       const today = new Date();
       const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
       const getByDate = (target) => getAptTransactions().filter(t => {
-        if (t.type !== 'income' || !t.check_in) return false;
+        if (t.type !== 'income' || getGuestStage(t) === 'cancelled' || !t.check_in) return false;
         const s = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0);
         const e = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 23, 59);
         return new Date(t.check_in) <= e && new Date(t.check_out) >= s;
@@ -1666,11 +2017,11 @@
       const tmrGuests = getByDate(tomorrow);
 
       document.getElementById('cal-today-list').innerHTML = todayGuests.length
-        ? todayGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-900 font-bold">${g.guest_name} (${g.package_name})</div>`).join('')
+        ? todayGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('')
         : '<p class="text-red-500 font-semibold">Kamar kosong hari ini.</p>';
 
       document.getElementById('cal-tomorrow-list').innerHTML = tmrGuests.length
-        ? tmrGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold">${g.guest_name} (${g.package_name})</div>`).join('')
+        ? tmrGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('')
         : '<p class="text-red-500 font-semibold">Belum ada jadwal tamu besok.</p>';
     }
 
@@ -1837,7 +2188,7 @@
     function renderReportsComparison(month, year, cur) {
       const prevM = month === 1 ? 12 : month - 1;
       const prevY = month === 1 ? year - 1 : year;
-      const prev = getMonthMetrics(prevM, prevY);
+      const prev = getMonthMetrics(prevM, prevY, '', '');
 
       const rows = [
         { label: 'Total Omzet', p: prev.omzet, c: cur.omzet },
@@ -1869,7 +2220,7 @@
       for (let i = 5; i >= 0; i--) {
         let m = curM - i, y = curY;
         while (m <= 0) { m += 12; y -= 1; }
-        const stats = getMonthMetrics(m, y);
+        const stats = getMonthMetrics(m, y, '', '');
         labels.push(`${MONTHS[m - 1].slice(0, 3)} ${y}`);
         omzetData.push(stats.omzet);
         expData.push(stats.opsExpense + stats.monthlyCapital);
@@ -1913,9 +2264,10 @@
     }
 
     function exportCSV() {
-      let csv = 'Tanggal,Tipe,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
+      let csv = 'Tanggal,Tipe,Tahap,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
       getAptTransactions().forEach(t => {
-        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${t.guest_name || t.description || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
+        const stage = t.type === 'income' ? getGuestStage(t) : '-';
+        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${t.guest_name || t.description || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2093,7 +2445,7 @@
     }
 
     async function resetDefaultPackages() {
-      if (!confirm('Kembalikan daftar harga ke Pricelist & Paket Hemat default (2 Jam 60K s/d 1 Minggu 950K)?')) return;
+      if (!confirm('Kembalikan daftar harga ke Pricelist & Paket Hemat default?')) return;
       await sb.from('pricing_packages').delete().eq('user_id', currentUser.id);
       const rows = DEFAULT_PACKAGES.map(p => ({ ...p, user_id: currentUser.id }));
       const { error } = await sb.from('pricing_packages').insert(rows);
