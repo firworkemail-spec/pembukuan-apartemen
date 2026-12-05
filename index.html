@@ -221,7 +221,7 @@
                 <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600"></i>
                 Tamu Berencana Check-In (<span id="dash-planned-count">0</span>)
               </h2>
-              <p class="text-[11px] text-slate-500 text-muted">Proses check-in dengan status Lunas/DP/Belum bayar atau batalkan jika cancel</p>
+              <p class="text-[11px] text-slate-500 text-muted">Kirim pengingat WA, proses check-in (Lunas/DP/Belum bayar), atau batalkan jika cancel</p>
             </div>
             <button onclick="openTxModal(null, 'planned')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
               + Rencana Check-In
@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Kelola rencana check-in, status bayar (Lunas/DP/Belum bayar), pembatalan (Cancel), dan transaksi aktif</p>
+            <p class="text-xs text-slate-500 text-muted">Kelola rencana check-in, pengingat WA, status bayar (Lunas/DP/Belum bayar), pembatalan (Cancel), dan transaksi aktif</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -295,7 +295,7 @@
               <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
               Daftar Tamu Berencana Check-In (<span id="tx-planned-count">0</span>)
             </h3>
-            <span class="text-[11px] font-bold text-blue-700">Klik Check-In atau Cancel</span>
+            <span class="text-[11px] font-bold text-blue-700">Ingatkan WA, Check-In, atau Cancel</span>
           </div>
           <div id="tx-planned-list" class="space-y-2.5"></div>
         </div>
@@ -998,8 +998,6 @@
     const closeModal = (id) => document.getElementById(id).classList.add('hidden');
     const openMoreMenu = () => document.getElementById('more-menu-modal').classList.remove('hidden');
 
-    // Helper status reservasi: 'planned' | 'checked_in' | 'cancelled'
-    // Kompatibel jika notes mengandung marker [STAGE:planned] atau [STAGE:cancelled]
     function getGuestStage(tx) {
       if (tx.booking_stage && ['planned', 'checked_in', 'cancelled'].includes(tx.booking_stage)) {
         return tx.booking_stage;
@@ -1279,7 +1277,6 @@
         return matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate);
       });
 
-      // Pemasukan aktif (tidak dibatalkan) dihitung ke omzet/kas
       const activeIncomes = allFilteredIncomes.filter(t => getGuestStage(t) !== 'cancelled');
 
       const mExpenses = aptTx.filter(t => {
@@ -1405,11 +1402,70 @@
       renderUpcomingGuests();
       renderTransactionsList(m.mIncomes);
       renderExpensesList(m.mExpenses);
-      renderCalendar(month, year, m.mIncomes);
+      renderCalendar(month, year);
       renderApartmentTab(m, dueInfo);
       renderReportsComparison(month, year, m);
       renderSettingsTab();
       lucide.createIcons();
+    }
+
+    // ================= PENGINGAT CHECK-IN WHATSAPP =================
+    function formatPaymentReminderLine(txData) {
+      const total = Number(txData.amount || 0);
+      const paid = Number(txData.paid_amount || 0);
+      const status = txData.payment_status || 'Belum bayar';
+
+      if (status === 'Lunas') {
+        return 'Lunas';
+      }
+      if (status === 'DP') {
+        const sisa = Math.max(0, total - paid);
+        return `DP (Sisa pelunasan: ${formatRp(sisa)})`;
+      }
+      return `Belum bayar (Tagihan: ${formatRp(total)})`;
+    }
+
+    function buildCheckInReminderMessage(txData) {
+      const unitName = apartment?.name || 'Saladin Mansion';
+      const cleanPackage = (txData.package_name || 'Custom')
+        .replace('Price List: ', '')
+        .replace('Paket Hemat: ', '');
+      const cleanNotes = stripStageMarkers(txData.notes || '');
+
+      const lines = [
+        `*PENGINGAT JADWAL CHECK-IN — ${unitName.toUpperCase()}*`,
+        ``,
+        `Halo Kak *${txData.guest_name || 'Tamu'}*, kami ingin mengingatkan kembali jadwal check-in penyewaan apartemen Anda hari ini:`,
+        ``,
+        `• *Paket Sewa:* ${cleanPackage}`,
+        `• *Jadwal Check-In:* ${formatWADatetime(txData.check_in)}`,
+        `• *Jadwal Check-Out:* ${formatWADatetime(txData.check_out)}`,
+        `• *Status Pembayaran:* ${formatPaymentReminderLine(txData)}`
+      ];
+
+      if (cleanNotes) {
+        lines.push(`• *Catatan:* ${cleanNotes}`);
+      }
+
+      lines.push(
+        ``,
+        `Mohon konfirmasinya jika sudah mendekati lokasi atau jika ada penyesuaian jam kedatangan agar tim kami dapat menyiapkan kunci unit tepat waktu.`,
+        ``,
+        `Terima kasih dan sampai jumpa di *${unitName}*!`
+      );
+
+      return lines.join('\n');
+    }
+
+    function sendCheckInReminderWA(txId) {
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+      const msg = buildCheckInReminderMessage(t);
+      const phone = normalizeWhatsAppPhone(t.guest_whatsapp);
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     // ================= TAMU BERENCANA CHECK-IN & AKSI CHECK-IN / CANCEL =================
@@ -1453,6 +1509,9 @@
               <p class="text-[11px] text-slate-500">Rencana Check-In: <strong>${t.check_in ? new Date(t.check_in).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : t.transaction_date}</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="sendCheckInReminderWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-extrabold text-[11px] flex items-center gap-1">
+                <i data-lucide="bell" class="w-3 h-3"></i> Ingatkan WA
+              </button>
               <button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]">
                 Check-In
               </button>
@@ -1460,7 +1519,7 @@
                 Cancel
               </button>
               <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
-                WA
+                Detail WA
               </button>
               <button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
                 Edit
@@ -1708,6 +1767,7 @@
             </div>
             ${cleanNotes ? `<p class="text-[11px] italic text-slate-500">Catatan: ${cleanNotes}</p>` : ''}
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-slate-100">
+              ${isPlanned ? `<button type="button" onclick="sendCheckInReminderWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[11px] font-extrabold">Ingatkan WA</button>` : ''}
               ${isPlanned ? `<button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Check-In</button>` : ''}
               ${!isCancelled ? `<button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold">Cancel</button>` : ''}
               <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
