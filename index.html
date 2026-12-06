@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Pantau urutan check-in lintas unit (ke-2, ke-4, ke-6 dst. dapat Bonus Snack: Indomie + 2 Kopi Good Day)</p>
+            <p class="text-xs text-slate-500 text-muted">Pantau verifikasi check-in, urutan check-in lintas unit (ke-2, ke-4, ke-6 dst. dapat Bonus Snack: Indomie + 2 Kopi Good Day)</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -307,6 +307,7 @@
           <button onclick="setTxFilter('DP')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="DP">DP</button>
           <button onclick="setTxFilter('Belum bayar')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="Belum bayar">Belum Bayar</button>
           <button onclick="setTxFilter('SNACK_BONUS')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold" data-status="SNACK_BONUS">Bonus Snack (Genap)</button>
+          <button onclick="setTxFilter('UNVERIFIED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold" data-status="UNVERIFIED">Perlu Verifikasi</button>
           <button onclick="setTxFilter('CANCELLED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="CANCELLED">Dibatalkan (Cancel)</button>
         </div>
 
@@ -640,6 +641,31 @@
           <input type="tel" id="tx-wa" oninput="updateModalRepeatPreview()" placeholder="0812xxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
         </div>
 
+        <!-- CHECKLIST VERIFIKASI CHECK-IN (KTP/SIM + SELFIE KUNCI & AKSES KARTU / DILEWATI) -->
+        <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="text-[11px] font-extrabold text-sky-950 flex items-center justify-between">
+            <span>Checklist Verifikasi Check-In</span>
+            <span class="text-[10px] font-semibold text-sky-700">Selfie bisa dilewati jika tamu tidak berkenan</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Identitas (KTP / SIM)</label>
+              <select id="tx-verif-id" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-[11px]">
+                <option value="pending">Belum Dicek</option>
+                <option value="verified">KTP/SIM Terverifikasi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Selfie Kunci & Akses Kartu</label>
+              <select id="tx-verif-selfie" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-[11px]">
+                <option value="pending">Belum Ada</option>
+                <option value="verified">Selfie OK</option>
+                <option value="waived">Dilewati (Tamu Tidak Berkenan)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         <!-- PREVIEW RIWAYAT CHECK-IN LINTAS UNIT & BONUS SNACK -->
         <div id="tx-repeat-preview" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] space-y-1"></div>
 
@@ -699,9 +725,9 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI CHECK-IN (PILIH DP / BELUM BAYAR / LUNAS) -->
-  <div id="checkin-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4">
+  <!-- MODAL KONFIRMASI CHECK-IN (PILIH DP / BELUM BAYAR / LUNAS + VERIFIKASI) -->
+  <div id="checkin-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-extrabold text-base">Proses Check-In Tamu</h3>
         <button onclick="closeModal('checkin-confirm-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -713,6 +739,26 @@
           <p id="ci-pkg-info" class="text-[11px] text-amber-700 font-bold"></p>
           <div id="ci-snack-box" class="hidden mt-1.5 p-2 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-bold text-[11px]"></div>
         </div>
+
+        <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <p class="text-[11px] font-extrabold text-sky-950">Checklist Verifikasi Check-In</p>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Identitas (KTP / SIM)</label>
+            <select id="ci-verif-id" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-[11px]">
+              <option value="pending">Belum Dicek</option>
+              <option value="verified">KTP/SIM Terverifikasi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Selfie Kunci & Akses Kartu</label>
+            <select id="ci-verif-selfie" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-[11px]">
+              <option value="pending">Belum Ada</option>
+              <option value="verified">Selfie OK</option>
+              <option value="waived">Dilewati (Tamu Tidak Berkenan)</option>
+            </select>
+          </div>
+        </div>
+
         <div>
           <label class="block font-bold mb-1">Harga Sewa Total (Rp)</label>
           <input type="number" id="ci-amount" oninput="onCiStatusChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold" />
@@ -1028,26 +1074,62 @@
       return String(tx.notes || '').includes('[SNACK_GIVEN:1]');
     }
 
+    function getVerificationStatus(tx) {
+      const notes = String(tx.notes || '');
+      const idMatch = notes.match(/\[VERIF_ID:(pending|verified)\]/i);
+      const selfieMatch = notes.match(/\[VERIF_SELFIE:(pending|verified|waived)\]/i);
+
+      const idStatus = idMatch ? idMatch[1].toLowerCase() : 'pending';
+      const selfieStatus = selfieMatch ? selfieMatch[1].toLowerCase() : 'pending';
+
+      const idReady = idStatus === 'verified';
+      const selfieReady = selfieStatus === 'verified' || selfieStatus === 'waived';
+      const isComplete = idReady && selfieReady;
+
+      let summaryLabel = 'Perlu Verifikasi';
+      let summaryTone = 'bg-amber-100 text-amber-800 border-amber-300';
+      if (isComplete && selfieStatus === 'waived') {
+        summaryLabel = 'Verifikasi OK (Selfie Dilewati)';
+        summaryTone = 'bg-sky-100 text-sky-900 border-sky-300';
+      } else if (isComplete) {
+        summaryLabel = 'Verifikasi Lengkap';
+        summaryTone = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      }
+
+      return {
+        idStatus,
+        selfieStatus,
+        idReady,
+        selfieReady,
+        isComplete,
+        summaryLabel,
+        summaryTone
+      };
+    }
+
     function stripStageMarkers(notesStr) {
       return String(notesStr || '')
         .replace(/\[STAGE:(planned|checked_in|cancelled)\]/gi, '')
         .replace(/\[(CANCEL|RENCANA CHECK-IN)\]/gi, '')
         .replace(/\[SNACK_GIVEN:[01]\]/gi, '')
+        .replace(/\[VERIF_ID:(pending|verified)\]/gi, '')
+        .replace(/\[VERIF_SELFIE:(pending|verified|waived)\]/gi, '')
         .trim();
     }
 
-    function composeNotesWithStage(cleanNotes, stage, snackGivenFlag = false) {
+    function composeNotesWithStage(cleanNotes, stage, snackGivenFlag = false, verifId = 'pending', verifSelfie = 'pending') {
       const base = stripStageMarkers(cleanNotes);
       const parts = [];
       if (base) parts.push(base);
       if (stage === 'planned' || stage === 'cancelled') parts.push(`[STAGE:${stage}]`);
       if (snackGivenFlag) parts.push('[SNACK_GIVEN:1]');
+      parts.push(`[VERIF_ID:${verifId || 'pending'}]`);
+      parts.push(`[VERIF_SELFIE:${verifSelfie || 'pending'}]`);
       return parts.join(' ').trim();
     }
 
     // ================= LOGIKA CHECK-IN KE-N (LINTAS SELURUH UNIT) & BONUS SNACK =================
     function buildRepeatVisitMap() {
-      // Hitung lintas SEMUA unit (transactions global milik user) kecuali yang dibatalkan (cancelled)
       const validVisits = transactions
         .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled')
         .sort((a, b) => {
@@ -1075,7 +1157,6 @@
         };
       });
 
-      // Update total kunjungan keseluruhan per tamu
       Object.keys(visitInfoByTxId).forEach(txId => {
         const txObj = transactions.find(x => x.id === txId);
         if (!txObj) return;
@@ -1113,7 +1194,8 @@
       const currentGiven = isSnackGiven(t);
       const nextGiven = !currentGiven;
       const stage = getGuestStage(t);
-      const newNotes = composeNotesWithStage(t.notes || '', stage, nextGiven);
+      const verif = getVerificationStatus(t);
+      const newNotes = composeNotesWithStage(t.notes || '', stage, nextGiven, verif.idStatus, verif.selfieStatus);
 
       const { error } = await sb.from('transactions').update({ notes: newNotes }).eq('id', txId);
       if (error) return alert('Gagal memperbarui status bonus snack: ' + error.message);
@@ -1123,6 +1205,48 @@
         : `Tanda bonus snack untuk ${t.guest_name} dibatalkan.`
       );
       await syncAllData(false);
+    }
+
+    async function quickUpdateVerification(txId, nextIdStatus, nextSelfieStatus) {
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+      const stage = getGuestStage(t);
+      const verif = getVerificationStatus(t);
+      const idVal = nextIdStatus || verif.idStatus;
+      const selfieVal = nextSelfieStatus || verif.selfieStatus;
+      const newNotes = composeNotesWithStage(t.notes || '', stage, isSnackGiven(t), idVal, selfieVal);
+
+      const { error } = await sb.from('transactions').update({ notes: newNotes }).eq('id', txId);
+      if (error) return alert('Gagal memperbarui verifikasi tamu: ' + error.message);
+
+      showToast(`Status verifikasi ${t.guest_name} diperbarui.`);
+      await syncAllData(false);
+    }
+
+    function renderVerificationBlock(tx, stage) {
+      if (stage === 'cancelled') return '';
+      const verif = getVerificationStatus(tx);
+      const idText = verif.idReady ? 'KTP/SIM: OK' : 'KTP/SIM: Belum';
+      const selfieText = verif.selfieStatus === 'verified'
+        ? 'Selfie Kunci & Kartu: OK'
+        : verif.selfieStatus === 'waived'
+          ? 'Selfie Kunci & Kartu: Dilewati'
+          : 'Selfie Kunci & Kartu: Belum';
+
+      return `
+        <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full border font-extrabold text-[10px] ${verif.summaryTone}">${verif.summaryLabel}</span>
+            <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${verif.idReady ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-white text-slate-600 border border-slate-200'}">${idText}</span>
+            <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${verif.selfieReady ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 border border-slate-200'}">${selfieText}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1">
+            ${!verif.idReady ? `<button type="button" onclick="quickUpdateVerification('${tx.id}', 'verified', null)" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px]">+ KTP/SIM OK</button>` : ''}
+            ${verif.selfieStatus !== 'verified' ? `<button type="button" onclick="quickUpdateVerification('${tx.id}', null, 'verified')" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-[10px]">Selfie OK</button>` : ''}
+            ${verif.selfieStatus !== 'waived' ? `<button type="button" onclick="quickUpdateVerification('${tx.id}', null, 'waived')" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-[10px]">Lewati Selfie</button>` : ''}
+          </div>
+        </div>
+      `;
     }
 
     function getDueDateInfo(apt) {
@@ -1660,6 +1784,7 @@
                 </button>
               </div>
             </div>
+            ${renderVerificationBlock(t, 'planned')}
             ${renderSnackBonusBadgeAndButton(t.id, info, 'planned')}
           </div>
         `;
@@ -1674,10 +1799,14 @@
       if (!t) return;
       const repeatMap = buildRepeatVisitMap();
       const info = repeatMap[t.id];
+      const verif = getVerificationStatus(t);
 
       document.getElementById('ci-tx-id').value = t.id;
       document.getElementById('ci-guest-info').textContent = `${t.guest_name}${info ? ' • Check-In ke-' + info.visitNumber : ''}`;
       document.getElementById('ci-pkg-info').textContent = `${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${formatWADatetime(t.check_in)}`;
+
+      document.getElementById('ci-verif-id').value = verif.idStatus;
+      document.getElementById('ci-verif-selfie').value = verif.selfieStatus;
 
       const snackBox = document.getElementById('ci-snack-box');
       if (info && info.eligibleSnack) {
@@ -1726,12 +1855,15 @@
       if (payStatus === 'Lunas') paidAmount = amount;
       if (payStatus === 'Belum bayar') paidAmount = 0;
 
+      const verifId = document.getElementById('ci-verif-id').value;
+      const verifSelfie = document.getElementById('ci-verif-selfie').value;
+
       const updatedPayload = {
         amount,
         payment_status: payStatus,
         paid_amount: paidAmount,
         payment_method: document.getElementById('ci-payment-method').value,
-        notes: composeNotesWithStage(t.notes || '', 'checked_in', isSnackGiven(t))
+        notes: composeNotesWithStage(t.notes || '', 'checked_in', isSnackGiven(t), verifId, verifSelfie)
       };
 
       const { error } = await sb.from('transactions').update(updatedPayload).eq('id', txId);
@@ -1747,10 +1879,11 @@
       if (!t) return;
       if (!confirm(`Batalkan (Cancel) reservasi tamu "${t.guest_name}"?`)) return;
 
+      const verif = getVerificationStatus(t);
       const payload = {
         payment_status: 'Belum bayar',
         paid_amount: 0,
-        notes: composeNotesWithStage(t.notes || '', 'cancelled', false)
+        notes: composeNotesWithStage(t.notes || '', 'cancelled', false, verif.idStatus, verif.selfieStatus)
       };
 
       const { error } = await sb.from('transactions').update(payload).eq('id', txId);
@@ -1861,9 +1994,11 @@
       const filtered = sortedList.filter(t => {
         const stage = getGuestStage(t);
         const info = repeatMap[t.id];
+        const verif = getVerificationStatus(t);
         if (txStatusFilter === 'ALL') return true;
         if (txStatusFilter === 'CANCELLED') return stage === 'cancelled';
         if (txStatusFilter === 'SNACK_BONUS') return stage !== 'cancelled' && Boolean(info?.eligibleSnack);
+        if (txStatusFilter === 'UNVERIFIED') return stage !== 'cancelled' && !verif.isComplete;
         return stage !== 'cancelled' && t.payment_status === txStatusFilter;
       });
 
@@ -1923,6 +2058,7 @@
               <div>Diterima: <strong>${formatRp(t.paid_amount)}</strong></div>
               <div>Modal Prorata (${t.duration_days} hr): <strong>${formatRp(prorata)}</strong></div>
             </div>
+            ${renderVerificationBlock(t, stage)}
             ${renderSnackBonusBadgeAndButton(t.id, info, stage)}
             ${cleanNotes ? `<p class="text-[11px] italic text-slate-500">Catatan: ${cleanNotes}</p>` : ''}
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-slate-100">
@@ -1984,6 +2120,7 @@
 
       if (id) {
         const t = transactions.find(x => x.id === id);
+        const verif = getVerificationStatus(t);
         document.getElementById('tx-modal-title').textContent = 'Edit Transaksi Tamu';
         document.getElementById('tx-id').value = t.id;
         document.getElementById('tx-date').value = t.transaction_date;
@@ -1991,6 +2128,8 @@
         document.getElementById('tx-package').value = t.package_name || 'Custom';
         document.getElementById('tx-guest').value = t.guest_name;
         document.getElementById('tx-wa').value = t.guest_whatsapp || '';
+        document.getElementById('tx-verif-id').value = verif.idStatus;
+        document.getElementById('tx-verif-selfie').value = verif.selfieStatus;
         document.getElementById('tx-checkin').value = toLocalDatetimeInput(t.check_in);
         document.getElementById('tx-checkout').value = toLocalDatetimeInput(t.check_out);
         document.getElementById('tx-amount').value = t.amount;
@@ -2008,6 +2147,8 @@
         document.getElementById('tx-stage').value = defaultStage;
         document.getElementById('tx-guest').value = '';
         document.getElementById('tx-wa').value = '';
+        document.getElementById('tx-verif-id').value = 'pending';
+        document.getElementById('tx-verif-selfie').value = 'pending';
         document.getElementById('tx-checkin').value = toLocalDatetimeInput(now);
         document.getElementById('tx-status').value = 'Lunas';
         document.getElementById('tx-method').value = 'Transfer';
@@ -2088,6 +2229,8 @@
       const prevSnackGiven = existingTx ? isSnackGiven(existingTx) : false;
 
       const stage = document.getElementById('tx-stage').value;
+      const verifId = document.getElementById('tx-verif-id').value;
+      const verifSelfie = document.getElementById('tx-verif-selfie').value;
       const rawNotes = document.getElementById('tx-notes').value.trim();
       return {
         user_id: currentUser.id,
@@ -2104,7 +2247,7 @@
         payment_method: document.getElementById('tx-method').value,
         payment_status: document.getElementById('tx-status').value,
         paid_amount: Number(document.getElementById('tx-paid').value),
-        notes: composeNotesWithStage(rawNotes, stage, stage === 'cancelled' ? false : prevSnackGiven)
+        notes: composeNotesWithStage(rawNotes, stage, stage === 'cancelled' ? false : prevSnackGiven, verifId, verifSelfie)
       };
     }
 
@@ -2516,14 +2659,15 @@
 
     function exportCSV() {
       const repeatMap = buildRepeatVisitMap();
-      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Bonus Snack,Status Snack,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
+      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack,Status Snack,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
       getAptTransactions().forEach(t => {
         const stage = t.type === 'income' ? getGuestStage(t) : '-';
         const info = t.type === 'income' ? repeatMap[t.id] : null;
+        const verif = t.type === 'income' ? getVerificationStatus(t).summaryLabel : '-';
         const visitLabel = info ? `Ke-${info.visitNumber}` : '-';
         const snackLabel = info?.eligibleSnack ? info.snackItem : '-';
         const snackStatus = info?.eligibleSnack ? (info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan') : '-';
-        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${snackLabel}","${snackStatus}","${t.guest_name || t.description || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
+        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${verif}","${snackLabel}","${snackStatus}","${t.guest_name || t.description || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
