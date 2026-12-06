@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Pantau verifikasi check-in, urutan check-in lintas unit (ke-2, ke-4, ke-6 dst. dapat Bonus Snack: Indomie + 2 Kopi Good Day)</p>
+            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & bonus snack (ke-2, ke-4, ke-6 dst.: Indomie + 2 Kopi Good Day)</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -286,6 +286,26 @@
               <i data-lucide="plus" class="w-4 h-4"></i> Tambah Transaksi
             </button>
           </div>
+        </div>
+
+        <!-- PENCARIAN TRANSAKSI & CEK JUMLAH CHECK-IN TAMU -->
+        <div class="card-surface rounded-2xl p-3.5 space-y-3 shadow-sm border-l-4 border-l-amber-500">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="search"
+                id="tx-search-input"
+                oninput="onTxSearchInput(this.value)"
+                placeholder="Cari nama tamu atau No. WA di transaksi untuk cek sudah berapa kali check-in..."
+                class="input-surface w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-cream text-xs font-semibold focus:outline-none focus:border-amber-500"
+              />
+            </div>
+            <button type="button" id="tx-search-clear-btn" onclick="clearTxSearch()" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold shrink-0">
+              Reset
+            </button>
+          </div>
+          <div id="tx-search-summary" class="hidden"></div>
         </div>
 
         <!-- PANEL KHUSUS TAMU BERENCANA CHECK-IN -->
@@ -1005,6 +1025,7 @@
     let rentPayments = [];
     let settings = null;
     let txStatusFilter = 'ALL';
+    let txSearchQuery = '';
     let financeChartInstance = null;
 
     const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -1627,6 +1648,7 @@
 
       renderPlannedGuests(repeatMap);
       renderUpcomingGuests(repeatMap);
+      renderTxSearchSummary(repeatMap);
       renderTransactionsList(m.mIncomes, repeatMap);
       renderExpensesList(m.mExpenses);
       renderCalendar(month, year);
@@ -1972,6 +1994,106 @@
       openGuestWhatsAppShare(t);
     }
 
+    // ================= PENCARIAN TRANSAKSI & CEK JUMLAH CHECK-IN TAMU =================
+    function onTxSearchInput(val) {
+      txSearchQuery = String(val || '').trim();
+      const clearBtn = document.getElementById('tx-search-clear-btn');
+      clearBtn.classList.toggle('hidden', !txSearchQuery);
+      refreshUI();
+    }
+
+    function clearTxSearch() {
+      txSearchQuery = '';
+      const input = document.getElementById('tx-search-input');
+      if (input) input.value = '';
+      document.getElementById('tx-search-clear-btn').classList.add('hidden');
+      refreshUI();
+    }
+
+    function matchesGuestSearch(tx, rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      if (!q) return true;
+      const qDigits = q.replace(/\D/g, '');
+      const nameMatch = String(tx.guest_name || '').toLowerCase().includes(q);
+      const waRawMatch = String(tx.guest_whatsapp || '').toLowerCase().includes(q);
+      const waDigitsMatch = qDigits.length >= 3 && normalizeWhatsAppPhone(tx.guest_whatsapp).includes(qDigits);
+      const pkgMatch = String(tx.package_name || '').toLowerCase().includes(q);
+      return nameMatch || waRawMatch || waDigitsMatch || pkgMatch;
+    }
+
+    function renderTxSearchSummary(repeatMap = {}) {
+      const box = document.getElementById('tx-search-summary');
+      const q = String(txSearchQuery || '').trim();
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matchingAllIncomes = transactions
+        .filter(t => t.type === 'income' && matchesGuestSearch(t, q))
+        .sort((a, b) => new Date(b.check_in || b.transaction_date || 0) - new Date(a.check_in || a.transaction_date || 0));
+
+      const activeMatches = matchingAllIncomes.filter(t => getGuestStage(t) !== 'cancelled');
+
+      const grouped = new Map();
+      activeMatches.forEach(t => {
+        const key = normalizeGuestKey(t.guest_name, t.guest_whatsapp) || t.id;
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            name: t.guest_name || 'Tamu',
+            phone: t.guest_whatsapp || '-',
+            items: []
+          });
+        }
+        grouped.get(key).items.push({
+          tx: t,
+          info: repeatMap[t.id]
+        });
+      });
+
+      box.classList.remove('hidden');
+      if (!grouped.size) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-cream border border-slate-200 text-xs text-slate-600">Tidak ditemukan transaksi check-in aktif untuk pencarian "<strong>${q}</strong>".</div>`;
+        return;
+      }
+
+      box.innerHTML = Array.from(grouped.values()).map(person => {
+        const totalCheckIns = person.items.length;
+        const snackPendingCount = person.items.filter(x => x.info?.eligibleSnack && !x.info?.snackGiven).length;
+        const aptNames = [...new Set(person.items.map(x => {
+          const foundApt = apartments.find(a => a.id === x.tx.apartment_id);
+          return foundApt?.name || apartment?.name || 'Unit';
+        }))];
+
+        return `
+          <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-extrabold text-sm text-slate-900">${person.name}</span>
+                <span class="text-[11px] text-slate-600 ml-1.5">${person.phone !== '-' ? '• ' + person.phone : ''}</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Unit: ${aptNames.join(', ')}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-purple-700 text-white font-extrabold text-[11px]">
+                  Sudah Check-In ${totalCheckIns}x
+                </span>
+                ${snackPendingCount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">${snackPendingCount} Bonus Snack Belum Diberikan</span>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-purple-200/70">
+              ${person.items.map(x => {
+                const ke = x.info?.visitNumber || '-';
+                const tgl = x.tx.transaction_date || (x.tx.check_in ? x.tx.check_in.slice(0, 10) : '-');
+                const snackTag = x.info?.eligibleSnack ? (x.info.snackGiven ? ' [Snack ✓]' : ' [Snack ⏳]') : '';
+                return `<span class="px-2 py-0.5 rounded-lg bg-white border border-purple-200 text-[10px] font-bold text-slate-800">Ke-${ke} (${tgl})${snackTag}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // ================= TRANSAKSI TAMU CRUD =================
     function setTxFilter(status) {
       txStatusFilter = status;
@@ -1984,7 +2106,12 @@
     }
 
     function renderTransactionsList(list, repeatMap = {}) {
-      const sortedList = [...list].sort((a, b) => {
+      const hasSearch = Boolean(String(txSearchQuery || '').trim());
+      const sourceList = hasSearch
+        ? getAptTransactions().filter(t => t.type === 'income' && matchesGuestSearch(t, txSearchQuery))
+        : list;
+
+      const sortedList = [...sourceList].sort((a, b) => {
         const timeA = new Date(a.check_in || a.created_at || a.transaction_date || 0).getTime();
         const timeB = new Date(b.check_in || b.created_at || b.transaction_date || 0).getTime();
         if (timeB !== timeA) return timeB - timeA;
@@ -2004,7 +2131,7 @@
 
       const container = document.getElementById('tx-list');
       if (!filtered.length) {
-        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada transaksi tamu pada filter/periode ini.</div>';
+        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada transaksi tamu pada filter/pencarian ini.</div>';
         return;
       }
       const dailyCap = Number(apartment?.monthly_rent || 1600000) / 30;
@@ -2045,7 +2172,7 @@
                   ${visitBadge}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${isCancelled ? 'Dibatalkan' : t.payment_status}</span>
                 </div>
-                <p class="text-xs text-amber-600 font-bold mt-0.5">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${t.payment_method}</p>
+                <p class="text-xs text-amber-600 font-bold mt-0.5">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${t.payment_method}${t.guest_whatsapp ? ' • WA: ' + t.guest_whatsapp : ''}</p>
               </div>
               <div class="text-right">
                 <p class="text-sm font-extrabold ${isCancelled ? 'text-slate-400 line-through' : 'text-emerald-600'}">${formatRp(t.amount)}</p>
