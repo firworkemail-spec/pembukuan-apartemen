@@ -215,15 +215,15 @@
 
         <!-- LIST TAMU BERENCANA CHECK-IN DI DASHBOARD -->
         <div class="card-surface rounded-2xl p-4 space-y-3 border-l-4 border-l-blue-500">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 class="text-sm font-extrabold flex items-center gap-2">
-                <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600"></i>
-                Tamu Berencana Check-In (<span id="dash-planned-count">0</span>)
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                <span>Tamu Berencana Check-In (<span id="dash-planned-count">0</span>)</span>
               </h2>
               <p class="text-[11px] text-slate-500 text-muted">Kirim pengingat WA, cek urutan check-in & bonus snack, lalu proses check-in</p>
             </div>
-            <button onclick="openTxModal(null, 'planned')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+            <button onclick="openTxModal(null, 'planned')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold self-start sm:self-auto">
               + Rencana Check-In
             </button>
           </div>
@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & bonus snack setiap 3x check-in (ke-3, ke-6, ke-9...): Indomie + 2 Kopi Good Day</p>
+            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & bonus snack (ke-2, ke-4, ke-6 dst.: Indomie + 2 Kopi Good Day)</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -317,7 +317,7 @@
                 <span>Rekap Tamu Repeat &amp; Status Snack (<span id="repeat-recap-count">0</span>)</span>
               </h3>
               <p class="text-[11px] text-slate-500 text-muted leading-relaxed">
-                Akumulasi check-in aktif lintas seluruh unit &bull; Bonus snack setiap 3x check-in (ke-3, ke-6, ke-9...): <strong>Indomie + 2 Kopi Good Day</strong>
+                Akumulasi check-in aktif lintas seluruh unit &bull; Bonus snack genap (ke-2, ke-4, ke-6...): <strong>Indomie + 2 Kopi Good Day</strong>
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px] font-bold shrink-0">
@@ -345,13 +345,13 @@
 
         <!-- FILTER STATUS PEMBAYARAN & RESERVASI -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar">
-          <button onclick="setTxFilter('ALL')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold" data-status="ALL">Semua</button>
-          <button onclick="setTxFilter('Lunas')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="Lunas">Lunas</button>
-          <button onclick="setTxFilter('DP')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="DP">DP</button>
-          <button onclick="setTxFilter('Belum bayar')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="Belum bayar">Belum Bayar</button>
-          <button onclick="setTxFilter('SNACK_BONUS')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold" data-status="SNACK_BONUS">Bonus Snack (3x)</button>
-          <button onclick="setTxFilter('UNVERIFIED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold" data-status="UNVERIFIED">Perlu Verifikasi</button>
-          <button onclick="setTxFilter('CANCELLED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" data-status="CANCELLED">Dibatalkan (Cancel)</button>
+          <button onclick="setTxFilter('ALL')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0" data-status="ALL">Semua</button>
+          <button onclick="setTxFilter('Lunas')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="Lunas">Lunas</button>
+          <button onclick="setTxFilter('DP')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="DP">DP</button>
+          <button onclick="setTxFilter('Belum bayar')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="Belum bayar">Belum Bayar</button>
+          <button onclick="setTxFilter('SNACK_BONUS')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold shrink-0" data-status="SNACK_BONUS">Bonus Snack (Genap)</button>
+          <button onclick="setTxFilter('UNVERIFIED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold shrink-0" data-status="UNVERIFIED">Perlu Verifikasi</button>
+          <button onclick="setTxFilter('CANCELLED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="CANCELLED">Dibatalkan (Cancel)</button>
         </div>
 
         <div id="tx-list" class="space-y-3"></div>
@@ -1036,7 +1036,6 @@
     ];
 
     const SNACK_REWARD_ITEM = 'Indomie + 2 Kopi Good Day';
-    const SNACK_CYCLE = 3;
 
     // ================= STATE APLIKASI =================
     let currentUser = null;
@@ -1174,17 +1173,7 @@
       return parts.join(' ').trim();
     }
 
-    // ================= LOGIKA CHECK-IN KE-N (LINTAS SELURUH UNIT) & BONUS SNACK SETIAP 3X =================
-    function isSnackEligibleVisit(visitNumber) {
-      return Number(visitNumber) >= SNACK_CYCLE && Number(visitNumber) % SNACK_CYCLE === 0;
-    }
-
-    function getNextSnackMilestone(visitNumber) {
-      const n = Math.max(1, Number(visitNumber || 1));
-      const rem = n % SNACK_CYCLE;
-      return rem === 0 ? n : n + (SNACK_CYCLE - rem);
-    }
-
+    // ================= LOGIKA CHECK-IN KE-N (LINTAS SELURUH UNIT) & BONUS SNACK =================
     function buildRepeatVisitMap() {
       const validVisits = transactions
         .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled')
@@ -1203,12 +1192,11 @@
         if (!key) return;
         counterByKey[key] = (counterByKey[key] || 0) + 1;
         const visitNumber = counterByKey[key];
-        const eligibleSnack = isSnackEligibleVisit(visitNumber);
+        const eligibleSnack = visitNumber >= 2 && visitNumber % 2 === 0;
         visitInfoByTxId[t.id] = {
           visitNumber,
           totalVisitsForGuest: visitNumber,
           eligibleSnack,
-          nextSnackMilestone: getNextSnackMilestone(visitNumber),
           snackItem: SNACK_REWARD_ITEM,
           snackGiven: eligibleSnack ? isSnackGiven(t) : false
         };
@@ -1237,12 +1225,10 @@
       }).length;
 
       const nextNumber = existingCount + 1;
-      const eligibleSnack = isSnackEligibleVisit(nextNumber);
-      const nextBonusVisit = getNextSnackMilestone(nextNumber);
+      const eligibleSnack = nextNumber >= 2 && nextNumber % 2 === 0;
       return {
         nextNumber,
         eligibleSnack,
-        nextBonusVisit,
         snackItem: SNACK_REWARD_ITEM
       };
     }
@@ -1704,7 +1690,7 @@
         <div class="mt-2 p-2.5 rounded-xl border ${given ? 'bg-emerald-50/90 border-emerald-300' : 'bg-amber-50 border-amber-300'} flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${given ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-900'}">
-              Bonus Snack (3x): ${info.snackItem}
+              Bonus Snack: ${info.snackItem}
             </span>
             <span class="font-bold ${given ? 'text-emerald-700' : 'text-amber-900'}">
               ${given ? '✓ Sudah Diberikan' : 'Belum Diberikan (Check-In ke-' + info.visitNumber + ')'}
@@ -1717,7 +1703,7 @@
       `;
     }
 
-    // ================= REKAP TAMU REPEAT & STATUS BONUS SNACK LINTAS UNIT (SETIAP 3X CHECK-IN) =================
+    // ================= REKAP TAMU REPEAT & STATUS BONUS SNACK LINTAS UNIT =================
     function setRepeatFilter(mode) {
       repeatFilterMode = mode;
       document.querySelectorAll('.repeat-filter-btn').forEach(btn => {
@@ -1761,11 +1747,9 @@
             visits: []
           });
         }
-        const visitNum = byGuest.get(key).visits.length + 1;
         const info = repeatMap[t.id] || {
-          visitNumber: visitNum,
-          eligibleSnack: isSnackEligibleVisit(visitNum),
-          nextSnackMilestone: getNextSnackMilestone(visitNum),
+          visitNumber: byGuest.get(key).visits.length + 1,
+          eligibleSnack: false,
           snackItem: SNACK_REWARD_ITEM,
           snackGiven: isSnackGiven(t)
         };
@@ -1785,7 +1769,6 @@
           const givenSnackVisits = eligibleVisits.filter(v => v.info.snackGiven);
           const uniqueUnits = [...new Set(g.visits.map(v => v.aptName))];
           const lastVisit = g.visits[g.visits.length - 1];
-          const nextBonusAt = getNextSnackMilestone(g.visits.length + 1);
           return {
             ...g,
             totalCheckIns: g.visits.length,
@@ -1793,7 +1776,6 @@
             pendingSnackVisits,
             givenSnackVisits,
             uniqueUnits,
-            nextBonusAt,
             lastVisitTime: new Date(lastVisit.tx.check_in || lastVisit.tx.transaction_date || 0).getTime()
           };
         })
@@ -1833,11 +1815,11 @@
         const hasPendingSnack = g.pendingSnackVisits.length > 0;
         const hasGivenSnack = g.givenSnackVisits.length > 0;
 
-        let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[10px]">Bonus Snack Berikutnya: Ke-${g.nextBonusAt}</span>`;
+        let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">Tidak Ada Bonus Menggantung</span>`;
         if (hasPendingSnack) {
           statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">⏳ ${g.pendingSnackVisits.length}x Snack Belum Diberikan</span>`;
         } else if (hasGivenSnack) {
-          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">✓ Snack Sudah Diberikan (${g.givenSnackVisits.length}x) &bull; Next Ke-${g.nextBonusAt}</span>`;
+          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">✓ Snack Sudah Diberikan (${g.givenSnackVisits.length}x)</span>`;
         }
 
         const snackActionButtons = g.eligibleVisits.map(v => {
@@ -1865,7 +1847,7 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-extrabold text-[10px]">Total ${g.totalCheckIns}x Check-In</span>
                   ${statusBadgeHtml}
                 </div>
-                <p class="text-[10px] text-slate-500 leading-snug">Unit dikunjungi: <strong>${g.uniqueUnits.join(', ')}</strong> &bull; Bonus tiap 3x check-in: <strong>${SNACK_REWARD_ITEM}</strong></p>
+                <p class="text-[10px] text-slate-500 leading-snug">Unit dikunjungi: <strong>${g.uniqueUnits.join(', ')}</strong> &bull; Bonus genap: <strong>${SNACK_REWARD_ITEM}</strong></p>
               </div>
               ${snackActionButtons ? `<div class="flex flex-wrap items-center gap-1.5 pt-1 sm:pt-0">${snackActionButtons}</div>` : ''}
             </div>
@@ -1950,6 +1932,34 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
+    // ================= PANDUAN CHECK-IN MANDIRI (TERPISAH) =================
+    function buildEntryDirectionMessage(unitLabel = 'Saladin Mansion') {
+      return [
+        `*PANDUAN CHECK-IN APARTEMEN ${String(unitLabel).toUpperCase()}*`,
+        ``,
+        `Halo Kak, mohon maaf sebelumnya saat ini kami sedang tidak berada di lokasi untuk mengantar langsung ke kamar. Berikut panduan detail arah masuknya ya Kak:`,
+        ``,
+        `1. *Menuju Lobby:* Bila sudah sampai di Apartemen ${unitLabel}, silakan jalan ke arah lobby dan masuk lewat pintu di samping *ATM BCA*.`,
+        `2. *Posisi Pintu Akses di Lobby:* Begitu masuk ke area lobby, perhatikan persis di depan pintu masuk lobby ada satu pintu lagi di *sebelah kiri* (pintu akses menuju area lift dalam).`,
+        `3. *Cara Masuk Lewat Pintu Kiri:* Pintu sebelah kiri tersebut menggunakan akses kartu penghuni. Saat ada orang yang membuka pintu atau mau masuk/keluar melewati pintu itu, Kakak silakan langsung ikut masuk ya.`,
+        `4. *Jika Belum Ada yang Lewat:* Kalau pintu sebelah kiri sedang tertutup dan belum ada penghuni yang keluar-masuk, Kakak duduk dulu saja di *bangku tunggu* yang ada di area lobby. Begitu terdengar bunyi pintu terbuka atau terlihat ada orang yang mau masuk/keluar dari pintu kiri tersebut, Kakak langsung sigap ikut masuk.`,
+        `5. *Naik Lift:* Setelah berhasil masuk melewati pintu kiri itu, Kakak tinggal lanjut jalan ke area dalam dan langsung naik lift.`,
+        ``,
+        `Jika sudah masuk ke dalam atau ada kendala di area lobby, silakan langsung kabari kami di chat ini ya Kak.`
+      ].join('\n');
+    }
+
+    function sendEntryDirectionWA(txId) {
+      const t = transactions.find(x => x.id === txId);
+      const unitName = apartment?.name || 'Saladin Mansion';
+      const msg = buildEntryDirectionMessage(unitName);
+      const phone = t ? normalizeWhatsAppPhone(t.guest_whatsapp) : '';
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
     // ================= TAMU BERENCANA CHECK-IN & AKSI CHECK-IN / CANCEL =================
     function getAllPlannedGuests() {
       return getAptTransactions()
@@ -1966,8 +1976,10 @@
       const txContainer = document.getElementById('tx-planned-list');
 
       if (!planned.length) {
-        dashContainer.innerHTML = '<p class="text-slate-400 py-3 text-center text-xs">Belum ada tamu berencana check-in.</p>';
-        txContainer.innerHTML = '<div class="py-5 px-3 rounded-xl bg-white/80 border border-dashed border-blue-200 text-center text-xs font-medium text-slate-500">Belum ada tamu berencana check-in.</div>';
+        const emptyDashHtml = '<p class="text-slate-400 py-3 text-center text-xs">Belum ada tamu berencana check-in.</p>';
+        const emptyTxHtml = '<div class="py-5 px-3 rounded-xl bg-white/80 border border-dashed border-blue-200 text-center text-xs font-medium text-slate-500">Belum ada tamu berencana check-in.</div>';
+        dashContainer.innerHTML = emptyDashHtml;
+        txContainer.innerHTML = emptyTxHtml;
         return;
       }
 
@@ -1977,7 +1989,7 @@
           ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Check-In ke-${info.visitNumber}</span>`
           : '';
         const snackPill = info && info.eligibleSnack
-          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${info.snackGiven ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-200 text-amber-950'}">${info.snackGiven ? 'Snack Diberikan' : 'Bonus Snack (3x): ' + info.snackItem}</span>`
+          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${info.snackGiven ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-200 text-amber-950'}">${info.snackGiven ? 'Snack Diberikan' : 'Bonus Snack: ' + info.snackItem}</span>`
           : '';
 
         const badgeColor = t.payment_status === 'Lunas'
@@ -2009,6 +2021,9 @@
                 </button>
                 <button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-[11px]">
                   Cancel
+                </button>
+                <button type="button" onclick="sendEntryDirectionWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-[11px]">
+                  Panduan Check In
                 </button>
                 <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
                   Detail WA
@@ -2045,7 +2060,7 @@
       const snackBox = document.getElementById('ci-snack-box');
       if (info && info.eligibleSnack) {
         snackBox.classList.remove('hidden');
-        snackBox.textContent = `🎁 Berhak Bonus Snack 3x (${info.snackItem}) — Status saat ini: ${info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan'}`;
+        snackBox.textContent = `🎁 Berhak Bonus Snack (${info.snackItem}) — Status saat ini: ${info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan'}`;
       } else {
         snackBox.classList.add('hidden');
         snackBox.textContent = '';
@@ -2273,7 +2288,6 @@
       box.innerHTML = Array.from(grouped.values()).map(person => {
         const totalCheckIns = person.items.length;
         const snackPendingCount = person.items.filter(x => x.info?.eligibleSnack && !x.info?.snackGiven).length;
-        const nextBonusVisit = getNextSnackMilestone(totalCheckIns + 1);
         const aptNames = [...new Set(person.items.map(x => {
           const foundApt = apartments.find(a => a.id === x.tx.apartment_id);
           return foundApt?.name || apartment?.name || 'Unit';
@@ -2285,7 +2299,7 @@
               <div>
                 <span class="font-extrabold text-sm text-slate-900">${person.name}</span>
                 <span class="text-[11px] text-slate-600 ml-1.5">${person.phone !== '-' ? '• ' + person.phone : ''}</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5">Unit: ${aptNames.join(', ')} • Bonus snack (tiap 3x) berikutnya: Check-In ke-${nextBonusVisit}</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Unit: ${aptNames.join(', ')}</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2.5 py-1 rounded-full bg-purple-700 text-white font-extrabold text-[11px]">
@@ -2298,7 +2312,7 @@
               ${person.items.map(x => {
                 const ke = x.info?.visitNumber || '-';
                 const tgl = x.tx.transaction_date || (x.tx.check_in ? x.tx.check_in.slice(0, 10) : '-');
-                const snackTag = x.info?.eligibleSnack ? (x.info.snackGiven ? ' [Snack 3x ✓]' : ' [Snack 3x ⏳]') : '';
+                const snackTag = x.info?.eligibleSnack ? (x.info.snackGiven ? ' [Snack ✓]' : ' [Snack ⏳]') : '';
                 return `<span class="px-2 py-0.5 rounded-lg bg-white border border-purple-200 text-[10px] font-bold text-slate-800">Ke-${ke} (${tgl})${snackTag}</span>`;
               }).join('')}
             </div>
@@ -2312,8 +2326,8 @@
       txStatusFilter = status;
       document.querySelectorAll('.tx-filter-btn').forEach(b => {
         b.className = b.dataset.status === status
-          ? 'tx-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold'
-          : 'tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold';
+          ? 'tx-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0'
+          : 'tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shrink-0';
       });
       refreshUI();
     }
@@ -2405,6 +2419,7 @@
               ${isPlanned ? `<button type="button" onclick="sendCheckInReminderWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[11px] font-extrabold">Ingatkan WA</button>` : ''}
               ${isPlanned ? `<button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Check-In</button>` : ''}
               ${!isCancelled ? `<button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold">Cancel</button>` : ''}
+              <button type="button" onclick="sendEntryDirectionWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-extrabold">Panduan Check In</button>
               <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1">
                 <i data-lucide="share-2" class="w-3 h-3"></i> Share Detail WA
               </button>
@@ -2436,9 +2451,10 @@
 
       box.classList.remove('hidden');
       if (pred.eligibleSnack) {
-        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Tamu ini akan tercatat sebagai <span class="underline">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-amber-800 font-bold">Berhak Bonus Snack (setiap 3x check-in): ${pred.snackItem} (bisa ditandai "Sudah Diberikan" setelah disimpan).</div>`;
+        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Tamu ini akan tercatat sebagai <span class="underline">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-amber-800 font-bold">Berhak Bonus Snack: ${pred.snackItem} (bisa ditandai "Sudah Diberikan" setelah disimpan).</div>`;
       } else {
-        box.innerHTML = `<div class="font-bold text-slate-800">Tamu ini tercatat sebagai <span class="font-extrabold text-purple-800">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-slate-600">Bonus snack (${pred.snackItem}) diberikan setiap 3x check-in — berikutnya pada Check-In ke-${pred.nextBonusVisit}.</div>`;
+        const nextBonusVisit = pred.nextNumber % 2 === 0 ? pred.nextNumber : pred.nextNumber + 1;
+        box.innerHTML = `<div class="font-bold text-slate-800">Tamu ini tercatat sebagai <span class="font-extrabold text-purple-800">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-slate-600">Bonus snack (${pred.snackItem}) diberikan pada Check-In ke-${nextBonusVisit}.</div>`;
       }
     }
 
@@ -2998,7 +3014,7 @@
 
     function exportCSV() {
       const repeatMap = buildRepeatVisitMap();
-      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack (3x),Status Snack,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
+      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack,Status Snack,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
       getAptTransactions().forEach(t => {
         const stage = t.type === 'income' ? getGuestStage(t) : '-';
         const info = t.type === 'income' ? repeatMap[t.id] : null;
