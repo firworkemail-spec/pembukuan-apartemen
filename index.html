@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & bonus snack (ke-2, ke-4, ke-6 dst.: Indomie + 2 Kopi Good Day)</p>
+            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & nomor WA (contoh: Najlaa) + bonus snack genap (Indomie + 2 Kopi Good Day)</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -317,7 +317,7 @@
                 <span>Rekap Tamu Repeat &amp; Status Snack (<span id="repeat-recap-count">0</span>)</span>
               </h3>
               <p class="text-[11px] text-slate-500 text-muted leading-relaxed">
-                Akumulasi check-in aktif lintas seluruh unit &bull; Bonus snack genap (ke-2, ke-4, ke-6...): <strong>Indomie + 2 Kopi Good Day</strong>
+                Akumulasi check-in aktif berdasarkan nama tamu lintas unit &amp; nomor WA &bull; Bonus genap (ke-2, ke-4, ke-6...): <strong>Indomie + 2 Kopi Good Day</strong>
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px] font-bold shrink-0">
@@ -1088,11 +1088,16 @@
       return digits;
     }
 
+    // Satukan tamu berdasarkan nama (misal "Najlaa" dengan nomor WA berbeda tetap 1 tamu)
     function normalizeGuestKey(name, phone) {
-      const cleanPhone = normalizeWhatsAppPhone(phone);
-      const cleanName = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      if (cleanPhone && cleanPhone.length >= 8) return `wa:${cleanPhone}`;
+      const cleanName = String(name || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
       if (cleanName) return `name:${cleanName}`;
+
+      const cleanPhone = normalizeWhatsAppPhone(phone);
+      if (cleanPhone && cleanPhone.length >= 8) return `wa:${cleanPhone}`;
       return '';
     }
 
@@ -1173,7 +1178,7 @@
       return parts.join(' ').trim();
     }
 
-    // ================= LOGIKA CHECK-IN KE-N (LINTAS SELURUH UNIT) & BONUS SNACK =================
+    // ================= LOGIKA CHECK-IN KE-N (LINTAS UNIT & LINTAS NO. WA) & BONUS SNACK =================
     function buildRepeatVisitMap() {
       const validVisits = transactions
         .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled')
@@ -1703,7 +1708,7 @@
       `;
     }
 
-    // ================= REKAP TAMU REPEAT & STATUS BONUS SNACK LINTAS UNIT =================
+    // ================= REKAP TAMU REPEAT & STATUS BONUS SNACK LINTAS UNIT & LINTAS NO. WA =================
     function setRepeatFilter(mode) {
       repeatFilterMode = mode;
       document.querySelectorAll('.repeat-filter-btn').forEach(btn => {
@@ -1739,13 +1744,17 @@
       validVisits.forEach(t => {
         const key = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
         if (!key) return;
+        const phoneVal = String(t.guest_whatsapp || '').trim();
         if (!byGuest.has(key)) {
           byGuest.set(key, {
             key,
             name: t.guest_name || 'Tamu',
-            phone: t.guest_whatsapp || '-',
+            phone: phoneVal || '-',
+            phones: phoneVal ? [phoneVal] : [],
             visits: []
           });
+        } else if (phoneVal && !byGuest.get(key).phones.includes(phoneVal)) {
+          byGuest.get(key).phones.push(phoneVal);
         }
         const info = repeatMap[t.id] || {
           visitNumber: byGuest.get(key).visits.length + 1,
@@ -1807,13 +1816,16 @@
 
       const container = document.getElementById('repeat-guest-recap');
       if (!filtered.length) {
-        container.innerHTML = `<div class="py-4 px-3 rounded-xl bg-cream/60 border border-dashed border-slate-200 text-center text-slate-400">${allGroups.length ? 'Tidak ada tamu repeat yang sesuai filter/pencarian ini.' : 'Belum ada tamu repeat (check-in 2x atau lebih lintas unit).'}</div>`;
+        container.innerHTML = `<div class="py-4 px-3 rounded-xl bg-cream/60 border border-dashed border-slate-200 text-center text-slate-400">${allGroups.length ? 'Tidak ada tamu repeat yang sesuai filter/pencarian ini.' : 'Belum ada tamu repeat (check-in 2x atau lebih lintas unit/nomor WA).'}</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(g => {
         const hasPendingSnack = g.pendingSnackVisits.length > 0;
         const hasGivenSnack = g.givenSnackVisits.length > 0;
+        const phoneDisplay = g.phones && g.phones.length
+          ? g.phones.join(' / ')
+          : (g.phone !== '-' ? g.phone : '');
 
         let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">Tidak Ada Bonus Menggantung</span>`;
         if (hasPendingSnack) {
@@ -1841,7 +1853,7 @@
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-extrabold text-sm text-slate-900">${g.name}</span>
-                  ${g.phone !== '-' ? `<span class="text-[11px] font-semibold text-slate-500">&bull; ${g.phone}</span>` : ''}
+                  ${phoneDisplay ? `<span class="text-[11px] font-semibold text-slate-500">&bull; WA: ${phoneDisplay}</span>` : ''}
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-extrabold text-[10px]">Total ${g.totalCheckIns}x Check-In</span>
@@ -1854,6 +1866,7 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/70">
               ${g.visits.map(v => {
                 const tgl = v.tx.transaction_date || (v.tx.check_in ? v.tx.check_in.slice(0, 10) : '-');
+                const waShort = (v.tx.guest_whatsapp || '').trim();
                 let pillStyle = 'bg-white border-slate-200 text-slate-700';
                 let extraNote = '';
                 if (v.info.eligibleSnack) {
@@ -1865,7 +1878,7 @@
                     extraNote = ' &bull; Snack Belum Diberikan';
                   }
                 }
-                return `<span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${pillStyle}">Ke-${v.info.visitNumber}: ${v.aptName} (${tgl})${extraNote}</span>`;
+                return `<span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${pillStyle}">Ke-${v.info.visitNumber}: ${v.aptName} (${tgl}${waShort ? ' &bull; ' + waShort : ''})${extraNote}</span>`;
               }).join('')}
             </div>
           </div>
@@ -2261,17 +2274,33 @@
         .filter(t => t.type === 'income' && matchesGuestSearch(t, q))
         .sort((a, b) => new Date(b.check_in || b.transaction_date || 0) - new Date(a.check_in || a.transaction_date || 0));
 
-      const activeMatches = matchingAllIncomes.filter(t => getGuestStage(t) !== 'cancelled');
+      const matchedKeys = new Set(
+        matchingAllIncomes
+          .filter(t => getGuestStage(t) !== 'cancelled')
+          .map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp))
+          .filter(Boolean)
+      );
+
+      const activeMatches = transactions
+        .filter(t => {
+          if (t.type !== 'income' || getGuestStage(t) === 'cancelled') return false;
+          const k = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
+          return k && matchedKeys.has(k);
+        })
+        .sort((a, b) => new Date(b.check_in || b.transaction_date || 0) - new Date(a.check_in || a.transaction_date || 0));
 
       const grouped = new Map();
       activeMatches.forEach(t => {
         const key = normalizeGuestKey(t.guest_name, t.guest_whatsapp) || t.id;
+        const waVal = String(t.guest_whatsapp || '').trim();
         if (!grouped.has(key)) {
           grouped.set(key, {
             name: t.guest_name || 'Tamu',
-            phone: t.guest_whatsapp || '-',
+            phones: waVal ? [waVal] : [],
             items: []
           });
+        } else if (waVal && !grouped.get(key).phones.includes(waVal)) {
+          grouped.get(key).phones.push(waVal);
         }
         grouped.get(key).items.push({
           tx: t,
@@ -2298,7 +2327,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="font-extrabold text-sm text-slate-900">${person.name}</span>
-                <span class="text-[11px] text-slate-600 ml-1.5">${person.phone !== '-' ? '• ' + person.phone : ''}</span>
+                <span class="text-[11px] text-slate-600 ml-1.5">${person.phones.length ? '• WA: ' + person.phones.join(' / ') : ''}</span>
                 <span class="block text-[10px] text-slate-500 mt-0.5">Unit: ${aptNames.join(', ')}</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -2312,8 +2341,9 @@
               ${person.items.map(x => {
                 const ke = x.info?.visitNumber || '-';
                 const tgl = x.tx.transaction_date || (x.tx.check_in ? x.tx.check_in.slice(0, 10) : '-');
+                const waItem = (x.tx.guest_whatsapp || '').trim();
                 const snackTag = x.info?.eligibleSnack ? (x.info.snackGiven ? ' [Snack ✓]' : ' [Snack ⏳]') : '';
-                return `<span class="px-2 py-0.5 rounded-lg bg-white border border-purple-200 text-[10px] font-bold text-slate-800">Ke-${ke} (${tgl})${snackTag}</span>`;
+                return `<span class="px-2 py-0.5 rounded-lg bg-white border border-purple-200 text-[10px] font-bold text-slate-800">Ke-${ke} (${tgl}${waItem ? ' • ' + waItem : ''})${snackTag}</span>`;
               }).join('')}
             </div>
           </div>
@@ -2334,9 +2364,18 @@
 
     function renderTransactionsList(list, repeatMap = {}) {
       const hasSearch = Boolean(String(txSearchQuery || '').trim());
-      const sourceList = hasSearch
-        ? getAptTransactions().filter(t => t.type === 'income' && matchesGuestSearch(t, txSearchQuery))
-        : list;
+      let sourceList = list;
+      if (hasSearch) {
+        const directMatches = transactions.filter(t => t.type === 'income' && matchesGuestSearch(t, txSearchQuery));
+        const matchedNames = new Set(
+          directMatches.map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp)).filter(Boolean)
+        );
+        sourceList = transactions.filter(t => {
+          if (t.type !== 'income') return false;
+          const k = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
+          return matchesGuestSearch(t, txSearchQuery) || (k && matchedNames.has(k));
+        });
+      }
 
       const sortedList = [...sourceList].sort((a, b) => {
         const timeA = new Date(a.check_in || a.created_at || a.transaction_date || 0).getTime();
@@ -2388,6 +2427,8 @@
           : '';
 
         const cleanNotes = stripStageMarkers(t.notes || '');
+        const aptObj = apartments.find(a => a.id === t.apartment_id);
+        const unitLabel = aptObj?.name && aptObj.id !== activeAptId ? ` &bull; ${aptObj.name}` : '';
 
         return `
           <div class="card-surface rounded-2xl p-4 shadow-sm space-y-2.5 ${isCancelled ? 'opacity-75' : ''}">
@@ -2399,7 +2440,7 @@
                   ${visitBadge}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${isCancelled ? 'Dibatalkan' : t.payment_status}</span>
                 </div>
-                <p class="text-xs text-amber-600 font-bold leading-snug">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} &bull; ${t.payment_method}${t.guest_whatsapp ? ' &bull; WA: ' + t.guest_whatsapp : ''}</p>
+                <p class="text-xs text-amber-600 font-bold leading-snug">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} &bull; ${t.payment_method}${t.guest_whatsapp ? ' &bull; WA: ' + t.guest_whatsapp : ''}${unitLabel}</p>
               </div>
               <div class="flex items-baseline justify-between sm:block sm:text-right pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                 <p class="text-sm font-extrabold ${isCancelled ? 'text-slate-400 line-through' : 'text-emerald-600'}">${formatRp(t.amount)}</p>
@@ -2449,12 +2490,23 @@
         return;
       }
 
+      const key = normalizeGuestKey(guestName, guestWa);
+      const knownPhones = [...new Set(
+        transactions
+          .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && normalizeGuestKey(t.guest_name, t.guest_whatsapp) === key)
+          .map(t => String(t.guest_whatsapp || '').trim())
+          .filter(Boolean)
+      )];
+      const phoneNote = knownPhones.length
+        ? `<div class="text-[10px] text-slate-600">No. WA tercatat sebelumnya untuk nama ini: <strong>${knownPhones.join(' / ')}</strong></div>`
+        : '';
+
       box.classList.remove('hidden');
       if (pred.eligibleSnack) {
-        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Tamu ini akan tercatat sebagai <span class="underline">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-amber-800 font-bold">Berhak Bonus Snack: ${pred.snackItem} (bisa ditandai "Sudah Diberikan" setelah disimpan).</div>`;
+        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Tamu ini akan tercatat sebagai <span class="underline">Check-In ke-${pred.nextNumber}</span> (lintas unit &amp; nomor WA)</div><div class="text-amber-800 font-bold">Berhak Bonus Snack: ${pred.snackItem} (bisa ditandai "Sudah Diberikan" setelah disimpan).</div>${phoneNote}`;
       } else {
         const nextBonusVisit = pred.nextNumber % 2 === 0 ? pred.nextNumber : pred.nextNumber + 1;
-        box.innerHTML = `<div class="font-bold text-slate-800">Tamu ini tercatat sebagai <span class="font-extrabold text-purple-800">Check-In ke-${pred.nextNumber}</span> (lintas seluruh unit)</div><div class="text-slate-600">Bonus snack (${pred.snackItem}) diberikan pada Check-In ke-${nextBonusVisit}.</div>`;
+        box.innerHTML = `<div class="font-bold text-slate-800">Tamu ini tercatat sebagai <span class="font-extrabold text-purple-800">Check-In ke-${pred.nextNumber}</span> (lintas unit &amp; nomor WA)</div><div class="text-slate-600">Bonus snack (${pred.snackItem}) diberikan pada Check-In ke-${nextBonusVisit}.</div>${phoneNote}`;
       }
     }
 
@@ -3014,7 +3066,7 @@
 
     function exportCSV() {
       const repeatMap = buildRepeatVisitMap();
-      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack,Status Snack,Tamu/Keterangan,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
+      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack,Status Snack,Tamu/Keterangan,No. WA,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
       getAptTransactions().forEach(t => {
         const stage = t.type === 'income' ? getGuestStage(t) : '-';
         const info = t.type === 'income' ? repeatMap[t.id] : null;
@@ -3022,7 +3074,7 @@
         const visitLabel = info ? `Ke-${info.visitNumber}` : '-';
         const snackLabel = info?.eligibleSnack ? info.snackItem : '-';
         const snackStatus = info?.eligibleSnack ? (info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan') : '-';
-        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${verif}","${snackLabel}","${snackStatus}","${t.guest_name || t.description || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
+        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${verif}","${snackLabel}","${snackStatus}","${t.guest_name || t.description || ''}","${t.guest_whatsapp || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
