@@ -221,7 +221,7 @@
                 <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
                 <span>Tamu Berencana Check-In (<span id="dash-planned-count">0</span>)</span>
               </h2>
-              <p class="text-[11px] text-slate-500 text-muted">Kirim pengingat WA, cek urutan check-in & bonus snack, lalu proses check-in</p>
+              <p class="text-[11px] text-slate-500 text-muted">Kirim pengingat WA, cek urutan check-in & bonus snack 3x, lalu proses check-in</p>
             </div>
             <button onclick="openTxModal(null, 'planned')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold self-start sm:self-auto">
               + Rencana Check-In
@@ -276,7 +276,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold">Transaksi & Reservasi Tamu</h2>
-            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu untuk cek jumlah check-in lintas unit & nomor WA (contoh: Najlaa) + bonus snack genap (Indomie + 2 Kopi Good Day)</p>
+            <p class="text-xs text-slate-500 text-muted">Cari nama/No. WA tamu (contoh: Najlaa) &bull; Bonus setiap 3x check-in lintas unit &amp; WA: <strong>2 Kopi Good Day + 2 Indomie</strong></p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="openTxModal(null, 'planned')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
@@ -317,13 +317,13 @@
                 <span>Rekap Tamu Repeat &amp; Status Snack (<span id="repeat-recap-count">0</span>)</span>
               </h3>
               <p class="text-[11px] text-slate-500 text-muted leading-relaxed">
-                Akumulasi check-in aktif berdasarkan nama tamu lintas unit &amp; nomor WA &bull; Bonus genap (ke-2, ke-4, ke-6...): <strong>Indomie + 2 Kopi Good Day</strong>
+                Akumulasi check-in aktif berdasarkan nama tamu lintas unit &amp; nomor WA &bull; Bonus setiap 3x (ke-3, ke-6, ke-9...): <strong>2 Kopi Good Day + 2 Indomie</strong>
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px] font-bold shrink-0">
               <button type="button" onclick="setRepeatFilter('ALL')" data-repeat-filter="ALL" class="repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-700 text-white">Semua Repeat</button>
-              <button type="button" onclick="setRepeatFilter('PENDING_SNACK')" data-repeat-filter="PENDING_SNACK" class="repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Snack Belum Diberikan</button>
-              <button type="button" onclick="setRepeatFilter('GIVEN_SNACK')" data-repeat-filter="GIVEN_SNACK" class="repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">Snack Sudah Diberikan</button>
+              <button type="button" onclick="setRepeatFilter('PENDING_SNACK')" data-repeat-filter="PENDING_SNACK" class="repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Snack Belum Diklaim</button>
+              <button type="button" onclick="setRepeatFilter('GIVEN_SNACK')" data-repeat-filter="GIVEN_SNACK" class="repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">Snack Sudah Diklaim</button>
             </div>
           </div>
           <div id="repeat-guest-recap" class="space-y-2.5 text-xs"></div>
@@ -349,7 +349,7 @@
           <button onclick="setTxFilter('Lunas')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="Lunas">Lunas</button>
           <button onclick="setTxFilter('DP')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="DP">DP</button>
           <button onclick="setTxFilter('Belum bayar')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="Belum bayar">Belum Bayar</button>
-          <button onclick="setTxFilter('SNACK_BONUS')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold shrink-0" data-status="SNACK_BONUS">Bonus Snack (Genap)</button>
+          <button onclick="setTxFilter('SNACK_BONUS')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold shrink-0" data-status="SNACK_BONUS">Bonus Snack (3x)</button>
           <button onclick="setTxFilter('UNVERIFIED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold shrink-0" data-status="UNVERIFIED">Perlu Verifikasi</button>
           <button onclick="setTxFilter('CANCELLED')" class="tx-filter-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold shrink-0" data-status="CANCELLED">Dibatalkan (Cancel)</button>
         </div>
@@ -496,8 +496,6 @@
 
       <!-- ==================== TAB 7: PENGATURAN & PRICELIST ==================== -->
       <section id="view-settings" class="view-section hidden space-y-4">
-
-        <!-- PENGATURAN PRICELIST & PAKET HEMAT -->
         <div class="card-surface rounded-2xl p-4 space-y-3 border-t-4 border-t-amber-500">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -536,7 +534,6 @@
           </div>
         </div>
 
-        <!-- PENGATURAN UNIT APARTEMEN & SEWA BULANAN -->
         <div class="card-surface rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -598,7 +595,6 @@
           </form>
         </div>
 
-        <!-- BACKUP JSON -->
         <div class="card-surface rounded-2xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="database-backup" class="w-4 h-4 text-amber-500"></i> Backup Data</h3>
           <p class="text-xs text-slate-500 text-muted">Unduh salinan penuh database Anda dalam format JSON untuk cadangan offline.</p>
@@ -684,7 +680,6 @@
           <input type="tel" id="tx-wa" oninput="updateModalRepeatPreview()" placeholder="0812xxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
         </div>
 
-        <!-- CHECKLIST VERIFIKASI CHECK-IN (KTP/SIM + SELFIE KUNCI & AKSES KARTU / DILEWATI) -->
         <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
           <div class="text-[11px] font-extrabold text-sky-950 flex items-center justify-between">
             <span>Checklist Verifikasi Check-In</span>
@@ -709,7 +704,6 @@
           </div>
         </div>
 
-        <!-- PREVIEW RIWAYAT CHECK-IN LINTAS UNIT & BONUS SNACK -->
         <div id="tx-repeat-preview" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] space-y-1"></div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -768,7 +762,7 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI CHECK-IN (PILIH DP / BELUM BAYAR / LUNAS + VERIFIKASI) -->
+  <!-- MODAL KONFIRMASI CHECK-IN -->
   <div id="checkin-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
@@ -1021,7 +1015,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_K2dXUYg2Dm4qoaBW9KW9Jw_bV_ga6ZU';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ================= DEFAULT PRICELIST & PAKET HEMAT =================
+    // ================= DEFAULT PRICELIST & LOYALITAS 3X CHECK-IN =================
     const DEFAULT_PACKAGES = [
       { name: 'Price List: 2 Jam', price: 60000, duration_hours: 2 },
       { name: 'Price List: 3 Jam', price: 70000, duration_hours: 3 },
@@ -1035,7 +1029,8 @@
       { name: 'Paket Hemat: 1 Minggu (7x24 Jam)', price: 950000, duration_hours: 168 }
     ];
 
-    const SNACK_REWARD_ITEM = 'Indomie + 2 Kopi Good Day';
+    const SNACK_REWARD_ITEM = '2 Kopi Good Day + 2 Indomie';
+    const LOYALTY_CYCLE_TARGET = 3;
 
     // ================= STATE APLIKASI =================
     let currentUser = null;
@@ -1046,6 +1041,7 @@
     let packages = [];
     let transactions = [];
     let rentPayments = [];
+    let rewardClaims = [];
     let settings = null;
     let txStatusFilter = 'ALL';
     let repeatFilterMode = 'ALL';
@@ -1088,7 +1084,7 @@
       return digits;
     }
 
-    // Satukan tamu berdasarkan nama (misal "Najlaa" dengan nomor WA berbeda tetap 1 tamu)
+    // Satukan tamu berdasarkan nama (contoh: "Najlaa" pakai nomor WA berbeda tetap 1 tamu)
     function normalizeGuestKey(name, phone) {
       const cleanName = String(name || '')
         .trim()
@@ -1120,8 +1116,10 @@
       return 'checked_in';
     }
 
-    function isSnackGiven(tx) {
-      return String(tx.notes || '').includes('[SNACK_GIVEN:1]');
+    function getClaimedCyclesFromNotes(notesStr) {
+      const match = String(notesStr || '').match(/\[SNACK_CLAIMS:([0-9,]+)\]/i);
+      if (!match) return [];
+      return match[1].split(',').map(n => Number(n)).filter(n => n > 0);
     }
 
     function getVerificationStatus(tx) {
@@ -1146,15 +1144,7 @@
         summaryTone = 'bg-emerald-100 text-emerald-800 border-emerald-300';
       }
 
-      return {
-        idStatus,
-        selfieStatus,
-        idReady,
-        selfieReady,
-        isComplete,
-        summaryLabel,
-        summaryTone
-      };
+      return { idStatus, selfieStatus, idReady, selfieReady, isComplete, summaryLabel, summaryTone };
     }
 
     function stripStageMarkers(notesStr) {
@@ -1162,58 +1152,94 @@
         .replace(/\[STAGE:(planned|checked_in|cancelled)\]/gi, '')
         .replace(/\[(CANCEL|RENCANA CHECK-IN)\]/gi, '')
         .replace(/\[SNACK_GIVEN:[01]\]/gi, '')
+        .replace(/\[SNACK_CLAIMS:[0-9,]*\]/gi, '')
         .replace(/\[VERIF_ID:(pending|verified)\]/gi, '')
         .replace(/\[VERIF_SELFIE:(pending|verified|waived)\]/gi, '')
         .trim();
     }
 
-    function composeNotesWithStage(cleanNotes, stage, snackGivenFlag = false, verifId = 'pending', verifSelfie = 'pending') {
+    function composeNotesWithStage(cleanNotes, stage, claimedCycles = [], verifId = 'pending', verifSelfie = 'pending') {
       const base = stripStageMarkers(cleanNotes);
       const parts = [];
       if (base) parts.push(base);
       if (stage === 'planned' || stage === 'cancelled') parts.push(`[STAGE:${stage}]`);
-      if (snackGivenFlag) parts.push('[SNACK_GIVEN:1]');
+      const uniqueCycles = [...new Set((claimedCycles || []).map(Number).filter(n => n > 0))].sort((a, b) => a - b);
+      if (uniqueCycles.length) parts.push(`[SNACK_CLAIMS:${uniqueCycles.join(',')}]`);
       parts.push(`[VERIF_ID:${verifId || 'pending'}]`);
       parts.push(`[VERIF_SELFIE:${verifSelfie || 'pending'}]`);
       return parts.join(' ').trim();
     }
 
-    // ================= LOGIKA CHECK-IN KE-N (LINTAS UNIT & LINTAS NO. WA) & BONUS SNACK =================
+    // ================= LOGIKA LOYALITAS 3X CHECK-IN =================
+    function getLoyaltyCycleInfo(visitNumber) {
+      const count = Math.max(0, Number(visitNumber || 0));
+      const cycleIndex = Math.floor(count / LOYALTY_CYCLE_TARGET);
+      const progressInCycle = count % LOYALTY_CYCLE_TARGET;
+      const eligibleSnack = count >= LOYALTY_CYCLE_TARGET && progressInCycle === 0;
+      const remainingToNextReward = progressInCycle === 0 ? LOYALTY_CYCLE_TARGET : LOYALTY_CYCLE_TARGET - progressInCycle;
+      const nextRewardAt = (cycleIndex + (progressInCycle === 0 ? 0 : 1)) * LOYALTY_CYCLE_TARGET;
+
+      return {
+        visitNumber: count,
+        cycleIndex,
+        progressInCycle,
+        eligibleSnack,
+        remainingToNextReward,
+        nextRewardAt,
+        snackItem: SNACK_REWARD_ITEM
+      };
+    }
+
+    function getClaimedCyclesForGuest(guestKey, guestVisits = []) {
+      const claimed = new Set();
+      rewardClaims
+        .filter(c => c.guest_key === guestKey)
+        .forEach(c => claimed.add(Number(c.cycle_number)));
+
+      guestVisits.forEach(v => {
+        getClaimedCyclesFromNotes(v.tx?.notes).forEach(n => claimed.add(n));
+        if (String(v.tx?.notes || '').includes('[SNACK_GIVEN:1]')) claimed.add(1);
+      });
+      return claimed;
+    }
+
     function buildRepeatVisitMap() {
       const validVisits = transactions
         .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled')
         .sort((a, b) => {
           const tA = new Date(a.check_in || a.transaction_date || a.created_at || 0).getTime();
           const tB = new Date(b.check_in || b.transaction_date || b.created_at || 0).getTime();
-          if (tA !== tB) return tA - tB;
-          return new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
+          return tA !== tB ? tA - tB : new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
         });
 
-      const counterByKey = {};
-      const visitInfoByTxId = {};
-
+      const visitsByKey = new Map();
       validVisits.forEach(t => {
         const key = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
         if (!key) return;
-        counterByKey[key] = (counterByKey[key] || 0) + 1;
-        const visitNumber = counterByKey[key];
-        const eligibleSnack = visitNumber >= 2 && visitNumber % 2 === 0;
-        visitInfoByTxId[t.id] = {
-          visitNumber,
-          totalVisitsForGuest: visitNumber,
-          eligibleSnack,
-          snackItem: SNACK_REWARD_ITEM,
-          snackGiven: eligibleSnack ? isSnackGiven(t) : false
-        };
+        if (!visitsByKey.has(key)) visitsByKey.set(key, []);
+        visitsByKey.get(key).push(t);
       });
 
-      Object.keys(visitInfoByTxId).forEach(txId => {
-        const txObj = transactions.find(x => x.id === txId);
-        if (!txObj) return;
-        const k = normalizeGuestKey(txObj.guest_name, txObj.guest_whatsapp);
-        if (k && counterByKey[k]) {
-          visitInfoByTxId[txId].totalVisitsForGuest = counterByKey[k];
-        }
+      const visitInfoByTxId = {};
+      visitsByKey.forEach((list, key) => {
+        const totalVisits = list.length;
+        const latestTx = list[list.length - 1];
+        const latestCycle = Math.floor(totalVisits / LOYALTY_CYCLE_TARGET);
+        const claimedSet = getClaimedCyclesForGuest(key, list.map(tx => ({ tx })));
+
+        list.forEach((t, idx) => {
+          const visitNumber = idx + 1;
+          const loyalty = getLoyaltyCycleInfo(visitNumber);
+          visitInfoByTxId[t.id] = {
+            ...loyalty,
+            totalVisitsForGuest: totalVisits,
+            latestCycle,
+            rewardTxId: latestTx.id,
+            guestKey: key,
+            claimedCycles: Array.from(claimedSet).sort((a, b) => a - b),
+            snackGiven: latestCycle >= 1 ? claimedSet.has(latestCycle) : false
+          };
+        });
       });
 
       return visitInfoByTxId;
@@ -1223,36 +1249,58 @@
       const key = normalizeGuestKey(guestName, guestPhone);
       if (!key) return null;
 
-      const existingCount = transactions.filter(t => {
+      const existingVisits = transactions.filter(t => {
         if (t.type !== 'income' || getGuestStage(t) === 'cancelled') return false;
         if (editingTxId && t.id === editingTxId) return false;
         return normalizeGuestKey(t.guest_name, t.guest_whatsapp) === key;
-      }).length;
+      });
 
-      const nextNumber = existingCount + 1;
-      const eligibleSnack = nextNumber >= 2 && nextNumber % 2 === 0;
+      const nextNumber = existingVisits.length + 1;
       return {
-        nextNumber,
-        eligibleSnack,
-        snackItem: SNACK_REWARD_ITEM
+        key,
+        ...getLoyaltyCycleInfo(nextNumber),
+        knownPhones: [...new Set(existingVisits.map(t => String(t.guest_whatsapp || '').trim()).filter(Boolean))]
       };
     }
 
-    async function toggleSnackGiven(txId) {
-      const t = transactions.find(x => x.id === txId);
-      if (!t) return;
-      const currentGiven = isSnackGiven(t);
-      const nextGiven = !currentGiven;
+    async function toggleSnackCycleClaim(guestKey, cycleIndex, rewardTxId) {
+      const t = transactions.find(x => x.id === rewardTxId);
+      if (!t || !guestKey || !cycleIndex) return;
+
+      const existingClaim = rewardClaims.find(c => c.guest_key === guestKey && Number(c.cycle_number) === Number(cycleIndex));
+      const notesClaims = new Set(getClaimedCyclesFromNotes(t.notes));
+      if (cycleIndex === 1 && String(t.notes || '').includes('[SNACK_GIVEN:1]')) notesClaims.add(1);
+
+      const alreadyClaimed = Boolean(existingClaim) || notesClaims.has(cycleIndex);
+
+      if (alreadyClaimed) {
+        if (existingClaim) {
+          const { error } = await sb.from('guest_reward_claims').delete().eq('id', existingClaim.id);
+          if (error) return alert('Gagal membatalkan klaim snack: ' + error.message);
+        }
+        notesClaims.delete(cycleIndex);
+      } else {
+        const { error } = await sb.from('guest_reward_claims').upsert({
+          user_id: currentUser.id,
+          guest_key: guestKey,
+          cycle_number: cycleIndex,
+          reward_item: SNACK_REWARD_ITEM,
+          claimed_apartment_id: t.apartment_id || apartment?.id || null,
+          claimed_transaction_id: t.id,
+          notes: `Siklus #${cycleIndex} (${cycleIndex * LOYALTY_CYCLE_TARGET}x check-in)`
+        }, { onConflict: 'user_id,guest_key,cycle_number' });
+        if (error) return alert('Gagal menyimpan klaim snack: ' + error.message);
+        notesClaims.add(cycleIndex);
+      }
+
       const stage = getGuestStage(t);
       const verif = getVerificationStatus(t);
-      const newNotes = composeNotesWithStage(t.notes || '', stage, nextGiven, verif.idStatus, verif.selfieStatus);
+      const newNotes = composeNotesWithStage(t.notes || '', stage, Array.from(notesClaims), verif.idStatus, verif.selfieStatus);
+      await sb.from('transactions').update({ notes: newNotes }).eq('id', t.id);
 
-      const { error } = await sb.from('transactions').update({ notes: newNotes }).eq('id', txId);
-      if (error) return alert('Gagal memperbarui status bonus snack: ' + error.message);
-
-      showToast(nextGiven
-        ? `Bonus snack (${SNACK_REWARD_ITEM}) ditandai SUDAH DIBERIKAN kepada ${t.guest_name}!`
-        : `Tanda bonus snack untuk ${t.guest_name} dibatalkan.`
+      showToast(!alreadyClaimed
+        ? `Bonus siklus #${cycleIndex} (${SNACK_REWARD_ITEM}) ditandai SUDAH DIKLAIM untuk ${t.guest_name}!`
+        : `Klaim bonus siklus #${cycleIndex} untuk ${t.guest_name} dibatalkan.`
       );
       await syncAllData(false);
     }
@@ -1264,7 +1312,7 @@
       const verif = getVerificationStatus(t);
       const idVal = nextIdStatus || verif.idStatus;
       const selfieVal = nextSelfieStatus || verif.selfieStatus;
-      const newNotes = composeNotesWithStage(t.notes || '', stage, isSnackGiven(t), idVal, selfieVal);
+      const newNotes = composeNotesWithStage(t.notes || '', stage, getClaimedCyclesFromNotes(t.notes), idVal, selfieVal);
 
       const { error } = await sb.from('transactions').update({ notes: newNotes }).eq('id', txId);
       if (error) return alert('Gagal memperbarui verifikasi tamu: ' + error.message);
@@ -1318,12 +1366,7 @@
       else if (diffDays === 0) countdownText = 'Jatuh tempo hari ini!';
       else countdownText = `Lewat ${Math.abs(diffDays)} hari`;
 
-      return {
-        dueStr: dueStr.slice(0, 10),
-        formattedDate: formatIndoDate(dueStr),
-        diffDays,
-        countdownText
-      };
+      return { dueStr: dueStr.slice(0, 10), formattedDate: formatIndoDate(dueStr), diffDays, countdownText };
     }
 
     // ================= INISIALISASI AWAL =================
@@ -1409,9 +1452,8 @@
         } else {
           const { data, error } = await sb.auth.signUp({ email, password });
           if (error) throw error;
-          if (data.session) {
-            showToast('Akun berhasil dibuat!');
-          } else {
+          if (data.session) showToast('Akun berhasil dibuat!');
+          else {
             showToast('Pendaftaran berhasil! Silakan cek email atau langsung login.');
             switchAuthTab('login');
           }
@@ -1434,22 +1476,19 @@
       document.getElementById('app-screen').classList.remove('hidden');
       document.getElementById('header-user-email').textContent = currentUser.email;
 
-      try {
-        await sb.rpc('initialize_my_account');
-      } catch (e) {
-        console.warn('Init RPC skipped:', e);
-      }
+      try { await sb.rpc('initialize_my_account'); } catch (e) {}
       await syncAllData(false);
     }
 
     // ================= SINKRONISASI DATA SUPABASE =================
     async function syncAllData(notify = true) {
       try {
-        const [aptRes, pkgRes, txRes, rentRes, setRes] = await Promise.all([
+        const [aptRes, pkgRes, txRes, rentRes, claimRes, setRes] = await Promise.all([
           sb.from('apartments').select('*').order('created_at', { ascending: true }),
           sb.from('pricing_packages').select('*').order('duration_hours', { ascending: true }),
           sb.from('transactions').select('*').order('check_in', { ascending: false }),
           sb.from('rent_payments').select('*').order('period_year', { ascending: false }),
+          sb.from('guest_reward_claims').select('*').order('cycle_number', { ascending: true }),
           sb.from('app_settings').select('*').limit(1).maybeSingle()
         ]);
 
@@ -1473,6 +1512,7 @@
         packages = pkgRes.data || [];
         transactions = txRes.data || [];
         rentPayments = rentRes.data || [];
+        rewardClaims = claimRes.error ? [] : (claimRes.data || []);
         settings = setRes.data || { reminder_days_before: 7, reminder_time: '09:00', initial_cash_balance: 0, theme: 'slate-amber', font_size: 'normal' };
 
         renderApartmentSelector();
@@ -1502,7 +1542,6 @@
       document.body.classList.toggle('font-large', settings.font_size === 'large');
     }
 
-    // ================= NAVIGASI =================
     function navigate(view) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + view).classList.remove('hidden');
@@ -1548,32 +1587,18 @@
       const aptTx = getAptTransactions();
       const aptRent = getAptRentPayments();
 
-      const allFilteredIncomes = aptTx.filter(t => {
-        if (t.type !== 'income') return false;
-        return matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate);
-      });
-
+      const allFilteredIncomes = aptTx.filter(t => t.type === 'income' && matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate));
       const activeIncomes = allFilteredIncomes.filter(t => getGuestStage(t) !== 'cancelled');
-
-      const mExpenses = aptTx.filter(t => {
-        if (t.type !== 'expense') return false;
-        return matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate);
-      });
-
+      const mExpenses = aptTx.filter(t => t.type === 'expense' && matchesActiveDateOrMonth(t.transaction_date, month, year, startDate, endDate));
       const rentRecord = aptRent.find(r => r.period_month === month && r.period_year === year);
 
       const omzet = activeIncomes.reduce((sum, t) => sum + Number(t.amount || 0), 0);
-      const actualCashIn = activeIncomes.reduce((sum, t) => {
-        if (t.payment_status === 'Belum bayar') return sum;
-        return sum + Number(t.paid_amount || 0);
-      }, 0);
+      const actualCashIn = activeIncomes.reduce((sum, t) => t.payment_status === 'Belum bayar' ? sum : sum + Number(t.paid_amount || 0), 0);
       const receivable = omzet - actualCashIn;
-
       const opsExpense = mExpenses.reduce((sum, t) => sum + Number(t.amount || 0), 0);
       const monthlyCapital = Number(apartment?.monthly_rent || 1600000);
       const isRentPaid = rentRecord && rentRecord.status === 'Sudah dibayar';
       const actualRentOut = isRentPaid ? Number(rentRecord.amount || monthlyCapital) : 0;
-
       const netProfit = omzet - monthlyCapital - opsExpense;
 
       const bookedForOccupancy = activeIncomes.filter(t => getGuestStage(t) === 'checked_in');
@@ -1582,21 +1607,9 @@
       const avgPrice = activeIncomes.length ? omzet / activeIncomes.length : 0;
 
       return {
-        mIncomes: allFilteredIncomes,
-        activeIncomes,
-        mExpenses,
-        rentRecord,
-        isRentPaid,
-        omzet,
-        actualCashIn,
-        receivable,
-        opsExpense,
-        monthlyCapital,
-        actualRentOut,
-        netProfit,
-        occupancyPct,
-        avgPrice,
-        txCount: activeIncomes.length
+        mIncomes: allFilteredIncomes, activeIncomes, mExpenses, rentRecord, isRentPaid,
+        omzet, actualCashIn, receivable, opsExpense, monthlyCapital, actualRentOut,
+        netProfit, occupancyPct, avgPrice, txCount: activeIncomes.length
       };
     }
 
@@ -1605,21 +1618,15 @@
       getAptTransactions().forEach(t => {
         if (getGuestStage(t) === 'cancelled') return;
         const d = new Date(t.transaction_date);
-        const y = d.getFullYear();
-        const m = d.getMonth() + 1;
+        const y = d.getFullYear(), m = d.getMonth() + 1;
         if (y < targetYear || (y === targetYear && m <= targetMonth)) {
-          if (t.type === 'income' && t.payment_status !== 'Belum bayar') {
-            cash += Number(t.paid_amount || 0);
-          } else if (t.type === 'expense') {
-            cash -= Number(t.amount || 0);
-          }
+          if (t.type === 'income' && t.payment_status !== 'Belum bayar') cash += Number(t.paid_amount || 0);
+          else if (t.type === 'expense') cash -= Number(t.amount || 0);
         }
       });
       getAptRentPayments().forEach(r => {
-        if (r.status === 'Sudah dibayar') {
-          if (r.period_year < targetYear || (r.period_year === targetYear && r.period_month <= targetMonth)) {
-            cash -= Number(r.amount || 0);
-          }
+        if (r.status === 'Sudah dibayar' && (r.period_year < targetYear || (r.period_year === targetYear && r.period_month <= targetMonth))) {
+          cash -= Number(r.amount || 0);
         }
       });
       return cash;
@@ -1641,13 +1648,8 @@
 
       document.getElementById('dash-modal').textContent = formatRp(m.monthlyCapital);
       const statusBadge = document.getElementById('dash-rent-status');
-      if (m.isRentPaid) {
-        statusBadge.textContent = 'Sudah dibayar';
-        statusBadge.className = 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-      } else {
-        statusBadge.textContent = 'Belum dibayar';
-        statusBadge.className = 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
-      }
+      statusBadge.textContent = m.isRentPaid ? 'Sudah dibayar' : 'Belum dibayar';
+      statusBadge.className = 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ' + (m.isRentPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700');
 
       document.getElementById('dash-expense').textContent = formatRp(m.opsExpense);
       document.getElementById('dash-tx-count').textContent = `${m.txCount} Transaksi`;
@@ -1664,9 +1666,7 @@
         banner.classList.remove('hidden');
         document.getElementById('reminder-title').textContent = `Pengingat Sewa ${apartment?.name || 'Saladin Mansion'} (${dueInfo.countdownText})`;
         document.getElementById('reminder-desc').textContent = `Tagihan sewa ${formatRp(m.monthlyCapital)} jatuh tempo ${dueInfo.formattedDate}. Pengingat aktif pukul ${settings?.reminder_time || '09:00'} WIB.`;
-      } else {
-        banner.classList.add('hidden');
-      }
+      } else banner.classList.add('hidden');
 
       const prevCash = cashBalance - m.actualCashIn + m.opsExpense + m.actualRentOut;
       document.getElementById('cf-initial').textContent = formatRp(prevCash);
@@ -1688,43 +1688,59 @@
       lucide.createIcons();
     }
 
-    function renderSnackBonusBadgeAndButton(txId, info, stage) {
-      if (stage === 'cancelled' || !info || !info.eligibleSnack) return '';
-      const given = info.snackGiven;
+    function renderSnackLoyaltyBanner(txId, info, stage) {
+      if (stage === 'cancelled' || !info || !info.guestKey) return '';
+      const total = info.totalVisitsForGuest || info.visitNumber;
+      const maxCycle = Math.floor(total / LOYALTY_CYCLE_TARGET);
+      const claimedSet = new Set(info.claimedCycles || []);
+
+      if (maxCycle < 1) {
+        return `
+          <div class="mt-2 px-2.5 py-1.5 rounded-xl bg-cream border border-slate-200 text-[10px] text-slate-600 font-semibold">
+            Progres Loyalitas: <strong>${total}/${LOYALTY_CYCLE_TARGET} check-in</strong> &bull; Kurang <strong>${info.remainingToNextReward}x</strong> lagi untuk gratis <strong>${SNACK_REWARD_ITEM}</strong>.
+          </div>
+        `;
+      }
+
+      const pendingCycles = [];
+      for (let c = 1; c <= maxCycle; c++) {
+        if (!claimedSet.has(c)) pendingCycles.push(c);
+      }
+
+      const hasPending = pendingCycles.length > 0;
+      const cycleToToggle = hasPending ? pendingCycles[0] : maxCycle;
+      const isCycleDone = claimedSet.has(cycleToToggle);
+
       return `
-        <div class="mt-2 p-2.5 rounded-xl border ${given ? 'bg-emerald-50/90 border-emerald-300' : 'bg-amber-50 border-amber-300'} flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${given ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-900'}">
-              Bonus Snack: ${info.snackItem}
+        <div class="mt-2 p-2.5 rounded-xl border ${hasPending ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50/90 border-emerald-300'} flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${hasPending ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600 text-white'}">
+              Bonus ${LOYALTY_CYCLE_TARGET}x: ${SNACK_REWARD_ITEM}
             </span>
-            <span class="font-bold ${given ? 'text-emerald-700' : 'text-amber-900'}">
-              ${given ? '✓ Sudah Diberikan' : 'Belum Diberikan (Check-In ke-' + info.visitNumber + ')'}
+            <span class="font-bold ${hasPending ? 'text-amber-950' : 'text-emerald-700'}">
+              ${hasPending
+                ? `Belum Diklaim (Siklus #${cycleToToggle} / ${cycleToToggle * LOYALTY_CYCLE_TARGET}x check-in)`
+                : `✓ Siklus #1–#${maxCycle} Sudah Diklaim`}
             </span>
           </div>
-          <button type="button" onclick="toggleSnackGiven('${txId}')" class="px-2.5 py-1 rounded-lg font-extrabold text-[10px] ${given ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100' : 'bg-slate-900 text-amber-400 hover:bg-slate-800'}">
-            ${given ? 'Batalkan Tanda' : 'Tandai Sudah Diberikan'}
+          <button type="button" onclick="toggleSnackCycleClaim('${info.guestKey}', ${cycleToToggle}, '${info.rewardTxId}')" class="px-2.5 py-1 rounded-lg font-extrabold text-[10px] ${isCycleDone ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100' : 'bg-slate-900 text-amber-400 hover:bg-slate-800'}">
+            ${isCycleDone ? `Batalkan Klaim #${cycleToToggle}` : `Tandai Klaim #${cycleToToggle}`}
           </button>
         </div>
       `;
     }
 
-    // ================= REKAP TAMU REPEAT & STATUS BONUS SNACK LINTAS UNIT & LINTAS NO. WA =================
+    // ================= REKAP TAMU REPEAT (3X CHECK-IN = BONUS) =================
     function setRepeatFilter(mode) {
       repeatFilterMode = mode;
       document.querySelectorAll('.repeat-filter-btn').forEach(btn => {
         const isActive = btn.dataset.repeatFilter === mode;
         if (mode === 'ALL') {
-          btn.className = isActive
-            ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-700 text-white'
-            : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200';
+          btn.className = isActive ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-700 text-white' : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200';
         } else if (mode === 'PENDING_SNACK') {
-          btn.className = isActive
-            ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950'
-            : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300';
+          btn.className = isActive ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950' : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300';
         } else {
-          btn.className = isActive
-            ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white'
-            : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300';
+          btn.className = isActive ? 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white' : 'repeat-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300';
         }
       });
       refreshUI();
@@ -1736,8 +1752,7 @@
         .sort((a, b) => {
           const tA = new Date(a.check_in || a.transaction_date || a.created_at || 0).getTime();
           const tB = new Date(b.check_in || b.transaction_date || b.created_at || 0).getTime();
-          if (tA !== tB) return tA - tB;
-          return new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
+          return tA !== tB ? tA - tB : new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
         });
 
       const byGuest = new Map();
@@ -1746,57 +1761,43 @@
         if (!key) return;
         const phoneVal = String(t.guest_whatsapp || '').trim();
         if (!byGuest.has(key)) {
-          byGuest.set(key, {
-            key,
-            name: t.guest_name || 'Tamu',
-            phone: phoneVal || '-',
-            phones: phoneVal ? [phoneVal] : [],
-            visits: []
-          });
+          byGuest.set(key, { key, name: t.guest_name || 'Tamu', phone: phoneVal || '-', phones: phoneVal ? [phoneVal] : [], visits: [] });
         } else if (phoneVal && !byGuest.get(key).phones.includes(phoneVal)) {
           byGuest.get(key).phones.push(phoneVal);
         }
-        const info = repeatMap[t.id] || {
-          visitNumber: byGuest.get(key).visits.length + 1,
-          eligibleSnack: false,
-          snackItem: SNACK_REWARD_ITEM,
-          snackGiven: isSnackGiven(t)
-        };
+        const info = repeatMap[t.id] || { visitNumber: byGuest.get(key).visits.length + 1, ...getLoyaltyCycleInfo(byGuest.get(key).visits.length + 1) };
         const aptObj = apartments.find(a => a.id === t.apartment_id);
-        byGuest.get(key).visits.push({
-          tx: t,
-          info,
-          aptName: aptObj?.name || apartment?.name || 'Unit'
-        });
+        byGuest.get(key).visits.push({ tx: t, info, aptName: aptObj?.name || apartment?.name || 'Unit' });
       });
 
       return Array.from(byGuest.values())
         .filter(g => g.visits.length >= 2)
         .map(g => {
-          const eligibleVisits = g.visits.filter(v => v.info.eligibleSnack);
-          const pendingSnackVisits = eligibleVisits.filter(v => !v.info.snackGiven);
-          const givenSnackVisits = eligibleVisits.filter(v => v.info.snackGiven);
-          const uniqueUnits = [...new Set(g.visits.map(v => v.aptName))];
+          const totalCheckIns = g.visits.length;
+          const maxCycle = Math.floor(totalCheckIns / LOYALTY_CYCLE_TARGET);
+          const claimedSet = getClaimedCyclesForGuest(g.key, g.visits);
+          const cycles = [];
+          for (let c = 1; c <= maxCycle; c++) {
+            cycles.push({ cycleNumber: c, milestone: c * LOYALTY_CYCLE_TARGET, claimed: claimedSet.has(c) });
+          }
+          const pendingCycles = cycles.filter(c => !c.claimed);
+          const claimedCycles = cycles.filter(c => c.claimed);
           const lastVisit = g.visits[g.visits.length - 1];
+          const progress = getLoyaltyCycleInfo(totalCheckIns);
+
           return {
             ...g,
-            totalCheckIns: g.visits.length,
-            eligibleVisits,
-            pendingSnackVisits,
-            givenSnackVisits,
-            uniqueUnits,
+            totalCheckIns,
+            cycles,
+            pendingCycles,
+            claimedCycles,
+            progress,
+            rewardTxId: lastVisit.tx.id,
+            uniqueUnits: [...new Set(g.visits.map(v => v.aptName))],
             lastVisitTime: new Date(lastVisit.tx.check_in || lastVisit.tx.transaction_date || 0).getTime()
           };
         })
-        .sort((a, b) => {
-          if (b.pendingSnackVisits.length !== a.pendingSnackVisits.length) {
-            return b.pendingSnackVisits.length - a.pendingSnackVisits.length;
-          }
-          if (b.totalCheckIns !== a.totalCheckIns) {
-            return b.totalCheckIns - a.totalCheckIns;
-          }
-          return b.lastVisitTime - a.lastVisitTime;
-        });
+        .sort((a, b) => (b.pendingCycles.length - a.pendingCycles.length) || (b.totalCheckIns - a.totalCheckIns) || (b.lastVisitTime - a.lastVisitTime));
     }
 
     function renderRepeatGuestRecap(repeatMap = {}) {
@@ -1805,12 +1806,9 @@
 
       const q = String(txSearchQuery || '').trim();
       const filtered = allGroups.filter(g => {
-        if (q) {
-          const matchesQuery = g.visits.some(v => matchesGuestSearch(v.tx, q));
-          if (!matchesQuery) return false;
-        }
-        if (repeatFilterMode === 'PENDING_SNACK') return g.pendingSnackVisits.length > 0;
-        if (repeatFilterMode === 'GIVEN_SNACK') return g.givenSnackVisits.length > 0 && g.pendingSnackVisits.length === 0;
+        if (q && !g.visits.some(v => matchesGuestSearch(v.tx, q))) return false;
+        if (repeatFilterMode === 'PENDING_SNACK') return g.pendingCycles.length > 0;
+        if (repeatFilterMode === 'GIVEN_SNACK') return g.claimedCycles.length > 0 && g.pendingCycles.length === 0;
         return true;
       });
 
@@ -1821,34 +1819,24 @@
       }
 
       container.innerHTML = filtered.map(g => {
-        const hasPendingSnack = g.pendingSnackVisits.length > 0;
-        const hasGivenSnack = g.givenSnackVisits.length > 0;
-        const phoneDisplay = g.phones && g.phones.length
-          ? g.phones.join(' / ')
-          : (g.phone !== '-' ? g.phone : '');
+        const hasPending = g.pendingCycles.length > 0;
+        const phoneDisplay = g.phones.length ? g.phones.join(' / ') : (g.phone !== '-' ? g.phone : '');
 
-        let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">Tidak Ada Bonus Menggantung</span>`;
-        if (hasPendingSnack) {
-          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">⏳ ${g.pendingSnackVisits.length}x Snack Belum Diberikan</span>`;
-        } else if (hasGivenSnack) {
-          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">✓ Snack Sudah Diberikan (${g.givenSnackVisits.length}x)</span>`;
+        let statusBadgeHtml = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[10px]">Kurang ${g.progress.remainingToNextReward}x lagi ke bonus 3x</span>`;
+        if (hasPending) {
+          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">⏳ ${g.pendingCycles.length}x Bonus 3x Belum Diklaim</span>`;
+        } else if (g.claimedCycles.length > 0) {
+          statusBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">✓ Bonus 3x Sudah Diklaim (${g.claimedCycles.length} siklus)</span>`;
         }
 
-        const snackActionButtons = g.eligibleVisits.map(v => {
-          const isDone = v.info.snackGiven;
-          return `
-            <button
-              type="button"
-              onclick="toggleSnackGiven('${v.tx.id}')"
-              class="px-2.5 py-1.5 rounded-lg font-extrabold text-[10px] flex items-center gap-1 ${isDone ? 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50' : 'bg-slate-900 text-amber-400 hover:bg-slate-800'}"
-            >
-              <span>${isDone ? '✓' : '🎁'} Ke-${v.info.visitNumber} (${v.aptName}): ${isDone ? 'Sudah Diberikan' : 'Tandai Diberikan'}</span>
-            </button>
-          `;
-        }).join('');
+        const cycleButtons = g.cycles.map(c => `
+          <button type="button" onclick="toggleSnackCycleClaim('${g.key}', ${c.cycleNumber}, '${g.rewardTxId}')" class="px-2.5 py-1.5 rounded-lg font-extrabold text-[10px] flex items-center gap-1 ${c.claimed ? 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50' : 'bg-slate-900 text-amber-400 hover:bg-slate-800'}">
+            <span>${c.claimed ? '✓' : '🎁'} Siklus #${c.cycleNumber} (${c.milestone}x): ${c.claimed ? 'Sudah Diklaim' : 'Tandai Klaim'}</span>
+          </button>
+        `).join('');
 
         return `
-          <div class="p-3 rounded-xl bg-cream/70 border ${hasPendingSnack ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} space-y-2.5">
+          <div class="p-3 rounded-xl bg-cream/70 border ${hasPending ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -1859,26 +1847,16 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-extrabold text-[10px]">Total ${g.totalCheckIns}x Check-In</span>
                   ${statusBadgeHtml}
                 </div>
-                <p class="text-[10px] text-slate-500 leading-snug">Unit dikunjungi: <strong>${g.uniqueUnits.join(', ')}</strong> &bull; Bonus genap: <strong>${SNACK_REWARD_ITEM}</strong></p>
+                <p class="text-[10px] text-slate-500 leading-snug">Unit dikunjungi: <strong>${g.uniqueUnits.join(', ')}</strong> &bull; Reward tiap 3x: <strong>${SNACK_REWARD_ITEM}</strong></p>
               </div>
-              ${snackActionButtons ? `<div class="flex flex-wrap items-center gap-1.5 pt-1 sm:pt-0">${snackActionButtons}</div>` : ''}
+              ${cycleButtons ? `<div class="flex flex-wrap items-center gap-1.5 pt-1 sm:pt-0">${cycleButtons}</div>` : ''}
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/70">
               ${g.visits.map(v => {
                 const tgl = v.tx.transaction_date || (v.tx.check_in ? v.tx.check_in.slice(0, 10) : '-');
                 const waShort = (v.tx.guest_whatsapp || '').trim();
-                let pillStyle = 'bg-white border-slate-200 text-slate-700';
-                let extraNote = '';
-                if (v.info.eligibleSnack) {
-                  if (v.info.snackGiven) {
-                    pillStyle = 'bg-emerald-50 border-emerald-300 text-emerald-800';
-                    extraNote = ' &bull; Snack ✓';
-                  } else {
-                    pillStyle = 'bg-amber-100 border-amber-400 text-amber-950';
-                    extraNote = ' &bull; Snack Belum Diberikan';
-                  }
-                }
-                return `<span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${pillStyle}">Ke-${v.info.visitNumber}: ${v.aptName} (${tgl}${waShort ? ' &bull; ' + waShort : ''})${extraNote}</span>`;
+                const isMilestone = v.info.eligibleSnack;
+                return `<span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${isMilestone ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-white border-slate-200 text-slate-700'}">Ke-${v.info.visitNumber}: ${v.aptName} (${tgl}${waShort ? ' • ' + waShort : ''})${isMilestone ? ' • Bonus 3x' : ''}</span>`;
               }).join('')}
             </div>
           </div>
@@ -1886,29 +1864,20 @@
       }).join('');
     }
 
-    // ================= PENGINGAT CHECK-IN WHATSAPP =================
+    // ================= PENGINGAT & PANDUAN CHECK-IN WHATSAPP =================
     function formatPaymentReminderLine(txData) {
       const total = Number(txData.amount || 0);
       const paid = Number(txData.paid_amount || 0);
       const status = txData.payment_status || 'Belum bayar';
-
-      if (status === 'Lunas') {
-        return 'Lunas';
-      }
-      if (status === 'DP') {
-        const sisa = Math.max(0, total - paid);
-        return `DP (Sisa pelunasan: ${formatRp(sisa)})`;
-      }
+      if (status === 'Lunas') return 'Lunas';
+      if (status === 'DP') return `DP (Sisa pelunasan: ${formatRp(Math.max(0, total - paid))})`;
       return `Belum bayar (Tagihan: ${formatRp(total)})`;
     }
 
     function buildCheckInReminderMessage(txData) {
       const unitName = apartment?.name || 'Saladin Mansion';
-      const cleanPackage = (txData.package_name || 'Custom')
-        .replace('Price List: ', '')
-        .replace('Paket Hemat: ', '');
+      const cleanPackage = (txData.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '');
       const cleanNotes = stripStageMarkers(txData.notes || '');
-
       const lines = [
         `*PENGINGAT JADWAL CHECK-IN — ${unitName.toUpperCase()}*`,
         ``,
@@ -1919,18 +1888,8 @@
         `• *Jadwal Check-Out:* ${formatWADatetime(txData.check_out)}`,
         `• *Status Pembayaran:* ${formatPaymentReminderLine(txData)}`
       ];
-
-      if (cleanNotes) {
-        lines.push(`• *Catatan:* ${cleanNotes}`);
-      }
-
-      lines.push(
-        ``,
-        `Mohon konfirmasinya jika sudah mendekati lokasi atau jika ada penyesuaian jam kedatangan agar tim kami dapat menyiapkan kunci unit tepat waktu.`,
-        ``,
-        `Terima kasih dan sampai jumpa di *${unitName}*!`
-      );
-
+      if (cleanNotes) lines.push(`• *Catatan:* ${cleanNotes}`);
+      lines.push(``, `Mohon konfirmasinya jika sudah mendekati lokasi atau jika ada penyesuaian jam kedatangan agar tim kami dapat menyiapkan kunci unit tepat waktu.`, ``, `Terima kasih dan sampai jumpa di *${unitName}*!`);
       return lines.join('\n');
     }
 
@@ -1939,13 +1898,9 @@
       if (!t) return;
       const msg = buildCheckInReminderMessage(t);
       const phone = normalizeWhatsAppPhone(t.guest_whatsapp);
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    // ================= PANDUAN CHECK-IN MANDIRI (TERPISAH) =================
     function buildEntryDirectionMessage(unitLabel = 'Saladin Mansion') {
       return [
         `*PANDUAN CHECK-IN APARTEMEN ${String(unitLabel).toUpperCase()}*`,
@@ -1967,13 +1922,10 @@
       const unitName = apartment?.name || 'Saladin Mansion';
       const msg = buildEntryDirectionMessage(unitName);
       const phone = t ? normalizeWhatsAppPhone(t.guest_whatsapp) : '';
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    // ================= TAMU BERENCANA CHECK-IN & AKSI CHECK-IN / CANCEL =================
+    // ================= TAMU BERENCANA CHECK-IN & AKSI =================
     function getAllPlannedGuests() {
       return getAptTransactions()
         .filter(t => t.type === 'income' && getGuestStage(t) === 'planned')
@@ -1989,27 +1941,15 @@
       const txContainer = document.getElementById('tx-planned-list');
 
       if (!planned.length) {
-        const emptyDashHtml = '<p class="text-slate-400 py-3 text-center text-xs">Belum ada tamu berencana check-in.</p>';
-        const emptyTxHtml = '<div class="py-5 px-3 rounded-xl bg-white/80 border border-dashed border-blue-200 text-center text-xs font-medium text-slate-500">Belum ada tamu berencana check-in.</div>';
-        dashContainer.innerHTML = emptyDashHtml;
-        txContainer.innerHTML = emptyTxHtml;
+        dashContainer.innerHTML = '<p class="text-slate-400 py-3 text-center text-xs">Belum ada tamu berencana check-in.</p>';
+        txContainer.innerHTML = '<div class="py-5 px-3 rounded-xl bg-white/80 border border-dashed border-blue-200 text-center text-xs font-medium text-slate-500">Belum ada tamu berencana check-in.</div>';
         return;
       }
 
       const renderCard = (t) => {
         const info = repeatMap[t.id];
-        const visitBadge = info
-          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Check-In ke-${info.visitNumber}</span>`
-          : '';
-        const snackPill = info && info.eligibleSnack
-          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${info.snackGiven ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-200 text-amber-950'}">${info.snackGiven ? 'Snack Diberikan' : 'Bonus Snack: ' + info.snackItem}</span>`
-          : '';
-
-        const badgeColor = t.payment_status === 'Lunas'
-          ? 'bg-emerald-100 text-emerald-700'
-          : t.payment_status === 'DP'
-            ? 'bg-amber-100 text-amber-800'
-            : 'bg-slate-200 text-slate-700';
+        const visitBadge = info ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Check-In ke-${info.visitNumber}</span>` : '';
+        const badgeColor = t.payment_status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : t.payment_status === 'DP' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700';
 
         return `
           <div class="p-3 rounded-xl bg-white border border-blue-200 shadow-sm space-y-2 text-xs">
@@ -2019,7 +1959,6 @@
                   <span class="font-extrabold text-sm text-slate-900">${t.guest_name}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Rencana Check-In</span>
                   ${visitBadge}
-                  ${snackPill}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${t.payment_status}</span>
                 </div>
                 <p class="text-[11px] text-amber-700 font-bold mt-0.5">${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${formatRp(t.amount)} (Bayar: ${formatRp(t.paid_amount)})</p>
@@ -2029,25 +1968,15 @@
                 <button type="button" onclick="sendCheckInReminderWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-extrabold text-[11px] flex items-center gap-1">
                   <i data-lucide="bell" class="w-3 h-3"></i> Ingatkan WA
                 </button>
-                <button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]">
-                  Check-In
-                </button>
-                <button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-[11px]">
-                  Cancel
-                </button>
-                <button type="button" onclick="sendEntryDirectionWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-[11px]">
-                  Panduan Check In
-                </button>
-                <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
-                  Detail WA
-                </button>
-                <button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
-                  Edit
-                </button>
+                <button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]">Check-In</button>
+                <button type="button" onclick="cancelGuestBooking('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-[11px]">Cancel</button>
+                <button type="button" onclick="sendEntryDirectionWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-[11px]">Panduan Check In</button>
+                <button type="button" onclick="shareTxWhatsAppById('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">Detail WA</button>
+                <button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">Edit</button>
               </div>
             </div>
             ${renderVerificationBlock(t, 'planned')}
-            ${renderSnackBonusBadgeAndButton(t.id, info, 'planned')}
+            ${renderSnackLoyaltyBanner(t.id, info, 'planned')}
           </div>
         `;
       };
@@ -2066,31 +1995,19 @@
       document.getElementById('ci-tx-id').value = t.id;
       document.getElementById('ci-guest-info').textContent = `${t.guest_name}${info ? ' • Check-In ke-' + info.visitNumber : ''}`;
       document.getElementById('ci-pkg-info').textContent = `${(t.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} • ${formatWADatetime(t.check_in)}`;
-
       document.getElementById('ci-verif-id').value = verif.idStatus;
       document.getElementById('ci-verif-selfie').value = verif.selfieStatus;
 
       const snackBox = document.getElementById('ci-snack-box');
       if (info && info.eligibleSnack) {
         snackBox.classList.remove('hidden');
-        snackBox.textContent = `🎁 Berhak Bonus Snack (${info.snackItem}) — Status saat ini: ${info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan'}`;
-      } else {
-        snackBox.classList.add('hidden');
-        snackBox.textContent = '';
-      }
+        snackBox.textContent = `🎁 Siklus #${info.cycleIndex} (${LOYALTY_CYCLE_TARGET}x check-in): Berhak ${SNACK_REWARD_ITEM} — Status: ${info.snackGiven ? 'Sudah Diklaim' : 'Belum Diklaim'}`;
+      } else snackBox.classList.add('hidden');
 
       document.getElementById('ci-amount').value = Number(t.amount || 0);
       document.getElementById('ci-payment-status').value = t.payment_status || 'Lunas';
       document.getElementById('ci-payment-method').value = t.payment_method || 'Transfer';
-
-      if (t.payment_status === 'Lunas') {
-        document.getElementById('ci-paid-amount').value = Number(t.amount || 0);
-      } else if (t.payment_status === 'Belum bayar') {
-        document.getElementById('ci-paid-amount').value = 0;
-      } else {
-        document.getElementById('ci-paid-amount').value = Number(t.paid_amount || 0);
-      }
-
+      document.getElementById('ci-paid-amount').value = t.payment_status === 'Lunas' ? Number(t.amount || 0) : t.payment_status === 'Belum bayar' ? 0 : Number(t.paid_amount || 0);
       document.getElementById('checkin-confirm-modal').classList.remove('hidden');
     }
 
@@ -2098,11 +2015,8 @@
       const status = document.getElementById('ci-payment-status').value;
       const total = Number(document.getElementById('ci-amount').value || 0);
       const paidInput = document.getElementById('ci-paid-amount');
-      if (status === 'Lunas') {
-        paidInput.value = total;
-      } else if (status === 'Belum bayar') {
-        paidInput.value = 0;
-      }
+      if (status === 'Lunas') paidInput.value = total;
+      else if (status === 'Belum bayar') paidInput.value = 0;
     }
 
     async function confirmCheckInSubmit(e) {
@@ -2120,17 +2034,15 @@
       const verifId = document.getElementById('ci-verif-id').value;
       const verifSelfie = document.getElementById('ci-verif-selfie').value;
 
-      const updatedPayload = {
+      const { error } = await sb.from('transactions').update({
         amount,
         payment_status: payStatus,
         paid_amount: paidAmount,
         payment_method: document.getElementById('ci-payment-method').value,
-        notes: composeNotesWithStage(t.notes || '', 'checked_in', isSnackGiven(t), verifId, verifSelfie)
-      };
+        notes: composeNotesWithStage(t.notes || '', 'checked_in', getClaimedCyclesFromNotes(t.notes), verifId, verifSelfie)
+      }).eq('id', txId);
 
-      const { error } = await sb.from('transactions').update(updatedPayload).eq('id', txId);
       if (error) return alert('Gagal memproses check-in: ' + error.message);
-
       closeModal('checkin-confirm-modal');
       showToast(`Tamu ${t.guest_name} berhasil Check-In (${payStatus})!`);
       await syncAllData(false);
@@ -2138,19 +2050,14 @@
 
     async function cancelGuestBooking(txId) {
       const t = transactions.find(x => x.id === txId);
-      if (!t) return;
-      if (!confirm(`Batalkan (Cancel) reservasi tamu "${t.guest_name}"?`)) return;
-
+      if (!t || !confirm(`Batalkan (Cancel) reservasi tamu "${t.guest_name}"?`)) return;
       const verif = getVerificationStatus(t);
-      const payload = {
+      const { error } = await sb.from('transactions').update({
         payment_status: 'Belum bayar',
         paid_amount: 0,
-        notes: composeNotesWithStage(t.notes || '', 'cancelled', false, verif.idStatus, verif.selfieStatus)
-      };
-
-      const { error } = await sb.from('transactions').update(payload).eq('id', txId);
+        notes: composeNotesWithStage(t.notes || '', 'cancelled', [], verif.idStatus, verif.selfieStatus)
+      }).eq('id', txId);
       if (error) return alert('Gagal membatalkan reservasi: ' + error.message);
-
       showToast(`Reservasi ${t.guest_name} dibatalkan (Cancel).`);
       await syncAllData(false);
     }
@@ -2182,13 +2089,10 @@
       }).join('');
     }
 
-    // ================= SHARE DETAIL RESERVASI KE WHATSAPP CUSTOMER =================
+    // ================= SHARE DETAIL RESERVASI KE WHATSAPP =================
     function buildGuestWhatsAppMessage(txData) {
       const unitName = apartment?.name || 'Saladin Mansion';
-      const cleanPackage = (txData.package_name || 'Custom')
-        .replace('Price List: ', '')
-        .replace('Paket Hemat: ', '');
-
+      const cleanPackage = (txData.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '');
       const lines = [
         `*DETAIL RESERVASI — ${unitName.toUpperCase()}*`,
         ``,
@@ -2200,45 +2104,27 @@
         `• *Check-Out:* ${formatWADatetime(txData.check_out)}`,
         `• *Metode Payment:* ${txData.payment_method || '-'}`
       ];
-
       const cleanNotes = stripStageMarkers(txData.notes || '');
-      if (cleanNotes) {
-        lines.push(`• *Catatan:* ${cleanNotes}`);
-      }
-
-      lines.push(
-        ``,
-        `*HAL PENTING YANG HARUS DI PERHATIKAN SEBELUM CHECK OUT :*`,
-        `1. Sebelum check out pastikan air sudah mati`,
-        `2. Kunci pintu lalu MCB listrik di matikan`,
-        `3. Kunci pintu simpan di dalam panel listrik`,
-        ``,
-        `Terima kasih telah mempercayakan menginap di *${unitName}*. Silakan hubungi kami jika ada pertanyaan atau perpanjangan waktu.`
-      );
-
+      if (cleanNotes) lines.push(`• *Catatan:* ${cleanNotes}`);
+      lines.push(``, `*HAL PENTING YANG HARUS DI PERHATIKAN SEBELUM CHECK OUT :*`, `1. Sebelum check out pastikan air sudah mati`, `2. Kunci pintu lalu MCB listrik di matikan`, `3. Kunci pintu simpan di dalam panel listrik`, ``, `Terima kasih telah mempercayakan menginap di *${unitName}*. Silakan hubungi kami jika ada pertanyaan atau perpanjangan waktu.`);
       return lines.join('\n');
     }
 
     function openGuestWhatsAppShare(txData) {
       const msg = buildGuestWhatsAppMessage(txData);
       const phone = normalizeWhatsAppPhone(txData.guest_whatsapp);
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     function shareTxWhatsAppById(id) {
       const t = transactions.find(x => x.id === id);
-      if (!t) return;
-      openGuestWhatsAppShare(t);
+      if (t) openGuestWhatsAppShare(t);
     }
 
-    // ================= PENCARIAN TRANSAKSI & CEK JUMLAH CHECK-IN TAMU =================
+    // ================= PENCARIAN TRANSAKSI =================
     function onTxSearchInput(val) {
       txSearchQuery = String(val || '').trim();
-      const clearBtn = document.getElementById('tx-search-clear-btn');
-      clearBtn.classList.toggle('hidden', !txSearchQuery);
+      document.getElementById('tx-search-clear-btn').classList.toggle('hidden', !txSearchQuery);
       refreshUI();
     }
 
@@ -2254,58 +2140,30 @@
       const q = String(rawQuery || '').trim().toLowerCase();
       if (!q) return true;
       const qDigits = q.replace(/\D/g, '');
-      const nameMatch = String(tx.guest_name || '').toLowerCase().includes(q);
-      const waRawMatch = String(tx.guest_whatsapp || '').toLowerCase().includes(q);
-      const waDigitsMatch = qDigits.length >= 3 && normalizeWhatsAppPhone(tx.guest_whatsapp).includes(qDigits);
-      const pkgMatch = String(tx.package_name || '').toLowerCase().includes(q);
-      return nameMatch || waRawMatch || waDigitsMatch || pkgMatch;
+      return String(tx.guest_name || '').toLowerCase().includes(q)
+        || String(tx.guest_whatsapp || '').toLowerCase().includes(q)
+        || (qDigits.length >= 3 && normalizeWhatsAppPhone(tx.guest_whatsapp).includes(qDigits))
+        || String(tx.package_name || '').toLowerCase().includes(q);
     }
 
     function renderTxSearchSummary(repeatMap = {}) {
       const box = document.getElementById('tx-search-summary');
       const q = String(txSearchQuery || '').trim();
-      if (!q) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-        return;
-      }
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
 
-      const matchingAllIncomes = transactions
-        .filter(t => t.type === 'income' && matchesGuestSearch(t, q))
-        .sort((a, b) => new Date(b.check_in || b.transaction_date || 0) - new Date(a.check_in || a.transaction_date || 0));
-
-      const matchedKeys = new Set(
-        matchingAllIncomes
-          .filter(t => getGuestStage(t) !== 'cancelled')
-          .map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp))
-          .filter(Boolean)
-      );
-
+      const directMatches = transactions.filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && matchesGuestSearch(t, q));
+      const matchedKeys = new Set(directMatches.map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp)).filter(Boolean));
       const activeMatches = transactions
-        .filter(t => {
-          if (t.type !== 'income' || getGuestStage(t) === 'cancelled') return false;
-          const k = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
-          return k && matchedKeys.has(k);
-        })
+        .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && matchedKeys.has(normalizeGuestKey(t.guest_name, t.guest_whatsapp)))
         .sort((a, b) => new Date(b.check_in || b.transaction_date || 0) - new Date(a.check_in || a.transaction_date || 0));
 
       const grouped = new Map();
       activeMatches.forEach(t => {
         const key = normalizeGuestKey(t.guest_name, t.guest_whatsapp) || t.id;
         const waVal = String(t.guest_whatsapp || '').trim();
-        if (!grouped.has(key)) {
-          grouped.set(key, {
-            name: t.guest_name || 'Tamu',
-            phones: waVal ? [waVal] : [],
-            items: []
-          });
-        } else if (waVal && !grouped.get(key).phones.includes(waVal)) {
-          grouped.get(key).phones.push(waVal);
-        }
-        grouped.get(key).items.push({
-          tx: t,
-          info: repeatMap[t.id]
-        });
+        if (!grouped.has(key)) grouped.set(key, { name: t.guest_name || 'Tamu', phones: waVal ? [waVal] : [], items: [] });
+        else if (waVal && !grouped.get(key).phones.includes(waVal)) grouped.get(key).phones.push(waVal);
+        grouped.get(key).items.push({ tx: t, info: repeatMap[t.id] });
       });
 
       box.classList.remove('hidden');
@@ -2316,11 +2174,8 @@
 
       box.innerHTML = Array.from(grouped.values()).map(person => {
         const totalCheckIns = person.items.length;
-        const snackPendingCount = person.items.filter(x => x.info?.eligibleSnack && !x.info?.snackGiven).length;
-        const aptNames = [...new Set(person.items.map(x => {
-          const foundApt = apartments.find(a => a.id === x.tx.apartment_id);
-          return foundApt?.name || apartment?.name || 'Unit';
-        }))];
+        const loyalty = getLoyaltyCycleInfo(totalCheckIns);
+        const aptNames = [...new Set(person.items.map(x => apartments.find(a => a.id === x.tx.apartment_id)?.name || apartment?.name || 'Unit'))];
 
         return `
           <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-xs space-y-2">
@@ -2331,20 +2186,9 @@
                 <span class="block text-[10px] text-slate-500 mt-0.5">Unit: ${aptNames.join(', ')}</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-full bg-purple-700 text-white font-extrabold text-[11px]">
-                  Sudah Check-In ${totalCheckIns}x
-                </span>
-                ${snackPendingCount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">${snackPendingCount} Bonus Snack Belum Diberikan</span>` : ''}
+                <span class="px-2.5 py-1 rounded-full bg-purple-700 text-white font-extrabold text-[11px]">Sudah Check-In ${totalCheckIns}x</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-[10px]">${loyalty.eligibleSnack ? 'Berhak Bonus 3x!' : 'Kurang ' + loyalty.remainingToNextReward + 'x ke Bonus 3x'}</span>
               </div>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-purple-200/70">
-              ${person.items.map(x => {
-                const ke = x.info?.visitNumber || '-';
-                const tgl = x.tx.transaction_date || (x.tx.check_in ? x.tx.check_in.slice(0, 10) : '-');
-                const waItem = (x.tx.guest_whatsapp || '').trim();
-                const snackTag = x.info?.eligibleSnack ? (x.info.snackGiven ? ' [Snack ✓]' : ' [Snack ⏳]') : '';
-                return `<span class="px-2 py-0.5 rounded-lg bg-white border border-purple-200 text-[10px] font-bold text-slate-800">Ke-${ke} (${tgl}${waItem ? ' • ' + waItem : ''})${snackTag}</span>`;
-              }).join('')}
             </div>
           </div>
         `;
@@ -2367,30 +2211,18 @@
       let sourceList = list;
       if (hasSearch) {
         const directMatches = transactions.filter(t => t.type === 'income' && matchesGuestSearch(t, txSearchQuery));
-        const matchedNames = new Set(
-          directMatches.map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp)).filter(Boolean)
-        );
-        sourceList = transactions.filter(t => {
-          if (t.type !== 'income') return false;
-          const k = normalizeGuestKey(t.guest_name, t.guest_whatsapp);
-          return matchesGuestSearch(t, txSearchQuery) || (k && matchedNames.has(k));
-        });
+        const matchedKeys = new Set(directMatches.map(t => normalizeGuestKey(t.guest_name, t.guest_whatsapp)).filter(Boolean));
+        sourceList = transactions.filter(t => t.type === 'income' && (matchesGuestSearch(t, txSearchQuery) || matchedKeys.has(normalizeGuestKey(t.guest_name, t.guest_whatsapp))));
       }
 
-      const sortedList = [...sourceList].sort((a, b) => {
-        const timeA = new Date(a.check_in || a.created_at || a.transaction_date || 0).getTime();
-        const timeB = new Date(b.check_in || b.created_at || b.transaction_date || 0).getTime();
-        if (timeB !== timeA) return timeB - timeA;
-        return new Date(b.created_at || b.transaction_date || 0).getTime() - new Date(a.created_at || a.transaction_date || 0).getTime();
-      });
-
+      const sortedList = [...sourceList].sort((a, b) => new Date(b.check_in || b.created_at || b.transaction_date || 0) - new Date(a.check_in || a.created_at || a.transaction_date || 0));
       const filtered = sortedList.filter(t => {
         const stage = getGuestStage(t);
         const info = repeatMap[t.id];
         const verif = getVerificationStatus(t);
         if (txStatusFilter === 'ALL') return true;
         if (txStatusFilter === 'CANCELLED') return stage === 'cancelled';
-        if (txStatusFilter === 'SNACK_BONUS') return stage !== 'cancelled' && Boolean(info?.eligibleSnack);
+        if (txStatusFilter === 'SNACK_BONUS') return stage !== 'cancelled' && Number(info?.totalVisitsForGuest || 0) >= LOYALTY_CYCLE_TARGET;
         if (txStatusFilter === 'UNVERIFIED') return stage !== 'cancelled' && !verif.isComplete;
         return stage !== 'cancelled' && t.payment_status === txStatusFilter;
       });
@@ -2408,24 +2240,9 @@
         const info = repeatMap[t.id];
         const prorata = Math.round(dailyCap * Number(t.duration_days || 1));
         const estProfit = isCancelled ? 0 : Number(t.amount) - prorata;
-        const badgeClass = isCancelled
-          ? 'bg-rose-100 text-rose-700'
-          : t.payment_status === 'Lunas'
-            ? 'bg-emerald-100 text-emerald-700'
-            : t.payment_status === 'DP'
-              ? 'bg-amber-100 text-amber-800'
-              : 'bg-slate-200 text-slate-700';
-
-        const stageBadge = isCancelled
-          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">Cancel</span>'
-          : isPlanned
-            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Rencana Check-In</span>'
-            : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Check-In</span>';
-
-        const visitBadge = (!isCancelled && info)
-          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Check-In ke-${info.visitNumber}</span>`
-          : '';
-
+        const badgeClass = isCancelled ? 'bg-rose-100 text-rose-700' : t.payment_status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : t.payment_status === 'DP' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700';
+        const stageBadge = isCancelled ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">Cancel</span>' : isPlanned ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Rencana Check-In</span>' : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Check-In</span>';
+        const visitBadge = (!isCancelled && info) ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Check-In ke-${info.visitNumber}</span>` : '';
         const cleanNotes = stripStageMarkers(t.notes || '');
         const aptObj = apartments.find(a => a.id === t.apartment_id);
         const unitLabel = aptObj?.name && aptObj.id !== activeAptId ? ` &bull; ${aptObj.name}` : '';
@@ -2436,8 +2253,7 @@
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-extrabold text-sm leading-snug ${isCancelled ? 'line-through text-slate-400' : ''}">${t.guest_name}</span>
-                  ${stageBadge}
-                  ${visitBadge}
+                  ${stageBadge} ${visitBadge}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${isCancelled ? 'Dibatalkan' : t.payment_status}</span>
                 </div>
                 <p class="text-xs text-amber-600 font-bold leading-snug">${(t.package_name || 'Paket Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')} &bull; ${t.payment_method}${t.guest_whatsapp ? ' &bull; WA: ' + t.guest_whatsapp : ''}${unitLabel}</p>
@@ -2454,7 +2270,7 @@
               <div>Modal Prorata (${t.duration_days} hr): <strong>${formatRp(prorata)}</strong></div>
             </div>
             ${renderVerificationBlock(t, stage)}
-            ${renderSnackBonusBadgeAndButton(t.id, info, stage)}
+            ${renderSnackLoyaltyBanner(t.id, info, stage)}
             ${cleanNotes ? `<p class="text-[11px] italic text-slate-500 leading-snug">Catatan: ${cleanNotes}</p>` : ''}
             <div class="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
               ${isPlanned ? `<button type="button" onclick="sendCheckInReminderWA('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[11px] font-extrabold">Ingatkan WA</button>` : ''}
@@ -2479,34 +2295,16 @@
       const guestWa = document.getElementById('tx-wa').value;
       const editingId = document.getElementById('tx-id').value || null;
 
-      if (stage === 'cancelled') {
-        box.classList.add('hidden');
-        return;
-      }
-
+      if (stage === 'cancelled') { box.classList.add('hidden'); return; }
       const pred = predictNextVisitInfo(guestName, guestWa, editingId);
-      if (!pred) {
-        box.classList.add('hidden');
-        return;
-      }
+      if (!pred) { box.classList.add('hidden'); return; }
 
-      const key = normalizeGuestKey(guestName, guestWa);
-      const knownPhones = [...new Set(
-        transactions
-          .filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && normalizeGuestKey(t.guest_name, t.guest_whatsapp) === key)
-          .map(t => String(t.guest_whatsapp || '').trim())
-          .filter(Boolean)
-      )];
-      const phoneNote = knownPhones.length
-        ? `<div class="text-[10px] text-slate-600">No. WA tercatat sebelumnya untuk nama ini: <strong>${knownPhones.join(' / ')}</strong></div>`
-        : '';
-
+      const phoneNote = pred.knownPhones.length ? `<div class="text-[10px] text-slate-600">No. WA tercatat sebelumnya: <strong>${pred.knownPhones.join(' / ')}</strong></div>` : '';
       box.classList.remove('hidden');
       if (pred.eligibleSnack) {
-        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Tamu ini akan tercatat sebagai <span class="underline">Check-In ke-${pred.nextNumber}</span> (lintas unit &amp; nomor WA)</div><div class="text-amber-800 font-bold">Berhak Bonus Snack: ${pred.snackItem} (bisa ditandai "Sudah Diberikan" setelah disimpan).</div>${phoneNote}`;
+        box.innerHTML = `<div class="font-extrabold text-amber-950">🎉 Check-In ke-${pred.visitNumber} (Siklus #${pred.cycleIndex}) — Berhak <strong>${SNACK_REWARD_ITEM}</strong>!</div>${phoneNote}`;
       } else {
-        const nextBonusVisit = pred.nextNumber % 2 === 0 ? pred.nextNumber : pred.nextNumber + 1;
-        box.innerHTML = `<div class="font-bold text-slate-800">Tamu ini tercatat sebagai <span class="font-extrabold text-purple-800">Check-In ke-${pred.nextNumber}</span> (lintas unit &amp; nomor WA)</div><div class="text-slate-600">Bonus snack (${pred.snackItem}) diberikan pada Check-In ke-${nextBonusVisit}.</div>${phoneNote}`;
+        box.innerHTML = `<div class="font-bold text-slate-800">Check-In ke-${pred.visitNumber} &bull; Kurang <strong>${pred.remainingToNextReward}x</strong> lagi untuk gratis <strong>${SNACK_REWARD_ITEM}</strong>.</div>${phoneNote}`;
       }
     }
 
@@ -2516,12 +2314,8 @@
       const hematPkgs = packages.filter(p => p.name.startsWith('Paket Hemat:'));
 
       let optHtml = '';
-      if (regularPkgs.length) {
-        optHtml += `<optgroup label="PRICE LIST">` + regularPkgs.map(p => `<option value="${p.name}" data-price="${p.price}" data-hours="${p.duration_hours}">${p.name.replace('Price List: ', '')} — ${formatRp(p.price)}</option>`).join('') + `</optgroup>`;
-      }
-      if (hematPkgs.length) {
-        optHtml += `<optgroup label="PAKET HEMAT">` + hematPkgs.map(p => `<option value="${p.name}" data-price="${p.price}" data-hours="${p.duration_hours}">${p.name.replace('Paket Hemat: ', '')} — ${formatRp(p.price)}</option>`).join('') + `</optgroup>`;
-      }
+      if (regularPkgs.length) optHtml += `<optgroup label="PRICE LIST">` + regularPkgs.map(p => `<option value="${p.name}" data-price="${p.price}" data-hours="${p.duration_hours}">${p.name.replace('Price List: ', '')} — ${formatRp(p.price)}</option>`).join('') + `</optgroup>`;
+      if (hematPkgs.length) optHtml += `<optgroup label="PAKET HEMAT">` + hematPkgs.map(p => `<option value="${p.name}" data-price="${p.price}" data-hours="${p.duration_hours}">${p.name.replace('Paket Hemat: ', '')} — ${formatRp(p.price)}</option>`).join('') + `</optgroup>`;
       optHtml += `<optgroup label="LAINNYA"><option value="Custom" data-price="0" data-hours="0">Custom (Atur Harga & Jam Manual)</option></optgroup>`;
       pkgSel.innerHTML = optHtml;
 
@@ -2572,7 +2366,6 @@
       const opt = sel.options[sel.selectedIndex];
       const attrHours = Number(opt?.dataset?.hours || 0);
       if (attrHours > 0) return attrHours;
-
       const label = (opt?.value || '').toLowerCase();
       const matchJam = label.match(/(\d+)\s*jam/);
       if (matchJam) return parseInt(matchJam[1], 10);
@@ -2587,10 +2380,8 @@
       const hours = getSelectedPackageHours();
       const ciVal = document.getElementById('tx-checkin').value;
       if (!ciVal || hours <= 0) return false;
-
       const ciDate = new Date(ciVal);
       if (Number.isNaN(ciDate.getTime())) return false;
-
       const coDate = new Date(ciDate.getTime() + hours * 60 * 60 * 1000);
       document.getElementById('tx-checkout').value = toLocalDatetimeInput(coDate);
       document.getElementById('tx-duration').value = Math.max(0.08, +(hours / 24).toFixed(2));
@@ -2599,17 +2390,14 @@
 
     function onPackageSelect() {
       const sel = document.getElementById('tx-package');
-      const opt = sel.options[sel.selectedIndex];
-      const price = Number(opt?.dataset?.price || 0);
+      const price = Number(sel.options[sel.selectedIndex]?.dataset?.price || 0);
       if (price > 0) document.getElementById('tx-amount').value = price;
-
       autoCalculateCheckoutFromPackage();
       syncPaidAmount();
     }
 
     function onCheckinChange() {
-      const updated = autoCalculateCheckoutFromPackage();
-      if (!updated) calcDurationFromDates();
+      if (!autoCalculateCheckoutFromPackage()) calcDurationFromDates();
     }
 
     function calcDurationFromDates() {
@@ -2617,9 +2405,7 @@
       const co = document.getElementById('tx-checkout').value;
       if (ci && co) {
         const diffHrs = (new Date(co) - new Date(ci)) / (1000 * 60 * 60);
-        if (diffHrs > 0) {
-          document.getElementById('tx-duration').value = Math.max(0.08, +(diffHrs / 24).toFixed(2));
-        }
+        if (diffHrs > 0) document.getElementById('tx-duration').value = Math.max(0.08, +(diffHrs / 24).toFixed(2));
       }
     }
 
@@ -2633,12 +2419,12 @@
     function collectTxFormPayload() {
       const id = document.getElementById('tx-id').value;
       const existingTx = id ? transactions.find(x => x.id === id) : null;
-      const prevSnackGiven = existingTx ? isSnackGiven(existingTx) : false;
-
+      const prevClaims = existingTx ? getClaimedCyclesFromNotes(existingTx.notes) : [];
       const stage = document.getElementById('tx-stage').value;
       const verifId = document.getElementById('tx-verif-id').value;
       const verifSelfie = document.getElementById('tx-verif-selfie').value;
       const rawNotes = document.getElementById('tx-notes').value.trim();
+
       return {
         user_id: currentUser.id,
         apartment_id: apartment.id,
@@ -2654,37 +2440,27 @@
         payment_method: document.getElementById('tx-method').value,
         payment_status: document.getElementById('tx-status').value,
         paid_amount: Number(document.getElementById('tx-paid').value),
-        notes: composeNotesWithStage(rawNotes, stage, stage === 'cancelled' ? false : prevSnackGiven, verifId, verifSelfie)
+        notes: composeNotesWithStage(rawNotes, stage, stage === 'cancelled' ? [] : prevClaims, verifId, verifSelfie)
       };
     }
 
     async function saveTransaction(e, shareAfterSave = false) {
       if (e) e.preventDefault();
       const form = document.getElementById('tx-form');
-      if (form && !form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (form && !form.checkValidity()) { form.reportValidity(); return; }
 
       const id = document.getElementById('tx-id').value;
       const payload = collectTxFormPayload();
-
-      const { error } = id
-        ? await sb.from('transactions').update(payload).eq('id', id)
-        : await sb.from('transactions').insert(payload);
-
+      const { error } = id ? await sb.from('transactions').update(payload).eq('id', id) : await sb.from('transactions').insert(payload);
       if (error) return alert('Gagal menyimpan: ' + error.message);
+
       closeModal('tx-modal');
       showToast('Data tamu tersimpan!');
-      if (shareAfterSave) {
-        openGuestWhatsAppShare(payload);
-      }
+      if (shareAfterSave) openGuestWhatsAppShare(payload);
       await syncAllData(false);
     }
 
-    function saveAndShareTx(e) {
-      saveTransaction(e, true);
-    }
+    function saveAndShareTx(e) { saveTransaction(e, true); }
 
     async function deleteTransaction(id) {
       if (!confirm('Hapus data ini?')) return;
@@ -2694,13 +2470,10 @@
       await syncAllData(false);
     }
 
-    // ================= PENGELUARAN OPERASIONAL CRUD =================
+    // ================= PENGELUARAN, KALENDER, APARTEMEN, LAPORAN, PENGATURAN =================
     function renderExpensesList(list) {
       const container = document.getElementById('exp-list');
-      if (!list.length) {
-        container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada pengeluaran operasional pada periode/tanggal ini.</div>';
-        return;
-      }
+      if (!list.length) { container.innerHTML = '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada pengeluaran operasional pada periode/tanggal ini.</div>'; return; }
       container.innerHTML = list.map(e => `
         <div class="card-surface rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
           <div>
@@ -2748,9 +2521,7 @@
       e.preventDefault();
       const id = document.getElementById('exp-id').value;
       const payload = {
-        user_id: currentUser.id,
-        apartment_id: apartment.id,
-        type: 'expense',
+        user_id: currentUser.id, apartment_id: apartment.id, type: 'expense',
         transaction_date: document.getElementById('exp-date').value,
         expense_category: document.getElementById('exp-category').value,
         description: document.getElementById('exp-desc').value.trim(),
@@ -2760,73 +2531,37 @@
         payment_status: 'Lunas',
         notes: document.getElementById('exp-notes').value.trim()
       };
-
-      const { error } = id
-        ? await sb.from('transactions').update(payload).eq('id', id)
-        : await sb.from('transactions').insert(payload);
-
+      const { error } = id ? await sb.from('transactions').update(payload).eq('id', id) : await sb.from('transactions').insert(payload);
       if (error) return alert('Gagal menyimpan: ' + error.message);
       closeModal('exp-modal');
       showToast('Pengeluaran berhasil dicatat!');
       await syncAllData(false);
     }
 
-    // ================= KALENDER OKUPANSI (TERISI = BIRU, KOSONG = MERAH) =================
     function renderCalendar(month, year) {
-      const monthIncomes = getAptTransactions().filter(t => {
-        if (t.type !== 'income' || getGuestStage(t) === 'cancelled') return false;
-        const d = new Date(t.transaction_date);
-        return (d.getMonth() + 1) === month && d.getFullYear() === year;
-      });
-
+      const monthIncomes = getAptTransactions().filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && (new Date(t.transaction_date).getMonth() + 1) === month && new Date(t.transaction_date).getFullYear() === year);
       const firstDay = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
-      const grid = document.getElementById('calendar-grid');
       let html = '';
-
       for (let i = 0; i < firstDay; i++) html += '<div></div>';
-
       for (let d = 1; d <= daysInMonth; d++) {
         const dayStart = new Date(year, month - 1, d, 0, 0, 0);
         const dayEnd = new Date(year, month - 1, d, 23, 59, 59);
-        const bookings = monthIncomes.filter(t => {
-          const ci = new Date(t.check_in);
-          const co = new Date(t.check_out);
-          return ci <= dayEnd && co >= dayStart;
-        });
-
+        const bookings = monthIncomes.filter(t => new Date(t.check_in) <= dayEnd && new Date(t.check_out) >= dayStart);
         const isBooked = bookings.length > 0;
-        html += `
-          <div class="min-h-[54px] p-1.5 rounded-xl border text-left ${isBooked ? 'bg-blue-500/20 border-blue-500' : 'bg-red-50/80 border-red-300'}">
-            <div class="text-[11px] font-extrabold ${isBooked ? 'text-blue-800' : 'text-red-700'}">${d}</div>
-            ${bookings.slice(0, 2).map(b => `<div class="text-[9px] font-bold truncate bg-blue-600 text-white px-1 rounded mt-0.5">${b.guest_name}</div>`).join('')}
-          </div>
-        `;
+        html += `<div class="min-h-[54px] p-1.5 rounded-xl border text-left ${isBooked ? 'bg-blue-500/20 border-blue-500' : 'bg-red-50/80 border-red-300'}"><div class="text-[11px] font-extrabold ${isBooked ? 'text-blue-800' : 'text-red-700'}">${d}</div>${bookings.slice(0, 2).map(b => `<div class="text-[9px] font-bold truncate bg-blue-600 text-white px-1 rounded mt-0.5">${b.guest_name}</div>`).join('')}</div>`;
       }
-      grid.innerHTML = html;
+      document.getElementById('calendar-grid').innerHTML = html;
 
       const today = new Date();
       const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
-      const getByDate = (target) => getAptTransactions().filter(t => {
-        if (t.type !== 'income' || getGuestStage(t) === 'cancelled' || !t.check_in) return false;
-        const s = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0);
-        const e = new Date(target.getFullYear(), target.getMonth(), target.getDate(), 23, 59);
-        return new Date(t.check_in) <= e && new Date(t.check_out) >= s;
-      });
-
+      const getByDate = (target) => getAptTransactions().filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && t.check_in && new Date(t.check_in) <= new Date(target.getFullYear(), target.getMonth(), target.getDate(), 23, 59) && new Date(t.check_out) >= new Date(target.getFullYear(), target.getMonth(), target.getDate(), 0, 0));
       const todayGuests = getByDate(today);
       const tmrGuests = getByDate(tomorrow);
-
-      document.getElementById('cal-today-list').innerHTML = todayGuests.length
-        ? todayGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('')
-        : '<p class="text-red-500 font-semibold">Kamar kosong hari ini.</p>';
-
-      document.getElementById('cal-tomorrow-list').innerHTML = tmrGuests.length
-        ? tmrGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('')
-        : '<p class="text-red-500 font-semibold">Belum ada jadwal tamu besok.</p>';
+      document.getElementById('cal-today-list').innerHTML = todayGuests.length ? todayGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('') : '<p class="text-red-500 font-semibold">Kamar kosong hari ini.</p>';
+      document.getElementById('cal-tomorrow-list').innerHTML = tmrGuests.length ? tmrGuests.map(g => `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold">${g.guest_name} (${(g.package_name || 'Custom').replace('Price List: ', '').replace('Paket Hemat: ', '')})</div>`).join('') : '<p class="text-red-500 font-semibold">Belum ada jadwal tamu besok.</p>';
     }
 
-    // ================= PENGELOLAAN APARTEMEN & SEWA =================
     function renderApartmentTab(m, dueInfo) {
       document.getElementById('apt-name-display').textContent = apartment?.name || 'Saladin Mansion';
       document.getElementById('apt-due-display').textContent = dueInfo.formattedDate;
@@ -2837,10 +2572,7 @@
 
       const histEl = document.getElementById('rent-history-list');
       const aptRentList = getAptRentPayments();
-      if (!aptRentList.length) {
-        histEl.innerHTML = '<p class="text-xs text-slate-400 py-3">Belum ada riwayat pembayaran sewa bulanan.</p>';
-        return;
-      }
+      if (!aptRentList.length) { histEl.innerHTML = '<p class="text-xs text-slate-400 py-3">Belum ada riwayat pembayaran sewa bulanan.</p>'; return; }
       histEl.innerHTML = aptRentList.map(r => `
         <div class="p-3 rounded-xl bg-cream border border-slate-200 flex items-center justify-between gap-2 text-xs">
           <div>
@@ -2885,17 +2617,14 @@
       e.preventDefault();
       const editId = document.getElementById('edit-apt-id').value;
       const dueDateVal = document.getElementById('new-apt-due-date').value;
-      const dueDayNum = Number(dueDateVal.split('-')[2] || 17);
-
       const payload = {
         user_id: currentUser.id,
         name: document.getElementById('new-apt-name').value.trim(),
         monthly_rent: Number(document.getElementById('new-apt-rent').value),
         deposit: Number(document.getElementById('new-apt-deposit').value),
-        due_day: dueDayNum,
+        due_day: Number(dueDateVal.split('-')[2] || 17),
         due_date: dueDateVal
       };
-
       if (editId) {
         const { error } = await sb.from('apartments').update(payload).eq('id', editId);
         if (error) return alert('Gagal menyimpan perubahan unit: ' + error.message);
@@ -2911,8 +2640,7 @@
     }
 
     async function deleteApartment(id) {
-      if (apartments.length <= 1) return alert('Minimal harus ada 1 unit apartemen aktif.');
-      if (!confirm('Hapus unit apartemen ini beserta seluruh transaksinya?')) return;
+      if (apartments.length <= 1 || !confirm('Hapus unit apartemen ini beserta seluruh transaksinya?')) return;
       const { error } = await sb.from('apartments').delete().eq('id', id);
       if (error) return alert('Gagal menghapus unit: ' + error.message);
       activeAptId = null;
@@ -2951,26 +2679,16 @@
       const payId = document.getElementById('rent-pay-id').value;
       const month = Number(document.getElementById('rent-month').value);
       const year = Number(document.getElementById('rent-year').value);
-      const existing = payId
-        ? rentPayments.find(r => r.id === payId)
-        : getAptRentPayments().find(r => r.period_month === month && r.period_year === year);
-
+      const existing = payId ? rentPayments.find(r => r.id === payId) : getAptRentPayments().find(r => r.period_month === month && r.period_year === year);
       const payload = {
-        user_id: currentUser.id,
-        apartment_id: apartment.id,
-        period_month: month,
-        period_year: year,
+        user_id: currentUser.id, apartment_id: apartment.id, period_month: month, period_year: year,
         amount: Number(document.getElementById('rent-amount').value),
         payment_date: document.getElementById('rent-date').value,
         status: document.getElementById('rent-status').value,
         payment_method: document.getElementById('rent-method').value,
         notes: document.getElementById('rent-notes').value.trim()
       };
-
-      const { error } = existing
-        ? await sb.from('rent_payments').update(payload).eq('id', existing.id)
-        : await sb.from('rent_payments').insert(payload);
-
+      const { error } = existing ? await sb.from('rent_payments').update(payload).eq('id', existing.id) : await sb.from('rent_payments').insert(payload);
       if (error) return alert('Gagal menyimpan: ' + error.message);
       closeModal('rent-modal');
       showToast('Status sewa bulanan tersimpan!');
@@ -2985,29 +2703,19 @@
       await syncAllData(false);
     }
 
-    // ================= LAPORAN, GRAFIK, WHATSAPP & EKSPOR =================
     function renderReportsComparison(month, year, cur) {
       const prevM = month === 1 ? 12 : month - 1;
       const prevY = month === 1 ? year - 1 : year;
       const prev = getMonthMetrics(prevM, prevY, '', '');
-
       const rows = [
         { label: 'Total Omzet', p: prev.omzet, c: cur.omzet },
         { label: 'Pengeluaran Operasional', p: prev.opsExpense, c: cur.opsExpense },
         { label: 'Modal Sewa Bulanan', p: prev.monthlyCapital, c: cur.monthlyCapital },
         { label: 'Laba Bersih', p: prev.netProfit, c: cur.netProfit }
       ];
-
       document.getElementById('report-comparison-body').innerHTML = rows.map(r => {
         const diff = r.c - r.p;
-        return `
-          <tr>
-            <td class="py-2.5">${r.label}</td>
-            <td class="py-2.5 text-slate-500">${formatRp(r.p)}</td>
-            <td class="py-2.5 font-extrabold">${formatRp(r.c)}</td>
-            <td class="py-2.5 ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${diff >= 0 ? '+' : ''}${formatRp(diff)}</td>
-          </tr>
-        `;
+        return `<tr><td class="py-2.5">${r.label}</td><td class="py-2.5 text-slate-500">${formatRp(r.p)}</td><td class="py-2.5 font-extrabold">${formatRp(r.c)}</td><td class="py-2.5 ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${diff >= 0 ? '+' : ''}${formatRp(diff)}</td></tr>`;
       }).join('');
     }
 
@@ -3017,28 +2725,21 @@
       const labels = [], omzetData = [], expData = [], profitData = [];
       const curM = Number(document.getElementById('filter-month').value);
       const curY = Number(document.getElementById('filter-year').value);
-
       for (let i = 5; i >= 0; i--) {
         let m = curM - i, y = curY;
         while (m <= 0) { m += 12; y -= 1; }
         const stats = getMonthMetrics(m, y, '', '');
         labels.push(`${MONTHS[m - 1].slice(0, 3)} ${y}`);
-        omzetData.push(stats.omzet);
-        expData.push(stats.opsExpense + stats.monthlyCapital);
-        profitData.push(stats.netProfit);
+        omzetData.push(stats.omzet); expData.push(stats.opsExpense + stats.monthlyCapital); profitData.push(stats.netProfit);
       }
-
       if (financeChartInstance) financeChartInstance.destroy();
       financeChartInstance = new Chart(ctx, {
         type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            { label: 'Omzet', data: omzetData, backgroundColor: '#10B981', borderRadius: 6 },
-            { label: 'Modal + Ops', data: expData, backgroundColor: '#F43F5E', borderRadius: 6 },
-            { label: 'Laba Bersih', data: profitData, backgroundColor: '#F59E0B', borderRadius: 6 }
-          ]
-        },
+        data: { labels, datasets: [
+          { label: 'Omzet', data: omzetData, backgroundColor: '#10B981', borderRadius: 6 },
+          { label: 'Modal + Ops', data: expData, backgroundColor: '#F43F5E', borderRadius: 6 },
+          { label: 'Laba Bersih', data: profitData, backgroundColor: '#F59E0B', borderRadius: 6 }
+        ]},
         options: { responsive: true, maintainAspectRatio: false }
       });
     }
@@ -3049,58 +2750,33 @@
       const m = getMonthMetrics(month, year);
       const cash = getCumulativeCashBalance(month, year);
       const dueInfo = getDueDateInfo(apartment);
-
-      const text = `*LAPORAN KEUANGAN APARTEMENKU*\n` +
-        `Unit: *${apartment?.name || 'Saladin Mansion'}*\n` +
-        `Periode: *${MONTHS[month - 1]} ${year}*\n` +
-        `Jatuh Tempo Sewa: *${dueInfo.formattedDate}* (${dueInfo.countdownText})\n\n` +
-        `• Omzet Sewa (${m.txCount} transaksi): *${formatRp(m.omzet)}*\n` +
-        `• Modal Sewa Bulanan: *${formatRp(m.monthlyCapital)}* (${m.isRentPaid ? 'Lunas' : 'Belum bayar'})\n` +
-        `• Pengeluaran Operasional: *${formatRp(m.opsExpense)}*\n` +
-        `• Laba Bersih: *${formatRp(m.netProfit)}*\n` +
-        `• Saldo Kas Aktual: *${formatRp(cash)}*\n` +
-        `• Tingkat Okupansi: *${m.occupancyPct}%*`;
-
+      const text = `*LAPORAN KEUANGAN APARTEMENKU*\nUnit: *${apartment?.name || 'Saladin Mansion'}*\nPeriode: *${MONTHS[month - 1]} ${year}*\nJatuh Tempo Sewa: *${dueInfo.formattedDate}* (${dueInfo.countdownText})\n\n• Omzet Sewa (${m.txCount} transaksi): *${formatRp(m.omzet)}*\n• Modal Sewa Bulanan: *${formatRp(m.monthlyCapital)}* (${m.isRentPaid ? 'Lunas' : 'Belum bayar'})\n• Pengeluaran Operasional: *${formatRp(m.opsExpense)}*\n• Laba Bersih: *${formatRp(m.netProfit)}*\n• Saldo Kas Aktual: *${formatRp(cash)}*\n• Tingkat Okupansi: *${m.occupancyPct}%*`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function exportCSV() {
       const repeatMap = buildRepeatVisitMap();
-      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus Snack,Status Snack,Tamu/Keterangan,No. WA,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
+      let csv = 'Tanggal,Tipe,Tahap,Check-In Ke,Verifikasi,Bonus 3x,Status Klaim,Tamu/Keterangan,No. WA,Paket/Kategori,Nominal,Diterima,Metode,Status\n';
       getAptTransactions().forEach(t => {
         const stage = t.type === 'income' ? getGuestStage(t) : '-';
         const info = t.type === 'income' ? repeatMap[t.id] : null;
         const verif = t.type === 'income' ? getVerificationStatus(t).summaryLabel : '-';
         const visitLabel = info ? `Ke-${info.visitNumber}` : '-';
-        const snackLabel = info?.eligibleSnack ? info.snackItem : '-';
-        const snackStatus = info?.eligibleSnack ? (info.snackGiven ? 'Sudah Diberikan' : 'Belum Diberikan') : '-';
-        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${verif}","${snackLabel}","${snackStatus}","${t.guest_name || t.description || ''}","${t.guest_whatsapp || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
+        const bonusLabel = info && info.cycleIndex >= 1 ? `${SNACK_REWARD_ITEM} (Siklus #${info.cycleIndex})` : '-';
+        const claimStatus = info && info.cycleIndex >= 1 ? (info.claimedCycles?.includes(info.cycleIndex) ? 'Sudah Diklaim' : 'Belum Diklaim') : '-';
+        csv += `"${t.transaction_date}","${t.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}","${stage}","${visitLabel}","${verif}","${bonusLabel}","${claimStatus}","${t.guest_name || t.description || ''}","${t.guest_whatsapp || ''}","${t.package_name || t.expense_category || ''}",${t.amount},${t.paid_amount},"${t.payment_method}","${t.payment_status}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = `Laporan_${(apartment?.name || 'SaladinMansion').replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
     }
 
-    // ================= PENGATURAN & PRICELIST =================
     function renderSettingsTab() {
       document.getElementById('settings-apt-list').innerHTML = apartments.map(a => {
         const dInfo = getDueDateInfo(a);
-        return `
-          <div class="p-2.5 rounded-xl border ${a.id === activeAptId ? 'bg-amber-50 border-amber-400' : 'bg-cream border-slate-200'} flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="font-extrabold">${a.name}</span>
-              <span class="text-[11px] text-slate-600 block sm:inline sm:ml-2">Sewa: <strong>${formatRp(a.monthly_rent)}</strong> • Tempo: <strong>${dInfo.formattedDate}</strong> (${dInfo.countdownText})</span>
-            </div>
-            <div class="flex gap-1.5">
-              <button type="button" onclick="openAptModal(true, '${a.id}')" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-800 text-[10px] font-bold">Edit</button>
-              ${a.id !== activeAptId ? `<button type="button" onclick="onSwitchApartment('${a.id}')" class="px-2.5 py-1 rounded bg-slate-900 text-amber-400 text-[10px] font-bold">Pilih</button>` : `<span class="px-2 py-1 rounded bg-amber-500 text-slate-900 text-[10px] font-extrabold">Aktif</span>`}
-              ${apartments.length > 1 ? `<button type="button" onclick="deleteApartment('${a.id}')" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Hapus</button>` : ''}
-            </div>
-          </div>
-        `;
+        return `<div class="p-2.5 rounded-xl border ${a.id === activeAptId ? 'bg-amber-50 border-amber-400' : 'bg-cream border-slate-200'} flex flex-wrap items-center justify-between gap-2 text-xs"><div><span class="font-extrabold">${a.name}</span><span class="text-[11px] text-slate-600 block sm:inline sm:ml-2">Sewa: <strong>${formatRp(a.monthly_rent)}</strong> • Tempo: <strong>${dInfo.formattedDate}</strong> (${dInfo.countdownText})</span></div><div class="flex gap-1.5"><button type="button" onclick="openAptModal(true, '${a.id}')" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-800 text-[10px] font-bold">Edit</button>${a.id !== activeAptId ? `<button type="button" onclick="onSwitchApartment('${a.id}')" class="px-2.5 py-1 rounded bg-slate-900 text-amber-400 text-[10px] font-bold">Pilih</button>` : `<span class="px-2 py-1 rounded bg-amber-500 text-slate-900 text-[10px] font-extrabold">Aktif</span>`}${apartments.length > 1 ? `<button type="button" onclick="deleteApartment('${a.id}')" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Hapus</button>` : ''}</div></div>`;
       }).join('');
 
       if (apartment) {
@@ -3120,48 +2796,18 @@
 
       const regularPkgs = packages.filter(p => !p.name.startsWith('Paket Hemat:'));
       const hematPkgs = packages.filter(p => p.name.startsWith('Paket Hemat:'));
-
-      const renderPkgRow = (p, prefixToStrip) => `
-        <div class="py-2 flex items-center justify-between gap-2">
-          <div>
-            <p class="font-extrabold text-slate-900">${p.name.replace(prefixToStrip, '')}</p>
-            <p class="text-[11px] font-bold text-amber-700">${formatRp(p.price)} <span class="text-slate-400 font-normal">(${p.duration_hours} jam)</span></p>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button type="button" onclick="openPkgModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-[11px]">Edit</button>
-            <button type="button" onclick="deletePackage('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px]">Hapus</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('settings-pricelist-regular').innerHTML = regularPkgs.length
-        ? regularPkgs.map(p => renderPkgRow(p, 'Price List: ')).join('')
-        : '<p class="text-slate-400 py-2">Belum ada item Price List.</p>';
-
-      document.getElementById('settings-pricelist-hemat').innerHTML = hematPkgs.length
-        ? hematPkgs.map(p => renderPkgRow(p, 'Paket Hemat: ')).join('')
-        : '<p class="text-slate-400 py-2">Belum ada item Paket Hemat.</p>';
+      const renderPkgRow = (p, prefixToStrip) => `<div class="py-2 flex items-center justify-between gap-2"><div><p class="font-extrabold text-slate-900">${p.name.replace(prefixToStrip, '')}</p><p class="text-[11px] font-bold text-amber-700">${formatRp(p.price)} <span class="text-slate-400 font-normal">(${p.duration_hours} jam)</span></p></div><div class="flex gap-1.5 shrink-0"><button type="button" onclick="openPkgModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-[11px]">Edit</button><button type="button" onclick="deletePackage('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px]">Hapus</button></div></div>`;
+      document.getElementById('settings-pricelist-regular').innerHTML = regularPkgs.length ? regularPkgs.map(p => renderPkgRow(p, 'Price List: ')).join('') : '<p class="text-slate-400 py-2">Belum ada item Price List.</p>';
+      document.getElementById('settings-pricelist-hemat').innerHTML = hematPkgs.length ? hematPkgs.map(p => renderPkgRow(p, 'Paket Hemat: ')).join('') : '<p class="text-slate-400 py-2">Belum ada item Paket Hemat.</p>';
     }
 
     async function saveApartmentAndSettings(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-save-settings');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
       try {
         const dueDateVal = document.getElementById('set-apt-due-date').value;
-        const dueDayNum = Number(dueDateVal.split('-')[2] || 17);
-
-        const aptPayload = {
-          user_id: currentUser.id,
-          name: document.getElementById('set-apt-name').value.trim(),
-          monthly_rent: Number(document.getElementById('set-apt-rent').value),
-          deposit: Number(document.getElementById('set-apt-deposit').value),
-          due_day: dueDayNum,
-          due_date: dueDateVal
-        };
-
+        const aptPayload = { user_id: currentUser.id, name: document.getElementById('set-apt-name').value.trim(), monthly_rent: Number(document.getElementById('set-apt-rent').value), deposit: Number(document.getElementById('set-apt-deposit').value), due_day: Number(dueDateVal.split('-')[2] || 17), due_date: dueDateVal };
         if (apartment && apartment.id) {
           const { error: aptErr } = await sb.from('apartments').update(aptPayload).eq('id', apartment.id);
           if (aptErr) throw aptErr;
@@ -3170,33 +2816,14 @@
           if (insErr) throw insErr;
           if (newApt) activeAptId = newApt.id;
         }
-
-        const setPayload = {
-          user_id: currentUser.id,
-          reminder_days_before: Number(document.getElementById('set-rem-days').value),
-          reminder_time: document.getElementById('set-rem-time').value,
-          initial_cash_balance: Number(document.getElementById('set-initial-cash').value),
-          theme: document.getElementById('set-theme').value,
-          font_size: document.getElementById('set-font').value
-        };
-
+        const setPayload = { user_id: currentUser.id, reminder_days_before: Number(document.getElementById('set-rem-days').value), reminder_time: document.getElementById('set-rem-time').value, initial_cash_balance: Number(document.getElementById('set-initial-cash').value), theme: document.getElementById('set-theme').value, font_size: document.getElementById('set-font').value };
         const { data: existingSet } = await sb.from('app_settings').select('id').eq('user_id', currentUser.id).maybeSingle();
-        if (existingSet) {
-          const { error: setErr } = await sb.from('app_settings').update(setPayload).eq('user_id', currentUser.id);
-          if (setErr) throw setErr;
-        } else {
-          const { error: setInsErr } = await sb.from('app_settings').insert(setPayload);
-          if (setInsErr) throw setInsErr;
-        }
-
+        const { error: setErr } = existingSet ? await sb.from('app_settings').update(setPayload).eq('user_id', currentUser.id) : await sb.from('app_settings').insert(setPayload);
+        if (setErr) throw setErr;
         showToast('Pengaturan sewa & tanggal tempo berhasil disimpan!');
         await syncAllData(false);
-      } catch (err) {
-        alert('Gagal menyimpan pengaturan: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Pengaturan Sewa & Aplikasi';
-      }
+      } catch (err) { alert('Gagal menyimpan pengaturan: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Simpan Pengaturan Sewa & Aplikasi'; }
     }
 
     function openPkgModal(id = null) {
@@ -3223,20 +2850,8 @@
     async function savePackage(e) {
       e.preventDefault();
       const id = document.getElementById('pkg-id').value;
-      const cat = document.getElementById('pkg-category').value;
-      const rawName = document.getElementById('pkg-name').value.trim();
-      const fullName = `${cat}: ${rawName}`;
-
-      const payload = {
-        user_id: currentUser.id,
-        name: fullName,
-        price: Number(document.getElementById('pkg-price').value),
-        duration_hours: Number(document.getElementById('pkg-hours').value)
-      };
-      const { error } = id
-        ? await sb.from('pricing_packages').update(payload).eq('id', id)
-        : await sb.from('pricing_packages').insert(payload);
-
+      const payload = { user_id: currentUser.id, name: `${document.getElementById('pkg-category').value}: ${document.getElementById('pkg-name').value.trim()}`, price: Number(document.getElementById('pkg-price').value), duration_hours: Number(document.getElementById('pkg-hours').value) };
+      const { error } = id ? await sb.from('pricing_packages').update(payload).eq('id', id) : await sb.from('pricing_packages').insert(payload);
       if (error) return alert('Gagal menyimpan paket: ' + error.message);
       closeModal('pkg-modal');
       showToast('Pricelist berhasil diperbarui!');
@@ -3254,8 +2869,7 @@
     async function resetDefaultPackages() {
       if (!confirm('Kembalikan daftar harga ke Pricelist & Paket Hemat default?')) return;
       await sb.from('pricing_packages').delete().eq('user_id', currentUser.id);
-      const rows = DEFAULT_PACKAGES.map(p => ({ ...p, user_id: currentUser.id }));
-      const { error } = await sb.from('pricing_packages').insert(rows);
+      const { error } = await sb.from('pricing_packages').insert(DEFAULT_PACKAGES.map(p => ({ ...p, user_id: currentUser.id })));
       if (error) return alert('Gagal mereset pricelist: ' + error.message);
       showToast('Pricelist dikembalikan ke pengaturan default!');
       await syncAllData(false);
@@ -3264,29 +2878,16 @@
     function sharePricelistWhatsApp() {
       const regularPkgs = packages.filter(p => !p.name.startsWith('Paket Hemat:'));
       const hematPkgs = packages.filter(p => p.name.startsWith('Paket Hemat:'));
-
       let text = `*PRICE LIST ${apartment?.name?.toUpperCase() || 'SALADIN MANSION'}*\n\n`;
-      if (regularPkgs.length) {
-        text += `*PRICE LIST:*\n`;
-        regularPkgs.forEach(p => {
-          text += `• ${p.name.replace('Price List: ', '')} - ${formatRp(p.price)}\n`;
-        });
-        text += `\n`;
-      }
-      if (hematPkgs.length) {
-        text += `*PAKET HEMAT:*\n`;
-        hematPkgs.forEach(p => {
-          text += `• ${p.name.replace('Paket Hemat: ', '')} - ${formatRp(p.price)}\n`;
-        });
-      }
+      if (regularPkgs.length) { text += `*PRICE LIST:*\n` + regularPkgs.map(p => `• ${p.name.replace('Price List: ', '')} - ${formatRp(p.price)}`).join('\n') + `\n\n`; }
+      if (hematPkgs.length) { text += `*PAKET HEMAT:*\n` + hematPkgs.map(p => `• ${p.name.replace('Paket Hemat: ', '')} - ${formatRp(p.price)}`).join('\n'); }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function downloadBackupJSON() {
-      const backup = { exported_at: new Date().toISOString(), apartments, packages, transactions, rentPayments, settings };
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const backup = { exported_at: new Date().toISOString(), apartments, packages, transactions, rentPayments, rewardClaims, settings };
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
       a.download = `Backup_ApartemenKu_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
     }
