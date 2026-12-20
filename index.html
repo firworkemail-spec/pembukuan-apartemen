@@ -347,8 +347,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold">Laporan Keuangan Otomatis</h2>
           <div class="flex flex-wrap gap-2">
-            <button onclick="shareReportWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="share-2" class="w-4 h-4"></i> Share WhatsApp</button>
-            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Ekspor Excel / CSV</button>
+            <button type="button" onclick="shareReportWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="share-2" class="w-4 h-4"></i> Share WhatsApp</button>
+            <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Ekspor Excel / CSV</button>
           </div>
         </div>
         <div class="card-surface rounded-2xl p-4 overflow-x-auto">
@@ -366,9 +366,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="tags" class="w-4 h-4 text-amber-500"></i> Pengaturan Price List & Paket Hemat</h3>
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="sharePricelistWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Share WA</button>
-              <button onclick="resetDefaultPackages()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Reset Default</button>
-              <button onclick="openPkgModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-900 text-xs font-extrabold">+ Tambah Paket</button>
+              <button type="button" onclick="sharePricelistWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Share WA</button>
+              <button type="button" onclick="resetDefaultPackages()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Reset Default</button>
+              <button type="button" onclick="openPkgModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-900 text-xs font-extrabold">+ Tambah Paket</button>
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
@@ -428,7 +428,7 @@
     </div>
   </div>
 
-  <!-- MODAL PEMBAYARAN SEWA BULANAN (FIX DATE SYNTAX) -->
+  <!-- MODAL PEMBAYARAN SEWA BULANAN -->
   <div id="rent-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white text-slate-900 rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-3">
@@ -458,7 +458,7 @@
     </div>
   </div>
 
-  <!-- MODAL LAINNYA (TX, CHECK-IN, EXP, PKG, APT) -->
+  <!-- MODAL TX -->
   <div id="tx-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-lg bg-white text-slate-900 rounded-3xl p-5 space-y-4 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3"><h3 id="tx-modal-title" class="font-extrabold text-base">Tambah Transaksi Tamu</h3><button onclick="closeModal('tx-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -495,12 +495,13 @@
         <div class="pt-2 flex flex-wrap gap-2">
           <button type="button" onclick="closeModal('tx-modal')" class="py-3 px-4 rounded-xl bg-slate-100 font-bold">Batal</button>
           <button type="submit" class="flex-1 py-3 px-3 rounded-xl bg-amber-500 text-slate-900 font-extrabold">Simpan</button>
-          <button type="button" onclick="saveAndShareTx(event)" class="flex-1 py-3 px-3 rounded-xl bg-emerald-600 text-white font-extrabold">Simpan & Share WA</button>
+          <button type="button" onclick="saveAndShareTx(event)" class="flex-1 py-3 px-3 rounded-xl bg-emerald-600 text-white font-extrabold">Simpan &amp; Share WA</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- MODAL CHECK-IN -->
   <div id="checkin-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4 my-auto">
       <div class="flex justify-between items-center border-b pb-3"><h3 class="font-extrabold text-base">Proses Check-In Tamu</h3><button onclick="closeModal('checkin-confirm-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -520,6 +521,7 @@
     </div>
   </div>
 
+  <!-- MODAL EXP -->
   <div id="exp-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white text-slate-900 rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-3"><h3 id="exp-modal-title" class="font-extrabold text-base">Catat Pengeluaran Operasional</h3><button onclick="closeModal('exp-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -540,6 +542,7 @@
     </div>
   </div>
 
+  <!-- MODAL PKG -->
   <div id="pkg-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-3"><h3 id="pkg-modal-title" class="font-extrabold text-base">Tambah / Edit Paket</h3><button onclick="closeModal('pkg-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -554,6 +557,7 @@
     </div>
   </div>
 
+  <!-- MODAL APT -->
   <div id="apt-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 space-y-4">
       <div class="flex justify-between items-center border-b pb-3"><h3 id="apt-modal-title" class="font-extrabold text-base">Edit Sewa & Data Apartemen</h3><button onclick="closeModal('apt-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -631,6 +635,39 @@
       if (digits.startsWith('0')) digits = '62' + digits.slice(1);
       return digits;
     };
+    const buildWhatsAppShareUrl = (rawPhone, text) => {
+      const cleanPhone = normalizeWhatsAppPhone(rawPhone);
+      const encoded = encodeURIComponent(text);
+      return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    };
+    const openWhatsAppDirect = (rawPhone, text) => {
+      const url = buildWhatsAppShareUrl(rawPhone, text);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = url;
+    };
+    const formatTransactionWhatsAppText = (t, repeatInfo = null) => {
+      const aptName = apartments.find(a => a.id === t.apartment_id)?.name || apartment?.name || 'Saladin Mansion';
+      const visitLine = repeatInfo ? `Kunjungan ke-${repeatInfo.visitNumber}` : 'Kunjungan tamu';
+      const snackLine = repeatInfo?.eligibleSnack ? `\nBonus Loyalty (3x): ${SNACK_REWARD_ITEM}` : '';
+      const cleanNotes = stripStageMarkers(t.notes || '');
+      const notesLine = cleanNotes ? `\nCatatan: ${cleanNotes}` : '';
+      return [
+        `*Konfirmasi Reservasi — ${aptName}*`,
+        `Nama: ${t.guest_name || '-'}`,
+        `Paket: ${t.package_name || 'Custom'}`,
+        `Check-In: ${formatWADatetime(t.check_in)}`,
+        `Check-Out: ${formatWADatetime(t.check_out)}`,
+        `Total: ${formatRp(t.amount)} (${t.payment_status || 'Lunas'})`,
+        `Status: ${visitLine}${snackLine}${notesLine}`
+      ].join('\n');
+    };
+    const shareTransactionWhatsApp = (txId) => {
+      const t = transactions.find(x => x.id === txId);
+      if (!t) return;
+      const repeatMap = buildRepeatVisitMap();
+      openWhatsAppDirect(t.guest_whatsapp, formatTransactionWhatsAppText(t, repeatMap[t.id]));
+    };
+
     const normalizeGuestKey = (name, phone) => {
       const cleanName = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
       if (cleanName) return `name:${cleanName}`;
@@ -729,12 +766,6 @@
         });
       });
       return map;
-    }
-    function predictNextVisitInfo(guestName, guestPhone, editingTxId = null) {
-      const key = normalizeGuestKey(guestName, guestPhone);
-      if (!key) return null;
-      const existing = transactions.filter(t => t.type === 'income' && getGuestStage(t) !== 'cancelled' && t.id !== editingTxId && normalizeGuestKey(t.guest_name, t.guest_whatsapp) === key);
-      return { key, ...getLoyaltyCycleInfo(existing.length + 1), knownPhones: [...new Set(existing.map(t => String(t.guest_whatsapp || '').trim()).filter(Boolean))] };
     }
     async function toggleSnackCycleClaim(guestKey, cycleIndex, rewardTxId) {
       const t = transactions.find(x => x.id === rewardTxId);
@@ -928,7 +959,7 @@
       document.getElementById('rent-month').value = r?.period_month || document.getElementById('filter-month').value;
       document.getElementById('rent-year').value = r?.period_year || document.getElementById('filter-year').value;
       document.getElementById('rent-amount').value = r?.amount ?? (apartment?.monthly_rent || 1600000);
-      document.getElementById('rent-date').value = normalizeDateISO(r?.payment_date || todayISO());
+      document.getElementById('rent-date').value = normalizeDateISO(r?.paid_date || r?.payment_date || todayISO());
       document.getElementById('rent-status').value = r?.status || 'Sudah dibayar';
       document.getElementById('rent-method').value = r?.payment_method || 'Transfer';
       document.getElementById('rent-notes').value = r?.notes || '';
@@ -942,13 +973,14 @@
       const month = Number(document.getElementById('rent-month').value) || (new Date().getMonth() + 1);
       const year = Number(document.getElementById('rent-year').value) || new Date().getFullYear();
       const existing = payId ? rentPayments.find(r => r.id === payId) : getAptRentPayments().find(r => Number(r.period_month) === month && Number(r.period_year) === year);
+      const paidDate = normalizeDateISO(document.getElementById('rent-date').value || todayISO());
       const payload = {
         user_id: currentUser.id,
         apartment_id: apartment.id,
         period_month: month,
         period_year: year,
         amount: Number(document.getElementById('rent-amount').value || 0),
-        payment_date: normalizeDateISO(document.getElementById('rent-date').value || todayISO()),
+        paid_date: paidDate,
         status: document.getElementById('rent-status').value,
         payment_method: document.getElementById('rent-method').value,
         notes: document.getElementById('rent-notes').value.trim()
@@ -979,7 +1011,7 @@
       const list = getAptRentPayments();
       document.getElementById('rent-history-list').innerHTML = list.length ? list.map(r => `
         <div class="p-3 rounded-xl bg-cream border border-slate-200 flex items-center justify-between gap-2 text-xs">
-          <div><p class="font-extrabold">${MONTHS[(r.period_month || 1) - 1]} ${r.period_year}</p><p class="text-[11px] text-slate-500">Tgl Bayar: ${formatIndoDate(r.payment_date)} • ${r.payment_method}</p></div>
+          <div><p class="font-extrabold">${MONTHS[(r.period_month || 1) - 1]} ${r.period_year}</p><p class="text-[11px] text-slate-500">Tgl Bayar: ${formatIndoDate(r.paid_date || r.payment_date)} • ${r.payment_method}</p></div>
           <div class="text-right"><p class="font-extrabold">${formatRp(r.amount)}</p><span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${r.status === 'Sudah dibayar' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${r.status}</span><div class="flex gap-1.5 justify-end mt-1.5"><button onclick="openRentPayModal('${r.id}')" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-bold">Edit</button><button onclick="deleteRentPayment('${r.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Hapus</button></div></div>
         </div>
       `).join('') : '<p class="text-xs text-slate-400 py-3">Belum ada riwayat pembayaran sewa bulanan.</p>';
@@ -1003,10 +1035,6 @@
       if (editId) { const { error } = await sb.from('apartments').update(payload).eq('id', editId); if (error) return alert(error.message); }
       else { const { data, error } = await sb.from('apartments').insert(payload).select().single(); if (error) return alert(error.message); activeAptId = data.id; }
       closeModal('apt-modal'); await syncAllData(false);
-    }
-    async function deleteApartment(id) {
-      if (apartments.length <= 1 || !confirm('Hapus unit apartemen ini?')) return;
-      await sb.from('apartments').delete().eq('id', id); activeAptId = null; await syncAllData(false);
     }
 
     function setRepeatFilter(mode) { repeatFilterMode = mode; refreshUI(); }
@@ -1042,7 +1070,7 @@
       const planned = getAptTransactions().filter(t => t.type === 'income' && getGuestStage(t) === 'planned');
       document.getElementById('dash-planned-count').textContent = planned.length;
       document.getElementById('tx-planned-count').textContent = planned.length;
-      const plannedHtml = planned.length ? planned.map(t => `<div class="p-3 rounded-xl bg-white border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs"><div><span class="font-extrabold">${t.guest_name}</span> • ${formatWADatetime(t.check_in)}</div><div class="flex gap-1.5"><button onclick="openCheckInConfirmModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]">Check-In</button><button onclick="openTxModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-[10px]">Edit</button></div></div>`).join('') : '<p class="text-slate-400 text-xs text-center py-2">Belum ada tamu berencana check-in.</p>';
+      const plannedHtml = planned.length ? planned.map(t => `<div class="p-3 rounded-xl bg-white border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs"><div><span class="font-extrabold">${t.guest_name}</span> • ${formatWADatetime(t.check_in)}</div><div class="flex gap-1.5"><button type="button" onclick="shareTransactionWhatsApp('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]">Share WA</button><button type="button" onclick="openCheckInConfirmModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 font-extrabold text-[10px]">Check-In</button><button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-[10px]">Edit</button></div></div>`).join('') : '<p class="text-slate-400 text-xs text-center py-2">Belum ada tamu berencana check-in.</p>';
       document.getElementById('dash-planned-guests').innerHTML = plannedHtml;
       document.getElementById('tx-planned-list').innerHTML = plannedHtml;
       document.getElementById('dash-upcoming-guests').innerHTML = plannedHtml;
@@ -1057,7 +1085,7 @@
       });
       document.getElementById('tx-list').innerHTML = filtered.length ? filtered.map(t => {
         const info = repeatMap[t.id];
-        return `<div class="card-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs"><div><span class="font-extrabold text-sm">${t.guest_name}</span> ${info ? `<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">ke-${info.visitNumber}</span>` : ''}<p class="text-amber-600 font-bold">${t.package_name || 'Custom'} • ${formatRp(t.amount)} (${t.payment_status})</p></div><div class="flex gap-1.5"><button onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold">Edit</button><button onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold">Hapus</button></div></div>`;
+        return `<div class="card-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs"><div><span class="font-extrabold text-sm">${t.guest_name}</span> ${info ? `<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">ke-${info.visitNumber}</span>` : ''}<p class="text-amber-600 font-bold">${t.package_name || 'Custom'} • ${formatRp(t.amount)} (${t.payment_status})</p></div><div class="flex gap-1.5"><button type="button" onclick="shareTransactionWhatsApp('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Share WA</button><button type="button" onclick="openTxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold">Edit</button><button type="button" onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold">Hapus</button></div></div>`;
       }).join('') : '<div class="card-surface rounded-2xl p-6 text-center text-xs text-slate-400">Belum ada transaksi tamu.</div>';
     }
 
@@ -1065,12 +1093,15 @@
       const sel = document.getElementById('tx-package');
       sel.innerHTML = packages.map(p => `<option value="${p.name}" data-price="${p.price}" data-hours="${p.duration_hours}">${p.name} — ${formatRp(p.price)}</option>`).join('') + '<option value="Custom" data-price="0" data-hours="0">Custom</option>';
       const t = id ? transactions.find(x => x.id === id) : null;
+      const verif = t ? getVerificationStatus(t) : { idStatus: 'pending', selfieStatus: 'pending' };
       document.getElementById('tx-id').value = t?.id || '';
       document.getElementById('tx-date').value = normalizeDateISO(t?.transaction_date || todayISO());
       document.getElementById('tx-stage').value = t ? getGuestStage(t) : defaultStage;
       document.getElementById('tx-package').value = t?.package_name || sel.options[0]?.value || 'Custom';
       document.getElementById('tx-guest').value = t?.guest_name || '';
       document.getElementById('tx-wa').value = t?.guest_whatsapp || '';
+      document.getElementById('tx-verif-id').value = verif.idStatus;
+      document.getElementById('tx-verif-selfie').value = verif.selfieStatus;
       document.getElementById('tx-checkin').value = toLocalDatetimeInput(t?.check_in || new Date());
       document.getElementById('tx-checkout').value = toLocalDatetimeInput(t?.check_out || new Date(Date.now() + 86400000));
       document.getElementById('tx-amount').value = t?.amount ?? 60000;
@@ -1086,9 +1117,11 @@
     function calcDurationFromDates() {}
     function syncPaidAmount() { const s = document.getElementById('tx-status').value; if (s === 'Lunas') document.getElementById('tx-paid').value = document.getElementById('tx-amount').value; }
     function updateModalRepeatPreview() {}
+
     async function saveTransaction(e, shareAfterSave = false) {
       e.preventDefault();
       const id = document.getElementById('tx-id').value;
+      const existing = id ? transactions.find(x => x.id === id) : null;
       const stage = document.getElementById('tx-stage').value;
       const payload = {
         user_id: currentUser.id, apartment_id: apartment.id, type: 'income',
@@ -1103,13 +1136,26 @@
         payment_method: document.getElementById('tx-method').value,
         payment_status: document.getElementById('tx-status').value,
         paid_amount: Number(document.getElementById('tx-paid').value),
-        notes: composeNotesWithStage(document.getElementById('tx-notes').value, stage, [], document.getElementById('tx-verif-id').value, document.getElementById('tx-verif-selfie').value)
+        notes: composeNotesWithStage(document.getElementById('tx-notes').value, stage, getClaimedCyclesFromNotes(existing?.notes || ''), document.getElementById('tx-verif-id').value, document.getElementById('tx-verif-selfie').value)
       };
-      const { error } = id ? await sb.from('transactions').update(payload).eq('id', id) : await sb.from('transactions').insert(payload);
+      const query = id
+        ? sb.from('transactions').update(payload).eq('id', id).select()
+        : sb.from('transactions').insert(payload).select();
+      const { data, error } = await query;
       if (error) return alert(error.message);
-      closeModal('tx-modal'); await syncAllData(false);
+      const savedTx = data?.[0] || { ...payload, id: id || '' };
+      closeModal('tx-modal');
+      await syncAllData(false);
+      if (shareAfterSave) {
+        const repeatMap = buildRepeatVisitMap();
+        openWhatsAppDirect(savedTx.guest_whatsapp, formatTransactionWhatsAppText(savedTx, repeatMap[savedTx.id]));
+      }
     }
-    function saveAndShareTx(e) { saveTransaction(e, true); }
+    function saveAndShareTx(e) {
+      const form = document.getElementById('tx-form');
+      if (!form.reportValidity()) return;
+      saveTransaction(e, true);
+    }
     async function deleteTransaction(id) { if (!confirm('Hapus data ini?')) return; await sb.from('transactions').delete().eq('id', id); await syncAllData(false); }
     function openCheckInConfirmModal(txId) { const t = transactions.find(x => x.id === txId); if (!t) return; document.getElementById('ci-tx-id').value = t.id; document.getElementById('ci-guest-info').textContent = t.guest_name; document.getElementById('ci-amount').value = t.amount; document.getElementById('ci-paid-amount').value = t.amount; document.getElementById('checkin-confirm-modal').classList.remove('hidden'); }
     function onCiStatusChange() {}
@@ -1134,7 +1180,18 @@
       document.getElementById('report-comparison-body').innerHTML = [['Omzet', prev.omzet, cur.omzet], ['Pengeluaran Ops', prev.opsExpense, cur.opsExpense], ['Laba Bersih', prev.netProfit, cur.netProfit]].map(([l, p, c]) => `<tr><td class="py-2">${l}</td><td>${formatRp(p)}</td><td class="font-extrabold">${formatRp(c)}</td><td>${formatRp(c - p)}</td></tr>`).join('');
     }
     function renderChart() {}
-    function shareReportWhatsApp() {}
+    function shareReportWhatsApp() {
+      const month = Number(document.getElementById('filter-month').value), year = Number(document.getElementById('filter-year').value);
+      const m = getMonthMetrics(month, year);
+      const text = [
+        `*Laporan ${apartment?.name || 'Saladin Mansion'} — ${MONTHS[month - 1]} ${year}*`,
+        `Omzet Sewa: ${formatRp(m.omzet)}`,
+        `Modal Sewa: ${formatRp(m.monthlyCapital)}`,
+        `Pengeluaran Ops: ${formatRp(m.opsExpense)}`,
+        `Laba Bersih: ${formatRp(m.netProfit)}`
+      ].join('\n');
+      openWhatsAppDirect('', text);
+    }
     function exportCSV() {}
     function renderSettingsTab() {
       const d = getDueDateInfo(apartment);
@@ -1155,7 +1212,13 @@
     function openPkgModal() { document.getElementById('pkg-modal').classList.remove('hidden'); }
     async function savePackage(e) { e.preventDefault(); await sb.from('pricing_packages').insert({ user_id: currentUser.id, name: `${document.getElementById('pkg-category').value}: ${document.getElementById('pkg-name').value.trim()}`, price: Number(document.getElementById('pkg-price').value), duration_hours: Number(document.getElementById('pkg-hours').value) }); closeModal('pkg-modal'); await syncAllData(false); }
     async function resetDefaultPackages() { await sb.from('pricing_packages').delete().eq('user_id', currentUser.id); await sb.from('pricing_packages').insert(DEFAULT_PACKAGES.map(p => ({ ...p, user_id: currentUser.id }))); await syncAllData(false); }
-    function sharePricelistWhatsApp() {}
+    function sharePricelistWhatsApp() {
+      const aptName = apartment?.name || 'Saladin Mansion';
+      const regular = packages.filter(p => !p.name.startsWith('Paket Hemat:')).map(p => `- ${p.name}: ${formatRp(p.price)}`);
+      const hemat = packages.filter(p => p.name.startsWith('Paket Hemat:')).map(p => `- ${p.name}: ${formatRp(p.price)}`);
+      const text = [`*Price List — ${aptName}*`, ...regular, '', '*Paket Hemat*', ...hemat, '', `Promo Loyalty: Tiap 3x check-in gratis ${SNACK_REWARD_ITEM}`].join('\n');
+      openWhatsAppDirect('', text);
+    }
     function downloadBackupJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ apartments, packages, transactions, rentPayments, rewardClaims }, null, 2)], { type: 'application/json' })); a.download = `Backup_ApartemenKu_${todayISO()}.json`; a.click(); }
   </script>
 </body>
