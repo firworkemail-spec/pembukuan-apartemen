@@ -1216,10 +1216,77 @@
       document.getElementById('tx-paid').value = t?.paid_amount ?? 60000;
       document.getElementById('tx-notes').value = stripStageMarkers(t?.notes || '');
       document.getElementById('tx-modal').classList.remove('hidden');
+      if (!t) applyCheckoutFromPackage();
     }
-    function onPackageSelect() { const o = document.getElementById('tx-package').selectedOptions[0]; if (Number(o?.dataset?.price || 0) > 0) document.getElementById('tx-amount').value = o.dataset.price; syncPaidAmount(); }
-    function onCheckinChange() { calcDurationFromDates(); }
-    function calcDurationFromDates() {}
+
+    function getSelectedPackageHours() {
+      const pkgName = document.getElementById('tx-package')?.value || '';
+      if (!pkgName || pkgName === 'Custom') return 0;
+
+      const opt = document.getElementById('tx-package')?.selectedOptions?.[0];
+      const optHours = Number(opt?.dataset?.hours || 0);
+      if (optHours > 0) return optHours;
+
+      const matched = packages.find(p => p.name === pkgName);
+      if (matched && Number(matched.duration_hours || 0) > 0) {
+        return Number(matched.duration_hours);
+      }
+
+      const lower = pkgName.toLowerCase();
+      if (lower.includes('fullday')) return 24;
+      if (lower.includes('1 minggu') || lower.includes('7x24')) return 168;
+      const jamMatch = lower.match(/(\d+)\s*jam/);
+      return jamMatch ? Number(jamMatch[1]) : 0;
+    }
+
+    function applyCheckoutFromPackage() {
+      const hours = getSelectedPackageHours();
+      if (!hours) return;
+
+      const ciVal = document.getElementById('tx-checkin')?.value;
+      if (!ciVal) return;
+
+      const ciDate = new Date(ciVal);
+      if (Number.isNaN(ciDate.getTime())) return;
+
+      const coDate = new Date(ciDate.getTime() + hours * 60 * 60 * 1000);
+      document.getElementById('tx-checkout').value = toLocalDatetimeInput(coDate);
+
+      const durationInput = document.getElementById('tx-duration');
+      if (durationInput) {
+        durationInput.value = Number((hours / 24).toFixed(2));
+      }
+    }
+
+    function onPackageSelect() {
+      const o = document.getElementById('tx-package').selectedOptions[0];
+      if (Number(o?.dataset?.price || 0) > 0) {
+        document.getElementById('tx-amount').value = o.dataset.price;
+      }
+      syncPaidAmount();
+      applyCheckoutFromPackage();
+    }
+
+    function onCheckinChange() {
+      applyCheckoutFromPackage();
+      calcDurationFromDates();
+    }
+
+    function calcDurationFromDates() {
+      const ciVal = document.getElementById('tx-checkin')?.value;
+      const coVal = document.getElementById('tx-checkout')?.value;
+      if (!ciVal || !coVal) return;
+
+      const ciDate = new Date(ciVal);
+      const coDate = new Date(coVal);
+      if (Number.isNaN(ciDate.getTime()) || Number.isNaN(coDate.getTime())) return;
+
+      const diffHours = (coDate.getTime() - ciDate.getTime()) / (1000 * 60 * 60);
+      if (diffHours > 0) {
+        document.getElementById('tx-duration').value = Number((diffHours / 24).toFixed(2));
+      }
+    }
+
     function syncPaidAmount() { const s = document.getElementById('tx-status').value; if (s === 'Lunas') document.getElementById('tx-paid').value = document.getElementById('tx-amount').value; }
     function updateModalRepeatPreview() {}
 
