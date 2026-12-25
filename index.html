@@ -411,7 +411,7 @@
           <form onsubmit="saveWaTemplates(event)" class="space-y-3 text-xs">
             <div>
               <label class="block font-bold mb-1">Pesan Detail Reservasi &amp; Panduan Check-In</label>
-              <textarea id="set-wa-checkin" rows="10" required class="input-surface w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono text-[11px]"></textarea>
+              <textarea id="set-wa-checkin" rows="12" required class="input-surface w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono text-[11px]"></textarea>
             </div>
             <div>
               <label class="block font-bold mb-1">Pesan Ucapan Setelah Check-Out</label>
@@ -753,20 +753,22 @@
     };
     const formatTransactionWhatsAppText = (t, repeatInfo = null) => {
       const aptName = apartments.find(a => a.id === t.apartment_id)?.name || apartment?.name || 'Saladin Mansion Tower B';
-      const visitLine = repeatInfo ? `Kunjungan ke-${repeatInfo.visitNumber}` : 'Kunjungan tamu';
-      const snackLine = repeatInfo?.eligibleSnack ? `\nBonus Loyalty (3x): ${SNACK_REWARD_ITEM}` : '';
-      const cleanNotes = stripStageMarkers(t.notes || '');
-      const notesLine = cleanNotes ? `\nCatatan: ${cleanNotes}` : '';
-      return [
-        `*DETAIL RESERVASI — ${aptName.toUpperCase()}*`,
-        `Halo *${formatGuestGreetingName(t.guest_name)}*, berikut detail penyewaan apartemen Anda:`,
-        `• *Paket Sewa:* ${t.package_name || 'Custom'}`,
-        `• *Harga Sewa:* ${formatRp(t.amount)} (${t.payment_status || 'Lunas'})`,
-        `• *Check-In:* ${formatWADatetime(t.check_in)}`,
-        `• *Check-Out:* ${formatWADatetime(t.check_out)}`,
-        `• *Metode Payment:* ${t.payment_method || 'Transfer'}`,
-        `Status: ${visitLine}${snackLine}${notesLine}`
-      ].join('\n');
+      const tpl = getWaTemplates().checkin || DEFAULT_WA_TEMPLATES.checkin;
+      const guestBold = `*${formatGuestGreetingName(t.guest_name)}*`;
+      const loyaltyText = repeatInfo?.eligibleSnack ? `Bonus ${SNACK_REWARD_ITEM}` : '';
+      return tpl
+        .replaceAll('{nama}', guestBold)
+        .replaceAll('{unit}', aptName)
+        .replaceAll('{unit_upper}', aptName.toUpperCase())
+        .replaceAll('{paket}', t.package_name || 'Custom')
+        .replaceAll('{harga}', formatRp(t.amount))
+        .replaceAll('{status_bayar}', t.payment_status || 'Lunas')
+        .replaceAll('{metode}', t.payment_method || 'Transfer')
+        .replaceAll('{checkin}', formatWADatetime(t.check_in))
+        .replaceAll('{checkout}', formatWADatetime(t.check_out))
+        .replaceAll('{kunjungan}', repeatInfo ? `ke-${repeatInfo.visitNumber}` : 'pertama')
+        .replaceAll('{loyalty}', loyaltyText)
+        .trim();
     };
     const shareTransactionWhatsApp = (txId) => {
       const t = transactions.find(x => x.id === txId);
